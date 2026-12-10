@@ -1,0 +1,54 @@
+import SwiftData
+import XCTest
+@testable import HangulGO
+
+final class SeedRepositoryTests: XCTestCase {
+
+    func testLoadPayloadDecodesAllSeedSections() throws {
+        let payload = try SeedRepository.loadPayload(from: .main)
+
+        XCTAssertEqual(payload.schemaVersion, "1.0.0")
+        XCTAssertEqual(payload.domains.count, 5)
+        XCTAssertEqual(payload.cards.count, 12)
+        XCTAssertEqual(payload.specSentences.count, 3)
+        XCTAssertEqual(payload.soundShiftCards.count, 4)
+        XCTAssertEqual(payload.hvptProfiles.count, 4)
+        XCTAssertEqual(payload.minimalPairDrills.count, 4)
+        XCTAssertEqual(payload.dictationItems.count, 6)
+        XCTAssertEqual(payload.heatmapItems.count, 10)
+        XCTAssertEqual(payload.dailyTasks.count, 3)
+    }
+
+    @MainActor
+    func testSeedIfNeededPopulatesSwiftDataIdempotently() throws {
+        let config = ModelConfiguration(isStoredInMemoryOnly: true)
+        let container = try ModelContainer(
+            for: VocabCardEntity.self,
+            MasteryMetricEntity.self,
+            DailyTaskEntity.self,
+            UserProfileEntity.self,
+            configurations: config
+        )
+        let context = ModelContext(container)
+
+        _ = try SeedRepository.seedIfNeeded(into: context, bundle: .main)
+        _ = try SeedRepository.seedIfNeeded(into: context, bundle: .main)
+
+        let cards = try context.fetch(FetchDescriptor<VocabCardEntity>())
+        let metrics = try context.fetch(FetchDescriptor<MasteryMetricEntity>())
+        let tasks = try context.fetch(FetchDescriptor<DailyTaskEntity>())
+        let profiles = try context.fetch(FetchDescriptor<UserProfileEntity>())
+
+        XCTAssertEqual(cards.count, 12)
+        XCTAssertEqual(cards.filter(\.inSRSDeck).count, 3)
+        XCTAssertEqual(metrics.count, 10)
+        XCTAssertEqual(tasks.count, 3)
+        XCTAssertEqual(profiles.count, 1)
+
+        let profile = try XCTUnwrap(profiles.first)
+        let avgMastery = Int((Double(metrics.map(\.accuracyPct).reduce(0, +)) / Double(metrics.count)).rounded())
+        XCTAssertEqual(avgMastery, 85)
+        XCTAssertTrue(profile.isNoRomanizationActive(averageMasteryPct: avgMastery))
+        XCTAssertFalse(profile.isNoRomanizationActive(averageMasteryPct: 80))
+    }
+}
