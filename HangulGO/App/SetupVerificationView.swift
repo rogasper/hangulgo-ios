@@ -42,86 +42,85 @@ struct SeedSummary: Decodable {
 private struct AnyDecodable: Decodable {}
 
 struct SetupVerificationView: View {
-    private let volt500 = Color(red: 217 / 255, green: 249 / 255, blue: 61 / 255)
-    private let volt400 = Color(red: 226 / 255, green: 255 / 255, blue: 84 / 255)
-    private let onyx800 = Color(red: 28 / 255, green: 29 / 255, blue: 33 / 255)
-    private let paper100 = Color(red: 247 / 255, green: 248 / 255, blue: 250 / 255)
-    private let popViolet = Color(red: 155 / 255, green: 123 / 255, blue: 255 / 255)
-
     private let seedResult = SeedSummary.loadFromBundle()
 
     var body: some View {
         ZStack {
-            paper100.ignoresSafeArea()
+            HangulGOColor.paper100.ignoresSafeArea()
 
-            VStack(alignment: .leading, spacing: 16) {
-                VStack(alignment: .leading, spacing: 6) {
-                    Text("한글GO!")
-                        .font(.system(size: 32, weight: .black))
-                        .foregroundStyle(onyx800)
+            VStack(alignment: .leading, spacing: 18) {
+                HStack(alignment: .center, spacing: 12) {
+                    VStack(alignment: .leading, spacing: 6) {
+                        HStack(spacing: 6) {
+                            HangulGOIcon(kind: .bolt, size: 14, color: HangulGOColor.volt400)
+                            Text("DESIGN SYSTEM READY")
+                                .font(.system(size: 10, weight: .heavy))
+                                .foregroundStyle(HangulGOColor.volt400)
+                        }
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 5)
+                        .background(HangulGOColor.onyx800)
+                        .clipShape(Capsule())
 
-                    Text("iOS Setup Ready (Phase 1)")
-                        .font(.system(size: 14, weight: .bold))
-                        .foregroundStyle(onyx800)
+                        Text("한글GO!")
+                            .font(.system(size: 32, weight: .black))
+                            .foregroundStyle(HangulGOColor.onyx800)
+
+                        Text("Step 2.2 · Neo-Brutalist Tokens, Icons & Mascots")
+                            .font(.system(size: 13, weight: .bold))
+                            .foregroundStyle(HangulGOColor.onyx800.opacity(0.8))
+                    }
+
+                    Spacer()
+
+                    MascotCapCharView(size: 68)
                 }
-                .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(20)
-                .background(volt500)
-                .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
-                .overlay(
-                    RoundedRectangle(cornerRadius: 24, style: .continuous)
-                        .stroke(onyx800, lineWidth: 2)
-                )
+                .neoStickerCard(fill: HangulGOColor.volt500)
 
                 VStack(alignment: .leading, spacing: 8) {
                     switch seedResult {
                     case .success(let summary):
-                        Text("SEED CONTRACT v\(summary.schemaVersion)")
-                            .font(.system(size: 11, weight: .heavy, design: .monospaced))
-                            .foregroundStyle(volt400)
+                        HStack(spacing: 6) {
+                            HangulGOIcon(kind: .layers, size: 14, color: HangulGOColor.volt400)
+                            Text("SEED CONTRACT v\(summary.schemaVersion)")
+                                .font(.system(size: 11, weight: .heavy, design: .monospaced))
+                                .foregroundStyle(HangulGOColor.volt400)
+                        }
 
                         Text("\(summary.cardsCount) FinTech Cards · \(summary.specCount) Spec Sentences · \(summary.domainsCount) Domains")
                             .font(.system(size: 14, weight: .semibold))
-                            .foregroundStyle(Color.white)
+                            .foregroundStyle(HangulGOColor.paper50)
 
                     case .failure(let error):
                         Text("Seed Error")
                             .font(.system(size: 12, weight: .heavy))
-                            .foregroundStyle(volt400)
+                            .foregroundStyle(HangulGOColor.volt400)
 
                         Text(error.localizedDescription)
                             .font(.system(size: 13))
-                            .foregroundStyle(Color.white)
+                            .foregroundStyle(HangulGOColor.paper50)
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(18)
-                .background(onyx800)
-                .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
-                .overlay(
-                    RoundedRectangle(cornerRadius: 20, style: .continuous)
-                        .stroke(onyx800, lineWidth: 2)
-                )
+                .neoStickerCard(fill: HangulGOColor.onyx800, cornerRadius: 20)
 
                 HStack {
                     VStack(alignment: .leading, spacing: 4) {
-                        Text("BUNDLE IDENTIFIER")
+                        Text("VECTOR ICON SET")
                             .font(.system(size: 10, weight: .heavy))
-                            .foregroundStyle(popViolet)
+                            .foregroundStyle(HangulGOColor.popViolet)
 
-                        Text(Bundle.main.bundleIdentifier ?? "com.hangulgo.app")
-                            .font(.system(size: 14, weight: .bold, design: .monospaced))
-                            .foregroundStyle(onyx800)
+                        Text("\(HangulGOIconKind.allCases.count) Custom 2px-Stroke Icons Loaded")
+                            .font(.system(size: 14, weight: .bold))
+                            .foregroundStyle(HangulGOColor.onyx800)
                     }
                     Spacer()
+                    MascotFlowerBatchimView(size: 46)
                 }
                 .padding(16)
-                .background(Color.white)
-                .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
-                .overlay(
-                    RoundedRectangle(cornerRadius: 18, style: .continuous)
-                        .stroke(onyx800, lineWidth: 2)
-                )
+                .neoStickerCard(fill: HangulGOColor.paper50, cornerRadius: 18, shadow: .small)
 
                 Spacer()
             }
