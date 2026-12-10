@@ -1,0 +1,465 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		03DA0FC58842A62256165EFA /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BD21813CF77979B514D014CE /* Assets.xcassets */; };
+		61DABD7DBC4C2F4786B7A752 /* SetupVerificationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D13557A740F88A55894D95E /* SetupVerificationView.swift */; };
+		71DE9F7126CC839DB1320E3C /* fintech_korean_seed.json in Resources */ = {isa = PBXBuildFile; fileRef = 33C8DAF7BBAA7D2ABDAB5C2D /* fintech_korean_seed.json */; };
+		7E76BE96C9DC1CB53745D52E /* HangulGOApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFFE6227B47AD16FA8AA3523 /* HangulGOApp.swift */; };
+		982A141BCC715BBC2F8C38F6 /* HangulGOTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8C17C200D1EDF4691EAD17D /* HangulGOTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		77D289741155D21A9C61A2BF /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A9CF5359A75539F7ED94ED41 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 59AB1BCA4F7639A6C4E96024;
+			remoteInfo = HangulGO;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		0D13557A740F88A55894D95E /* SetupVerificationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupVerificationView.swift; sourceTree = "<group>"; };
+		33C8DAF7BBAA7D2ABDAB5C2D /* fintech_korean_seed.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = fintech_korean_seed.json; sourceTree = "<group>"; };
+		BD21813CF77979B514D014CE /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		E8C17C200D1EDF4691EAD17D /* HangulGOTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HangulGOTests.swift; sourceTree = "<group>"; };
+		FAA244D788D875EBB5F83073 /* HangulGO.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = HangulGO.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		FF954BD636EC5AD2C13112D0 /* HangulGOTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = HangulGOTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		FFFE6227B47AD16FA8AA3523 /* HangulGOApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HangulGOApp.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		0DC70D149E83C83ADFFC5E47 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				FFFE6227B47AD16FA8AA3523 /* HangulGOApp.swift */,
+				0D13557A740F88A55894D95E /* SetupVerificationView.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		39985BE30C07B4160F8E42B1 /* HangulGO */ = {
+			isa = PBXGroup;
+			children = (
+				0DC70D149E83C83ADFFC5E47 /* App */,
+				73DD80BC645FD7E73C6C7C89 /* Resources */,
+			);
+			path = HangulGO;
+			sourceTree = "<group>";
+		};
+		735EAD1404635CA55629E4AF /* HangulGOTests */ = {
+			isa = PBXGroup;
+			children = (
+				E8C17C200D1EDF4691EAD17D /* HangulGOTests.swift */,
+			);
+			path = HangulGOTests;
+			sourceTree = "<group>";
+		};
+		73DD80BC645FD7E73C6C7C89 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				BD21813CF77979B514D014CE /* Assets.xcassets */,
+				33C8DAF7BBAA7D2ABDAB5C2D /* fintech_korean_seed.json */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		9A654D99A60BB17AA3AE0DFD = {
+			isa = PBXGroup;
+			children = (
+				39985BE30C07B4160F8E42B1 /* HangulGO */,
+				735EAD1404635CA55629E4AF /* HangulGOTests */,
+				B3F97F336D52ECCEE477AD95 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		B3F97F336D52ECCEE477AD95 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				FAA244D788D875EBB5F83073 /* HangulGO.app */,
+				FF954BD636EC5AD2C13112D0 /* HangulGOTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		"TEMP_B091347B-B92D-4306-A477-B2089D91A385" /* Core */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		"TEMP_C779CFF2-DDBE-4271-9B31-AE17751E8C03" /* Data */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Data;
+			sourceTree = "<group>";
+		};
+		"TEMP_C7FD3A8E-07BF-4AE9-9BED-54A3D458007F" /* Features */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		59AB1BCA4F7639A6C4E96024 /* HangulGO */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7B8DAE9B29C69F389F568DC7 /* Build configuration list for PBXNativeTarget "HangulGO" */;
+			buildPhases = (
+				F0BAA815AFCA2F045E5217FD /* Sources */,
+				D278C93CDCBAA87C4488E3D0 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = HangulGO;
+			packageProductDependencies = (
+			);
+			productName = HangulGO;
+			productReference = FAA244D788D875EBB5F83073 /* HangulGO.app */;
+			productType = "com.apple.product-type.application";
+		};
+		CEAEE3F509A6751027428F84 /* HangulGOTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DC67A4A2B24711B4EBFAEA73 /* Build configuration list for PBXNativeTarget "HangulGOTests" */;
+			buildPhases = (
+				080211EAFE719716CCECD953 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				BD59CD7CA7866FE9F827FF17 /* PBXTargetDependency */,
+			);
+			name = HangulGOTests;
+			packageProductDependencies = (
+			);
+			productName = HangulGOTests;
+			productReference = FF954BD636EC5AD2C13112D0 /* HangulGOTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A9CF5359A75539F7ED94ED41 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					59AB1BCA4F7639A6C4E96024 = {
+						ProvisioningStyle = Automatic;
+					};
+					CEAEE3F509A6751027428F84 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 266073EE75A639047A51E495 /* Build configuration list for PBXProject "HangulGO" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 9A654D99A60BB17AA3AE0DFD;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = B3F97F336D52ECCEE477AD95 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				59AB1BCA4F7639A6C4E96024 /* HangulGO */,
+				CEAEE3F509A6751027428F84 /* HangulGOTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		D278C93CDCBAA87C4488E3D0 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				03DA0FC58842A62256165EFA /* Assets.xcassets in Resources */,
+				71DE9F7126CC839DB1320E3C /* fintech_korean_seed.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		080211EAFE719716CCECD953 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				982A141BCC715BBC2F8C38F6 /* HangulGOTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F0BAA815AFCA2F045E5217FD /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7E76BE96C9DC1CB53745D52E /* HangulGOApp.swift in Sources */,
+				61DABD7DBC4C2F4786B7A752 /* SetupVerificationView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		BD59CD7CA7866FE9F827FF17 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 59AB1BCA4F7639A6C4E96024 /* HangulGO */;
+			targetProxy = 77D289741155D21A9C61A2BF /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		3E9EE1263FFBE13E61E344F2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.hangulgo.app.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/HangulGO.app/HangulGO";
+			};
+			name = Debug;
+		};
+		86DA3F3A0742D04FB165AE02 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		8F20C72698895369AA97EE9B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "한글GO!";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.hangulgo.app;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		D0205F8E76201EFF6AADD2AA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.hangulgo.app.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/HangulGO.app/HangulGO";
+			};
+			name = Release;
+		};
+		D6CC2D56927D53B0FEFE3488 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		DCBA00B28902F106367D80DA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "한글GO!";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.hangulgo.app;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		266073EE75A639047A51E495 /* Build configuration list for PBXProject "HangulGO" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				86DA3F3A0742D04FB165AE02 /* Debug */,
+				D6CC2D56927D53B0FEFE3488 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		7B8DAE9B29C69F389F568DC7 /* Build configuration list for PBXNativeTarget "HangulGO" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DCBA00B28902F106367D80DA /* Debug */,
+				8F20C72698895369AA97EE9B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		DC67A4A2B24711B4EBFAEA73 /* Build configuration list for PBXNativeTarget "HangulGOTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3E9EE1263FFBE13E61E344F2 /* Debug */,
+				D0205F8E76201EFF6AADD2AA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A9CF5359A75539F7ED94ED41 /* Project object */;
+}
