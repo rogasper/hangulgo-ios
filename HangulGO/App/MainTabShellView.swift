@@ -1,0 +1,253 @@
+import SwiftData
+import SwiftUI
+
+struct MainTabShellView: View {
+    @Environment(\.modelContext) private var modelContext
+
+    @Query(sort: \VocabCardEntity.sortOrder) private var cards: [VocabCardEntity]
+    @Query(sort: \MasteryMetricEntity.sortOrder) private var metrics: [MasteryMetricEntity]
+    @Query(sort: \DailyTaskEntity.sortOrder) private var tasks: [DailyTaskEntity]
+    @Query private var profiles: [UserProfileEntity]
+
+    @State private var session = AppSessionState()
+    @State private var tts = KoreanTTSService()
+    @State private var seedErrorMessage: String? = nil
+
+    private let scheduler = FSRS6Scheduler()
+
+    private var profile: UserProfileEntity? {
+        profiles.first
+    }
+
+    private var averageMasteryPct: Int {
+        guard !metrics.isEmpty else { return 0 }
+        let total = metrics.reduce(0) { $0 + $1.accuracyPct }
+        return Int((Double(total) / Double(metrics.count)).rounded())
+    }
+
+    private var noRomanizationActive: Bool {
+        profile?.isNoRomanizationActive(averageMasteryPct: averageMasteryPct) ?? (averageMasteryPct >= 85)
+    }
+
+    private var dueCount: Int {
+        let queueItems = cards.map { FSRSQueueItem(id: $0.cardId, snapshot: $0.fsrsSnapshot) }
+        return scheduler.buildDueQueue(
+            items: queueItems,
+            freezeNewCards: profile?.freezeNewCards ?? false
+        ).count
+    }
+
+    var body: some View {
+        ZStack(alignment: .bottom) {
+            HangulGOColor.paper100.ignoresSafeArea()
+
+            VStack(spacing: 0) {
+                if let banner = tts.lastBannerText {
+                    audioToastBanner(banner)
+                }
+
+                if let seedErrorMessage {
+                    Text(seedErrorMessage)
+                        .font(.system(size: 12, weight: .bold))
+                        .foregroundStyle(HangulGOColor.paper50)
+                        .frame(maxWidth: .infinity)
+                        .padding(10)
+                        .background(HangulGOColor.popCoral)
+                }
+
+                Group {
+                    switch session.activeTab {
+                    case .beranda:
+                        BerandaView(
+                            session: session,
+                            tts: tts,
+                            cards: cards,
+                            tasks: tasks,
+                            profile: profile,
+                            averageMasteryPct: averageMasteryPct,
+                            noRomanizationActive: noRomanizationActive,
+                            dueCount: dueCount,
+                            onToggleNoRomanization: toggleNoRomanization,
+                            onToggleFreezeNewCards: toggleFreezeNewCards,
+                            onClaimTask: claimTask,
+                            onStartTask: startTask
+                        )
+                    case .modul:
+                        ModulView(session: session)
+                    case .glossary:
+                        GlossaryView(
+                            session: session,
+                            tts: tts,
+                            cards: cards,
+                            noRomanizationActive: noRomanizationActive,
+                            onToggleSRSDeck: toggleSRSDeck
+                        )
+                    case .progres:
+                        ProgresView(
+                            tts: tts,
+                            metrics: metrics,
+                            averageMasteryPct: averageMasteryPct,
+                            streakDays: profile?.streakDays ?? 14
+                        )
+                    }
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+            }
+
+            if !session.studyModeOpen {
+                floatingPillDock
+                    .padding(.horizontal, 14)
+                    .padding(.bottom, 10)
+            }
+
+            if session.studyModeOpen {
+                StudySessionView(
+                    session: session,
+                    xp: profile?.xp ?? 480,
+                    noRomanizationActive: noRomanizationActive,
+                    onToggleNoRomanization: toggleNoRomanization
+                )
+                .transition(.move(edge: .bottom).combined(with: .opacity))
+                .zIndex(20)
+            }
+        }
+        .animation(.spring(response: 0.3, dampingFraction: 0.88), value: session.studyModeOpen)
+        .task {
+            do {
+                let payload = try SeedRepository.seedIfNeeded(into: modelContext)
+                session.seedPayload = payload
+            } catch {
+                seedErrorMessage = error.localizedDescription
+            }
+        }
+    }
+
+    // MARK: - Audio Toast Banner
+
+    private func audioToastBanner(_ text: String) -> some View {
+        HStack(spacing: 8) {
+            HangulGOIcon(kind: .speaker, size: 14, color: HangulGOColor.volt400)
+            Text(text)
+                .font(.system(size: 11, weight: .bold))
+                .foregroundStyle(HangulGOColor.volt400)
+                .lineLimit(1)
+            Spacer()
+            Button {
+                tts.dismissBanner()
+            } label: {
+                HangulGOIcon(kind: .close, size: 13, color: HangulGOColor.paper50)
+            }
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 8)
+        .background(HangulGOColor.onyx800)
+    }
+
+    // MARK: - Floating Dark Pill Dock
+
+    private var floatingPillDock: some View {
+        HStack(spacing: 0) {
+            dockTabButton(tab: .beranda, icon: .home, label: "Beranda")
+            dockTabButton(tab: .modul, icon: .blocks, label: "Modul")
+
+            Button {
+                session.openStudy(mode: 1)
+            } label: {
+                VStack(spacing: 2) {
+                    HangulGOIcon(kind: .bolt, size: 16, color: HangulGOColor.onyx800)
+                    Text("MULAI")
+                        .font(.system(size: 9, weight: .black))
+                        .foregroundStyle(HangulGOColor.onyx800)
+                }
+                .frame(width: 58, height: 58)
+                .background(HangulGOColor.volt500)
+                .clipShape(Circle())
+                .overlay(Circle().stroke(HangulGOColor.onyx800, lineWidth: 4))
+                .shadow(color: HangulGOColor.volt500.opacity(0.45), radius: 10, x: 0, y: 6)
+            }
+            .buttonStyle(NeoPressButtonStyle(scale: 0.94))
+            .offset(y: -14)
+            .frame(maxWidth: .infinity)
+
+            dockTabButton(tab: .glossary, icon: .bookCode, label: "Glossary")
+            dockTabButton(tab: .progres, icon: .userChart, label: "Progres")
+        }
+        .padding(.horizontal, 10)
+        .padding(.vertical, 8)
+        .background(HangulGOColor.onyx800)
+        .clipShape(Capsule())
+        .overlay(
+            Capsule()
+                .stroke(HangulGOColor.onyx700, lineWidth: 1)
+        )
+        .shadow(color: Color.black.opacity(0.35), radius: 16, x: 0, y: 8)
+    }
+
+    private func dockTabButton(tab: AppTab, icon: HangulGOIconKind, label: String) -> some View {
+        let selected = session.activeTab == tab
+        let tint = selected ? HangulGOColor.volt400 : HangulGOColor.slate400
+        return Button {
+            session.activeTab = tab
+        } label: {
+            VStack(spacing: 4) {
+                HangulGOIcon(kind: icon, size: 17, color: tint)
+                Text(label)
+                    .font(.system(size: 9, weight: .heavy))
+                    .foregroundStyle(tint)
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 4)
+        }
+        .buttonStyle(NeoPressButtonStyle())
+    }
+
+    // MARK: - SwiftData Actions
+
+    private func ensureProfile() -> UserProfileEntity {
+        if let existing = profiles.first {
+            return existing
+        }
+        let created = UserProfileEntity()
+        modelContext.insert(created)
+        return created
+    }
+
+    private func toggleNoRomanization() {
+        let user = ensureProfile()
+        let nextValue = !noRomanizationActive
+        user.manualNoRomanizationOverride = nextValue
+        try? modelContext.save()
+    }
+
+    private func toggleFreezeNewCards() {
+        let user = ensureProfile()
+        user.freezeNewCards.toggle()
+        try? modelContext.save()
+    }
+
+    private func claimTask(_ task: DailyTaskEntity) {
+        guard task.statusRaw == "claimable" else { return }
+        let user = ensureProfile()
+        user.xp += task.rewardXP
+        task.statusRaw = "done"
+        try? modelContext.save()
+    }
+
+    private func startTask(_ task: DailyTaskEntity) {
+        if task.statusRaw == "todo" {
+            task.statusRaw = "claimable"
+            try? modelContext.save()
+        }
+        session.openStudy(mode: task.targetMode)
+    }
+
+    private func toggleSRSDeck(_ card: VocabCardEntity) {
+        card.inSRSDeck.toggle()
+        try? modelContext.save()
+    }
+}
+
+#Preview {
+    MainTabShellView()
+        .modelContainer(for: HangulGOSchema.models, inMemory: true)
+}

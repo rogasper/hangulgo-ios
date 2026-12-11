@@ -5,7 +5,7 @@ import SwiftUI
 struct HangulGOApp: App {
     var body: some Scene {
         WindowGroup {
-            SetupVerificationView()
+            MainTabShellView()
         }
         .modelContainer(for: HangulGOSchema.models)
     }

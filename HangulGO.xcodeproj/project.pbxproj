@@ -12,16 +12,23 @@
 		0950332F15C03B4D74748147 /* SeedModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = B14F830D7DCDC90103DFA248 /* SeedModels.swift */; };
 		09DCFAA6619B8C3C5DEF50EB /* MascotViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 397964E648C592905CA2498E /* MascotViews.swift */; };
 		1B656C7468167236CA6831B4 /* FSRS6Scheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBE91A9BA7BDCF6372FE075A /* FSRS6Scheduler.swift */; };
+		26249D6D061FC9AD75F1FF50 /* StudySessionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA07534D938CC6FA395017B3 /* StudySessionView.swift */; };
+		27906D15D7A8601E85103652 /* MainTabShellView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2083411995AB06962298A84C /* MainTabShellView.swift */; };
 		36A7E150199BD87B4A456B0F /* HangulEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09EAF9DA295D475FBBD7632F /* HangulEngine.swift */; };
 		4D3E3B957A0AAB48DCDF4A5F /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBE6EEA7054C9A12147EC608 /* Theme.swift */; };
+		5D95D1582CB6FA95E72BFB2B /* AppSessionState.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED7FB699902043A9BEC84F6C /* AppSessionState.swift */; };
 		61DABD7DBC4C2F4786B7A752 /* SetupVerificationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D13557A740F88A55894D95E /* SetupVerificationView.swift */; };
 		671DC6309A0D5E4B33BD1A4B /* HangulGOIcons.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5C060B902506D17599E131F /* HangulGOIcons.swift */; };
 		6E5C72077109E9BB01857478 /* DesignSystemTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C3BC8682686D80BB6D629D4 /* DesignSystemTests.swift */; };
 		717F3AB2A052F67034916554 /* SeedRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47263346951284652A117CC4 /* SeedRepository.swift */; };
 		71DE9F7126CC839DB1320E3C /* fintech_korean_seed.json in Resources */ = {isa = PBXBuildFile; fileRef = 33C8DAF7BBAA7D2ABDAB5C2D /* fintech_korean_seed.json */; };
 		7E76BE96C9DC1CB53745D52E /* HangulGOApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFFE6227B47AD16FA8AA3523 /* HangulGOApp.swift */; };
+		80760C059C5F5035DAFE80CA /* ProgresView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30667F699FB3EB4F8D6DED65 /* ProgresView.swift */; };
+		94E75C3526EBF5EB800EF4F6 /* BerandaView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E1BB47F20F327058403C07B /* BerandaView.swift */; };
 		982A141BCC715BBC2F8C38F6 /* HangulGOTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8C17C200D1EDF4691EAD17D /* HangulGOTests.swift */; };
 		9879656902A35AE3A7B00E9C /* FSRS6SchedulerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4C59FF0D517412003452D1D /* FSRS6SchedulerTests.swift */; };
+		AB85D3116369C9A4B39C80AB /* ModulView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4F43EE61E8D30543184D97D /* ModulView.swift */; };
+		B56511D7E48B46FA66322007 /* GlossaryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A737E962A5B555DF30CC4EEF /* GlossaryView.swift */; };
 		E937EDED90575FD69BF7633A /* SeedRepositoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95665A11982E0DAFED6440F8 /* SeedRepositoryTests.swift */; };
 		FBFFAE8334C7F70C062FB0C6 /* HangulEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1889C9448975763B271E68B4 /* HangulEngineTests.swift */; };
 		FEB4D16DABE714594FE08323 /* SwiftDataModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC9EF4D0D84DA831A7206352 /* SwiftDataModels.swift */; };
@@ -42,18 +49,25 @@
 		0C3BC8682686D80BB6D629D4 /* DesignSystemTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystemTests.swift; sourceTree = "<group>"; };
 		0D13557A740F88A55894D95E /* SetupVerificationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupVerificationView.swift; sourceTree = "<group>"; };
 		1889C9448975763B271E68B4 /* HangulEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HangulEngineTests.swift; sourceTree = "<group>"; };
+		2083411995AB06962298A84C /* MainTabShellView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabShellView.swift; sourceTree = "<group>"; };
+		30667F699FB3EB4F8D6DED65 /* ProgresView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgresView.swift; sourceTree = "<group>"; };
 		33C8DAF7BBAA7D2ABDAB5C2D /* fintech_korean_seed.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = fintech_korean_seed.json; sourceTree = "<group>"; };
 		397964E648C592905CA2498E /* MascotViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MascotViews.swift; sourceTree = "<group>"; };
 		47263346951284652A117CC4 /* SeedRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeedRepository.swift; sourceTree = "<group>"; };
+		8E1BB47F20F327058403C07B /* BerandaView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BerandaView.swift; sourceTree = "<group>"; };
 		95665A11982E0DAFED6440F8 /* SeedRepositoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeedRepositoryTests.swift; sourceTree = "<group>"; };
 		A4C59FF0D517412003452D1D /* FSRS6SchedulerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FSRS6SchedulerTests.swift; sourceTree = "<group>"; };
 		A5C060B902506D17599E131F /* HangulGOIcons.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HangulGOIcons.swift; sourceTree = "<group>"; };
+		A737E962A5B555DF30CC4EEF /* GlossaryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlossaryView.swift; sourceTree = "<group>"; };
 		AC9EF4D0D84DA831A7206352 /* SwiftDataModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwiftDataModels.swift; sourceTree = "<group>"; };
 		AFCA216834D9A8B03C174FCE /* KoreanTTSService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KoreanTTSService.swift; sourceTree = "<group>"; };
 		B14F830D7DCDC90103DFA248 /* SeedModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeedModels.swift; sourceTree = "<group>"; };
 		BD21813CF77979B514D014CE /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		CBE91A9BA7BDCF6372FE075A /* FSRS6Scheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FSRS6Scheduler.swift; sourceTree = "<group>"; };
 		E8C17C200D1EDF4691EAD17D /* HangulGOTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HangulGOTests.swift; sourceTree = "<group>"; };
+		ED7FB699902043A9BEC84F6C /* AppSessionState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSessionState.swift; sourceTree = "<group>"; };
+		F4F43EE61E8D30543184D97D /* ModulView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModulView.swift; sourceTree = "<group>"; };
+		FA07534D938CC6FA395017B3 /* StudySessionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudySessionView.swift; sourceTree = "<group>"; };
 		FAA244D788D875EBB5F83073 /* HangulGO.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = HangulGO.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		FBE6EEA7054C9A12147EC608 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		FF954BD636EC5AD2C13112D0 /* HangulGOTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = HangulGOTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -73,7 +87,9 @@
 		0DC70D149E83C83ADFFC5E47 /* App */ = {
 			isa = PBXGroup;
 			children = (
+				ED7FB699902043A9BEC84F6C /* AppSessionState.swift */,
 				FFFE6227B47AD16FA8AA3523 /* HangulGOApp.swift */,
+				2083411995AB06962298A84C /* MainTabShellView.swift */,
 				0D13557A740F88A55894D95E /* SetupVerificationView.swift */,
 			);
 			path = App;
@@ -87,6 +103,14 @@
 			path = Models;
 			sourceTree = "<group>";
 		};
+		25783D58EEB0A72342327729 /* Modules */ = {
+			isa = PBXGroup;
+			children = (
+				F4F43EE61E8D30543184D97D /* ModulView.swift */,
+			);
+			path = Modules;
+			sourceTree = "<group>";
+		};
 		39985BE30C07B4160F8E42B1 /* HangulGO */ = {
 			isa = PBXGroup;
 			children = (
@@ -94,6 +118,7 @@
 				DA2120EE5360034B48C9D1F0 /* Core */,
 				46C83D5D21FDB48A68154452 /* Data */,
 				ACDD6151AFEEBF4808AB154D /* DesignSystem */,
+				8D62E784F08BBE21F6635050 /* Features */,
 				73DD80BC645FD7E73C6C7C89 /* Resources */,
 			);
 			path = HangulGO;
@@ -106,6 +131,30 @@
 				048688795F693E1BC2AE2D61 /* Seed */,
 			);
 			path = Data;
+			sourceTree = "<group>";
+		};
+		64A79F993151B4B8E1DA84BA /* Progress */ = {
+			isa = PBXGroup;
+			children = (
+				30667F699FB3EB4F8D6DED65 /* ProgresView.swift */,
+			);
+			path = Progress;
+			sourceTree = "<group>";
+		};
+		71FFFBB0DCA84BBDA783EA5F /* Glossary */ = {
+			isa = PBXGroup;
+			children = (
+				A737E962A5B555DF30CC4EEF /* GlossaryView.swift */,
+			);
+			path = Glossary;
+			sourceTree = "<group>";
+		};
+		722E3E8C415CBF96B7B0D1DB /* Study */ = {
+			isa = PBXGroup;
+			children = (
+				FA07534D938CC6FA395017B3 /* StudySessionView.swift */,
+			);
+			path = Study;
 			sourceTree = "<group>";
 		};
 		735EAD1404635CA55629E4AF /* HangulGOTests */ = {
@@ -127,6 +176,26 @@
 				33C8DAF7BBAA7D2ABDAB5C2D /* fintech_korean_seed.json */,
 			);
 			path = Resources;
+			sourceTree = "<group>";
+		};
+		8D62E784F08BBE21F6635050 /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				71FFFBB0DCA84BBDA783EA5F /* Glossary */,
+				943E2F769758D04B7745A802 /* Home */,
+				25783D58EEB0A72342327729 /* Modules */,
+				64A79F993151B4B8E1DA84BA /* Progress */,
+				722E3E8C415CBF96B7B0D1DB /* Study */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		943E2F769758D04B7745A802 /* Home */ = {
+			isa = PBXGroup;
+			children = (
+				8E1BB47F20F327058403C07B /* BerandaView.swift */,
+			);
+			path = Home;
 			sourceTree = "<group>";
 		};
 		9A654D99A60BB17AA3AE0DFD = {
@@ -189,13 +258,6 @@
 				AFCA216834D9A8B03C174FCE /* KoreanTTSService.swift */,
 			);
 			path = TTS;
-			sourceTree = "<group>";
-		};
-		"TEMP_A7E4B6B0-F1FA-4A28-819D-E9FCBB02D0BB" /* Features */ = {
-			isa = PBXGroup;
-			children = (
-			);
-			path = Features;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -303,15 +365,22 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				5D95D1582CB6FA95E72BFB2B /* AppSessionState.swift in Sources */,
+				94E75C3526EBF5EB800EF4F6 /* BerandaView.swift in Sources */,
 				1B656C7468167236CA6831B4 /* FSRS6Scheduler.swift in Sources */,
+				B56511D7E48B46FA66322007 /* GlossaryView.swift in Sources */,
 				36A7E150199BD87B4A456B0F /* HangulEngine.swift in Sources */,
 				7E76BE96C9DC1CB53745D52E /* HangulGOApp.swift in Sources */,
 				671DC6309A0D5E4B33BD1A4B /* HangulGOIcons.swift in Sources */,
 				03A54C54FFDB887BAC058EE5 /* KoreanTTSService.swift in Sources */,
+				27906D15D7A8601E85103652 /* MainTabShellView.swift in Sources */,
 				09DCFAA6619B8C3C5DEF50EB /* MascotViews.swift in Sources */,
+				AB85D3116369C9A4B39C80AB /* ModulView.swift in Sources */,
+				80760C059C5F5035DAFE80CA /* ProgresView.swift in Sources */,
 				0950332F15C03B4D74748147 /* SeedModels.swift in Sources */,
 				717F3AB2A052F67034916554 /* SeedRepository.swift in Sources */,
 				61DABD7DBC4C2F4786B7A752 /* SetupVerificationView.swift in Sources */,
+				26249D6D061FC9AD75F1FF50 /* StudySessionView.swift in Sources */,
 				FEB4D16DABE714594FE08323 /* SwiftDataModels.swift in Sources */,
 				4D3E3B957A0AAB48DCDF4A5F /* Theme.swift in Sources */,
 			);
