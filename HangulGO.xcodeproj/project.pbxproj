@@ -29,6 +29,8 @@
 		9879656902A35AE3A7B00E9C /* FSRS6SchedulerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4C59FF0D517412003452D1D /* FSRS6SchedulerTests.swift */; };
 		AB85D3116369C9A4B39C80AB /* ModulView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4F43EE61E8D30543184D97D /* ModulView.swift */; };
 		B56511D7E48B46FA66322007 /* GlossaryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A737E962A5B555DF30CC4EEF /* GlossaryView.swift */; };
+		CEE3592D30CD0287008D3481 /* StudyMode2EarDrillView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEE3592C30CD0284008D3481 /* StudyMode2EarDrillView.swift */; };
+		CEE3592F30CE8A26008D3481 /* StudyMode1SyllableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEE3592E30CE8A19008D3481 /* StudyMode1SyllableView.swift */; };
 		E937EDED90575FD69BF7633A /* SeedRepositoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95665A11982E0DAFED6440F8 /* SeedRepositoryTests.swift */; };
 		FBFFAE8334C7F70C062FB0C6 /* HangulEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1889C9448975763B271E68B4 /* HangulEngineTests.swift */; };
 		FEB4D16DABE714594FE08323 /* SwiftDataModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC9EF4D0D84DA831A7206352 /* SwiftDataModels.swift */; };
@@ -64,6 +66,8 @@
 		B14F830D7DCDC90103DFA248 /* SeedModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeedModels.swift; sourceTree = "<group>"; };
 		BD21813CF77979B514D014CE /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		CBE91A9BA7BDCF6372FE075A /* FSRS6Scheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FSRS6Scheduler.swift; sourceTree = "<group>"; };
+		CEE3592C30CD0284008D3481 /* StudyMode2EarDrillView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudyMode2EarDrillView.swift; sourceTree = "<group>"; };
+		CEE3592E30CE8A19008D3481 /* StudyMode1SyllableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudyMode1SyllableView.swift; sourceTree = "<group>"; };
 		E8C17C200D1EDF4691EAD17D /* HangulGOTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HangulGOTests.swift; sourceTree = "<group>"; };
 		ED7FB699902043A9BEC84F6C /* AppSessionState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSessionState.swift; sourceTree = "<group>"; };
 		F4F43EE61E8D30543184D97D /* ModulView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModulView.swift; sourceTree = "<group>"; };
@@ -152,6 +156,8 @@
 		722E3E8C415CBF96B7B0D1DB /* Study */ = {
 			isa = PBXGroup;
 			children = (
+				CEE3592E30CE8A19008D3481 /* StudyMode1SyllableView.swift */,
+				CEE3592C30CD0284008D3481 /* StudyMode2EarDrillView.swift */,
 				FA07534D938CC6FA395017B3 /* StudySessionView.swift */,
 			);
 			path = Study;
@@ -370,8 +376,10 @@
 				1B656C7468167236CA6831B4 /* FSRS6Scheduler.swift in Sources */,
 				B56511D7E48B46FA66322007 /* GlossaryView.swift in Sources */,
 				36A7E150199BD87B4A456B0F /* HangulEngine.swift in Sources */,
+				CEE3592F30CE8A26008D3481 /* StudyMode1SyllableView.swift in Sources */,
 				7E76BE96C9DC1CB53745D52E /* HangulGOApp.swift in Sources */,
 				671DC6309A0D5E4B33BD1A4B /* HangulGOIcons.swift in Sources */,
+				CEE3592D30CD0287008D3481 /* StudyMode2EarDrillView.swift in Sources */,
 				03A54C54FFDB887BAC058EE5 /* KoreanTTSService.swift in Sources */,
 				27906D15D7A8601E85103652 /* MainTabShellView.swift in Sources */,
 				09DCFAA6619B8C3C5DEF50EB /* MascotViews.swift in Sources */,
