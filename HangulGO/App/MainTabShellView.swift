@@ -151,41 +151,47 @@ struct MainTabShellView: View {
     // MARK: - Floating Dark Pill Dock
 
     private var floatingPillDock: some View {
-        HStack(spacing: 0) {
-            dockTabButton(tab: .beranda, icon: .home, label: "Beranda")
-            dockTabButton(tab: .modul, icon: .blocks, label: "Modul")
-
+        ZStack(alignment: .bottom) {
+            HStack(spacing: 0){
+                dockTabButton(tab: .beranda, icon: .home, label: "Beranda")
+                dockTabButton(tab: .modul, icon: .blocks, label: "Modul")
+                
+                Color.clear
+                    .frame(height: 40)
+                    .frame(maxWidth: .infinity)
+                
+                dockTabButton(tab: .glossary, icon: .bookCode, label: "Glossary")
+                dockTabButton(tab: .progres, icon: .userChart, label: "Progres")
+            }
+            .padding(.horizontal, 10)
+            .padding(.vertical, 8)
+            .background(HangulGOColor.onyx800)
+            .clipShape(Capsule())
+            .overlay(
+                Capsule()
+                    .stroke(HangulGOColor.onyx700, lineWidth: 1)
+            )
+            .shadow(color: Color.black.opacity(0.35), radius: 16, x: 0, y: 8)
+            
             Button {
                 session.openStudy(mode: 1)
             } label: {
                 VStack(spacing: 2) {
-                    HangulGOIcon(kind: .bolt, size: 16, color: HangulGOColor.onyx800)
+                    HangulGOIcon(kind: .bolt, size: 17, color: HangulGOColor.onyx800)
+                    
                     Text("MULAI")
                         .font(.system(size: 9, weight: .black))
                         .foregroundStyle(HangulGOColor.onyx800)
                 }
-                .frame(width: 58, height: 58)
+                .frame(width: 60, height: 60)
                 .background(HangulGOColor.volt500)
                 .clipShape(Circle())
                 .overlay(Circle().stroke(HangulGOColor.onyx800, lineWidth: 4))
-                .shadow(color: HangulGOColor.volt500.opacity(0.45), radius: 10, x: 0, y: 6)
+                .shadow(color: HangulGOColor.volt500.opacity(0.45),radius: 10, x: 0, y: 6)
             }
             .buttonStyle(NeoPressButtonStyle(scale: 0.94))
-            .offset(y: -14)
-            .frame(maxWidth: .infinity)
-
-            dockTabButton(tab: .glossary, icon: .bookCode, label: "Glossary")
-            dockTabButton(tab: .progres, icon: .userChart, label: "Progres")
+            .padding(.bottom, 16)
         }
-        .padding(.horizontal, 10)
-        .padding(.vertical, 8)
-        .background(HangulGOColor.onyx800)
-        .clipShape(Capsule())
-        .overlay(
-            Capsule()
-                .stroke(HangulGOColor.onyx700, lineWidth: 1)
-        )
-        .shadow(color: Color.black.opacity(0.35), radius: 16, x: 0, y: 8)
     }
 
     private func dockTabButton(tab: AppTab, icon: HangulGOIconKind, label: String) -> some View {
