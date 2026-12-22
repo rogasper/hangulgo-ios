@@ -127,7 +127,7 @@ struct BerandaView: View {
 
                 Spacer()
 
-                MascotCapCharView(size: 62)
+                MascotSyllableBotView(size: 62)
             }
 
             HStack(spacing: 8) {
@@ -203,7 +203,7 @@ struct BerandaView: View {
 
                 Spacer(minLength: 4)
 
-                MascotFlowerBatchimView(size: 54)
+                MascotBatchimStackView(size: 56)
             }
 
             HStack(spacing: 8) {

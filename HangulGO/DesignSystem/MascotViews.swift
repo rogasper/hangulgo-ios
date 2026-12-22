@@ -1,298 +1,279 @@
 import SwiftUI
 
-/// Purple clay character wearing a Volt Lime "GO!" cap and pixel sunglasses.
-struct MascotCapCharView: View {
+/// Original HangulGO Brand Mascot 1:
+/// Friendly Hangul Syllable Block Robot with signal antenna, terminal visor, and FinTech Won (₩) emblem.
+struct MascotSyllableBotView: View {
     var size: CGFloat = 64
 
     var body: some View {
         let s = size / 120.0
-        let stroke = max(1.8, 3.5 * s)
+        let stroke = max(1.8, 3.6 * s)
 
         ZStack {
-            // Legs
-            HStack(spacing: 16 * s) {
-                RoundedRectangle(cornerRadius: 6 * s)
-                    .fill(Color(hex: 0x7C5CFF))
-                    .frame(width: 12 * s, height: 14 * s)
-                    .overlay(RoundedRectangle(cornerRadius: 6 * s).stroke(HangulGOColor.onyx800, lineWidth: stroke))
-                RoundedRectangle(cornerRadius: 6 * s)
-                    .fill(Color(hex: 0x7C5CFF))
-                    .frame(width: 12 * s, height: 14 * s)
-                    .overlay(RoundedRectangle(cornerRadius: 6 * s).stroke(HangulGOColor.onyx800, lineWidth: stroke))
+            // Side ear nubs (PopSky)
+            HStack(spacing: 74 * s) {
+                RoundedRectangle(cornerRadius: 5 * s, style: .continuous)
+                    .fill(HangulGOColor.popSky)
+                    .frame(width: 11 * s, height: 22 * s)
+                    .overlay(RoundedRectangle(cornerRadius: 5 * s, style: .continuous).stroke(HangulGOColor.onyx800, lineWidth: stroke * 0.9))
+                RoundedRectangle(cornerRadius: 5 * s, style: .continuous)
+                    .fill(HangulGOColor.popSky)
+                    .frame(width: 11 * s, height: 22 * s)
+                    .overlay(RoundedRectangle(cornerRadius: 5 * s, style: .continuous).stroke(HangulGOColor.onyx800, lineWidth: stroke * 0.9))
             }
-            .offset(y: 43 * s)
+            .offset(y: 6 * s)
 
-            // Main purple clay body
-            RoundedRectangle(cornerRadius: 28 * s, style: .continuous)
+            // Geometric signal antenna
+            VStack(spacing: 0) {
+                Circle()
+                    .fill(HangulGOColor.volt500)
+                    .frame(width: 15 * s, height: 15 * s)
+                    .overlay(Circle().stroke(HangulGOColor.onyx800, lineWidth: stroke * 0.9))
+                Rectangle()
+                    .fill(HangulGOColor.onyx800)
+                    .frame(width: 4 * s, height: 12 * s)
+            }
+            .offset(y: -44 * s)
+
+            // Main rounded syllable-block chassis (PopViolet gradient)
+            RoundedRectangle(cornerRadius: 24 * s, style: .continuous)
                 .fill(
                     LinearGradient(
-                        colors: [Color(hex: 0xC4B5FD), HangulGOColor.popViolet, Color(hex: 0x6D4AFF)],
+                        colors: [Color(hex: 0xB89EFF), HangulGOColor.popViolet],
                         startPoint: .topLeading,
                         endPoint: .bottomTrailing
                     )
                 )
-                .frame(width: 68 * s, height: 60 * s)
+                .frame(width: 78 * s, height: 74 * s)
                 .overlay(
-                    RoundedRectangle(cornerRadius: 28 * s, style: .continuous)
+                    RoundedRectangle(cornerRadius: 24 * s, style: .continuous)
                         .stroke(HangulGOColor.onyx800, lineWidth: stroke)
                 )
-                .offset(y: 12 * s)
+                .offset(y: 6 * s)
 
-            // Volt Lime Cap dome
-            UnevenRoundedRectangle(
-                topLeadingRadius: 26 * s,
-                bottomLeadingRadius: 4 * s,
-                bottomTrailingRadius: 4 * s,
-                topTrailingRadius: 26 * s
-            )
-            .fill(
-                LinearGradient(
-                    colors: [HangulGOColor.volt300, HangulGOColor.volt500],
-                    startPoint: .topLeading,
-                    endPoint: .bottomTrailing
-                )
-            )
-            .frame(width: 60 * s, height: 26 * s)
-            .overlay(
-                UnevenRoundedRectangle(
-                    topLeadingRadius: 26 * s,
-                    bottomLeadingRadius: 4 * s,
-                    bottomTrailingRadius: 4 * s,
-                    topTrailingRadius: 26 * s
-                )
-                .stroke(HangulGOColor.onyx800, lineWidth: stroke)
-            )
-            .overlay(
-                Text("GO!")
-                    .font(.system(size: 11 * s, weight: .black))
-                    .foregroundStyle(HangulGOColor.onyx800)
-                    .offset(y: -1 * s)
-            )
-            .offset(y: -26 * s)
-
-            // Cap visor
-            Capsule()
-                .fill(HangulGOColor.volt500)
-                .frame(width: 56 * s, height: 9 * s)
-                .overlay(Capsule().stroke(HangulGOColor.onyx800, lineWidth: stroke * 0.9))
-                .rotationEffect(.degrees(4))
-                .offset(x: -6 * s, y: -15 * s)
-
-            // Pixel sunglasses
-            HStack(spacing: 4 * s) {
-                RoundedRectangle(cornerRadius: 3 * s)
-                    .fill(HangulGOColor.onyx800)
-                    .frame(width: 22 * s, height: 14 * s)
-                    .overlay(alignment: .topLeading) {
-                        Rectangle()
-                            .fill(HangulGOColor.volt400)
-                            .frame(width: 5 * s, height: 3 * s)
-                            .padding(.top, 3 * s)
-                            .padding(.leading, 4 * s)
-                    }
-                RoundedRectangle(cornerRadius: 3 * s)
-                    .fill(HangulGOColor.onyx800)
-                    .frame(width: 22 * s, height: 14 * s)
-                    .overlay(alignment: .topLeading) {
-                        Rectangle()
-                            .fill(HangulGOColor.volt400)
-                            .frame(width: 5 * s, height: 3 * s)
-                            .padding(.top, 3 * s)
-                            .padding(.leading, 4 * s)
-                    }
-            }
-            .overlay(
-                Rectangle()
-                    .fill(HangulGOColor.onyx800)
-                    .frame(width: 10 * s, height: 4 * s)
-            )
-            .offset(y: 3 * s)
-
-            // Smile
-            Path { path in
-                path.move(to: CGPoint(x: 52 * s, y: 78 * s))
-                path.addQuadCurve(
-                    to: CGPoint(x: 68 * s, y: 78 * s),
-                    control: CGPoint(x: 60 * s, y: 84 * s)
-                )
-            }
-            .stroke(HangulGOColor.onyx800, style: StrokeStyle(lineWidth: stroke * 0.9, lineCap: .round))
-
-            // ㄱ chest badge
-            Circle()
-                .fill(HangulGOColor.volt500)
-                .frame(width: 16 * s, height: 16 * s)
-                .overlay(Circle().stroke(HangulGOColor.onyx800, lineWidth: max(1.4, 2.5 * s)))
+            // Dark terminal visor face
+            RoundedRectangle(cornerRadius: 14 * s, style: .continuous)
+                .fill(HangulGOColor.onyx800)
+                .frame(width: 58 * s, height: 34 * s)
                 .overlay(
-                    Text("ㄱ")
-                        .font(.system(size: 10 * s, weight: .black))
-                        .foregroundStyle(HangulGOColor.onyx800)
-                )
-                .offset(y: 31 * s)
-        }
-        .frame(width: size, height: size)
-        .accessibilityHidden(true)
-    }
-}
-
-/// Coral-faced flower character with Volt Lime petals and "받침!" sticker badge.
-struct MascotFlowerBatchimView: View {
-    var size: CGFloat = 56
-
-    var body: some View {
-        let s = size / 120.0
-        let stroke = max(1.8, 3.5 * s)
-
-        ZStack {
-            // 8 petals
-            ForEach(0..<8, id: \.self) { index in
-                let angle = Double(index) * (.pi / 4.0)
-                let radius: CGFloat = 34 * s
-                Circle()
-                    .fill(index.isMultiple(of: 2) ? HangulGOColor.volt500 : HangulGOColor.volt400)
-                    .frame(width: 30 * s, height: 30 * s)
-                    .overlay(Circle().stroke(HangulGOColor.onyx800, lineWidth: stroke))
-                    .offset(
-                        x: CGFloat(cos(angle)) * radius,
-                        y: CGFloat(sin(angle)) * radius
-                    )
-            }
-
-            // Coral center face
-            Circle()
-                .fill(HangulGOColor.popCoral)
-                .frame(width: 54 * s, height: 54 * s)
-                .overlay(Circle().stroke(HangulGOColor.onyx800, lineWidth: stroke))
-
-            // Eyes
-            HStack(spacing: 12 * s) {
-                Circle()
-                    .fill(HangulGOColor.onyx800)
-                    .frame(width: 9 * s, height: 9 * s)
-                    .overlay(alignment: .topTrailing) {
-                        Circle()
-                            .fill(HangulGOColor.paper50)
-                            .frame(width: 3 * s, height: 3 * s)
-                            .padding(1.5 * s)
+                    VStack(spacing: 4 * s) {
+                        HStack(spacing: 14 * s) {
+                            RoundedRectangle(cornerRadius: 3 * s)
+                                .fill(HangulGOColor.volt400)
+                                .frame(width: 9 * s, height: 11 * s)
+                            RoundedRectangle(cornerRadius: 3 * s)
+                                .fill(HangulGOColor.volt400)
+                                .frame(width: 9 * s, height: 11 * s)
+                        }
+                        Path { p in
+                            p.move(to: CGPoint(x: 0, y: 0))
+                            p.addQuadCurve(
+                                to: CGPoint(x: 16 * s, y: 0),
+                                control: CGPoint(x: 8 * s, y: 6 * s)
+                            )
+                        }
+                        .stroke(HangulGOColor.volt400, style: StrokeStyle(lineWidth: max(1.4, 2.6 * s), lineCap: .round))
+                        .frame(width: 16 * s, height: 6 * s)
                     }
-                Circle()
-                    .fill(HangulGOColor.onyx800)
-                    .frame(width: 9 * s, height: 9 * s)
-                    .overlay(alignment: .topTrailing) {
-                        Circle()
-                            .fill(HangulGOColor.paper50)
-                            .frame(width: 3 * s, height: 3 * s)
-                            .padding(1.5 * s)
-                    }
-            }
-            .offset(y: -5 * s)
-
-            // Smile
-            Path { path in
-                path.move(to: CGPoint(x: 51 * s, y: 67 * s))
-                path.addQuadCurve(
-                    to: CGPoint(x: 69 * s, y: 67 * s),
-                    control: CGPoint(x: 60 * s, y: 74 * s)
                 )
-            }
-            .stroke(HangulGOColor.onyx800, style: StrokeStyle(lineWidth: stroke * 0.9, lineCap: .round))
+                .offset(y: -2 * s)
 
-            // "받침!" badge
-            Text("받침!")
-                .font(.system(size: 10 * s, weight: .heavy))
-                .foregroundStyle(HangulGOColor.paper50)
-                .padding(.horizontal, 8 * s)
-                .padding(.vertical, 3 * s)
-                .background(HangulGOColor.popViolet)
+            // Bottom FinTech Won (₩) emblem pill
+            Text("₩")
+                .font(.system(size: 13 * s, weight: .black))
+                .foregroundStyle(HangulGOColor.onyx800)
+                .frame(width: 26 * s, height: 20 * s)
+                .background(HangulGOColor.volt500)
                 .clipShape(Capsule())
-                .overlay(Capsule().stroke(HangulGOColor.onyx800, lineWidth: max(1.4, 2.5 * s)))
-                .rotationEffect(.degrees(-10))
-                .offset(x: 26 * s, y: 34 * s)
+                .overlay(Capsule().stroke(HangulGOColor.onyx800, lineWidth: max(1.4, 2.6 * s)))
+                .offset(y: 35 * s)
         }
         .frame(width: size, height: size)
         .accessibilityHidden(true)
     }
 }
 
-/// Violet camera character with lime shutter, lens glint, and "한글" pill badge.
-struct MascotCamHangulView: View {
+/// Original HangulGO Brand Mascot 2:
+/// Stacked Syllable + Batchim Foundation Companion (C+V tile resting on a PopCoral "받침" block).
+struct MascotBatchimStackView: View {
     var size: CGFloat = 56
 
     var body: some View {
         let s = size / 120.0
-        let stroke = max(1.8, 3.5 * s)
+        let stroke = max(1.8, 3.6 * s)
 
         ZStack {
-            // Lime legs
-            HStack(spacing: 16 * s) {
-                RoundedRectangle(cornerRadius: 5 * s)
-                    .fill(HangulGOColor.volt500)
-                    .frame(width: 10 * s, height: 14 * s)
-                    .overlay(RoundedRectangle(cornerRadius: 5 * s).stroke(HangulGOColor.onyx800, lineWidth: stroke * 0.9))
-                RoundedRectangle(cornerRadius: 5 * s)
-                    .fill(HangulGOColor.volt500)
-                    .frame(width: 10 * s, height: 14 * s)
-                    .overlay(RoundedRectangle(cornerRadius: 5 * s).stroke(HangulGOColor.onyx800, lineWidth: stroke * 0.9))
+            // Upper Volt Lime C+V syllable tile
+            RoundedRectangle(cornerRadius: 18 * s, style: .continuous)
+                .fill(
+                    LinearGradient(
+                        colors: [HangulGOColor.volt300, HangulGOColor.volt500],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    )
+                )
+                .frame(width: 72 * s, height: 52 * s)
+                .overlay(
+                    RoundedRectangle(cornerRadius: 18 * s, style: .continuous)
+                        .stroke(HangulGOColor.onyx800, lineWidth: stroke)
+                )
+                .overlay(
+                    VStack(spacing: 4 * s) {
+                        HStack(spacing: 16 * s) {
+                            Circle()
+                                .fill(HangulGOColor.onyx800)
+                                .frame(width: 8 * s, height: 8 * s)
+                            Circle()
+                                .fill(HangulGOColor.onyx800)
+                                .frame(width: 8 * s, height: 8 * s)
+                        }
+                        HStack(spacing: 14 * s) {
+                            Circle()
+                                .fill(HangulGOColor.popCoral.opacity(0.65))
+                                .frame(width: 7 * s, height: 5 * s)
+                            Path { p in
+                                p.move(to: CGPoint(x: 0, y: 0))
+                                p.addQuadCurve(
+                                    to: CGPoint(x: 14 * s, y: 0),
+                                    control: CGPoint(x: 7 * s, y: 6 * s)
+                                )
+                            }
+                            .stroke(HangulGOColor.onyx800, style: StrokeStyle(lineWidth: max(1.4, 2.8 * s), lineCap: .round))
+                            .frame(width: 14 * s, height: 6 * s)
+                            Circle()
+                                .fill(HangulGOColor.popCoral.opacity(0.65))
+                                .frame(width: 7 * s, height: 5 * s)
+                        }
+                    }
+                )
+                .offset(y: -14 * s)
+
+            // Lower PopCoral Batchim foundation block
+            RoundedRectangle(cornerRadius: 14 * s, style: .continuous)
+                .fill(HangulGOColor.popCoral)
+                .frame(width: 78 * s, height: 34 * s)
+                .overlay(
+                    RoundedRectangle(cornerRadius: 14 * s, style: .continuous)
+                        .stroke(HangulGOColor.onyx800, lineWidth: stroke)
+                )
+                .overlay(
+                    Text("받침")
+                        .font(.system(size: 16 * s, weight: .black))
+                        .foregroundStyle(HangulGOColor.paper50)
+                )
+                .offset(y: 28 * s)
+
+            // Top-right PopSky geometric spark diamond
+            RoundedRectangle(cornerRadius: 3 * s)
+                .fill(HangulGOColor.popSky)
+                .frame(width: 14 * s, height: 14 * s)
+                .overlay(RoundedRectangle(cornerRadius: 3 * s).stroke(HangulGOColor.onyx800, lineWidth: max(1.3, 2.4 * s)))
+                .rotationEffect(.degrees(45))
+                .offset(x: 36 * s, y: -38 * s)
+        }
+        .frame(width: size, height: size)
+        .accessibilityHidden(true)
+    }
+}
+
+/// Original HangulGO Brand Mascot 3:
+/// Backend Spec Microchip Companion with 8 Volt Lime pins, Onyx display, and "한글" corner badge.
+struct MascotSpecChipView: View {
+    var size: CGFloat = 56
+
+    var body: some View {
+        let s = size / 120.0
+        let stroke = max(1.7, 3.4 * s)
+
+        ZStack {
+            // Vertical circuit pins (top & bottom)
+            VStack(spacing: 68 * s) {
+                HStack(spacing: 20 * s) {
+                    chipPin(width: 10 * s, height: 12 * s, stroke: stroke)
+                    chipPin(width: 10 * s, height: 12 * s, stroke: stroke)
+                }
+                HStack(spacing: 20 * s) {
+                    chipPin(width: 10 * s, height: 12 * s, stroke: stroke)
+                    chipPin(width: 10 * s, height: 12 * s, stroke: stroke)
+                }
             }
-            .offset(y: 39 * s)
 
-            // Top shutter block
-            RoundedRectangle(cornerRadius: 7 * s)
-                .fill(HangulGOColor.volt500)
-                .frame(width: 24 * s, height: 14 * s)
-                .overlay(RoundedRectangle(cornerRadius: 7 * s).stroke(HangulGOColor.onyx800, lineWidth: stroke))
-                .offset(x: -14 * s, y: -30 * s)
+            // Horizontal circuit pins (left & right)
+            HStack(spacing: 68 * s) {
+                VStack(spacing: 20 * s) {
+                    chipPin(width: 12 * s, height: 10 * s, stroke: stroke)
+                    chipPin(width: 12 * s, height: 10 * s, stroke: stroke)
+                }
+                VStack(spacing: 20 * s) {
+                    chipPin(width: 12 * s, height: 10 * s, stroke: stroke)
+                    chipPin(width: 12 * s, height: 10 * s, stroke: stroke)
+                }
+            }
 
-            // Camera body
+            // Microchip chassis (PopViolet)
             RoundedRectangle(cornerRadius: 20 * s, style: .continuous)
                 .fill(HangulGOColor.popViolet)
-                .frame(width: 80 * s, height: 58 * s)
+                .frame(width: 72 * s, height: 72 * s)
                 .overlay(
                     RoundedRectangle(cornerRadius: 20 * s, style: .continuous)
                         .stroke(HangulGOColor.onyx800, lineWidth: stroke)
                 )
-                .offset(y: 3 * s)
 
-            // Lens
-            ZStack {
-                Circle()
-                    .fill(HangulGOColor.paper50)
-                    .frame(width: 40 * s, height: 40 * s)
-                    .overlay(Circle().stroke(HangulGOColor.onyx800, lineWidth: stroke))
+            // Inner Onyx800 screen with friendly eyes & audio-wave smile
+            RoundedRectangle(cornerRadius: 12 * s, style: .continuous)
+                .fill(HangulGOColor.onyx800)
+                .frame(width: 50 * s, height: 46 * s)
+                .overlay(
+                    VStack(spacing: 5 * s) {
+                        HStack(spacing: 12 * s) {
+                            Circle()
+                                .fill(HangulGOColor.volt400)
+                                .frame(width: 8 * s, height: 8 * s)
+                            Circle()
+                                .fill(HangulGOColor.volt400)
+                                .frame(width: 8 * s, height: 8 * s)
+                        }
+                        HStack(spacing: 3 * s) {
+                            Capsule().fill(HangulGOColor.popSky).frame(width: 3 * s, height: 6 * s)
+                            Capsule().fill(HangulGOColor.volt400).frame(width: 3 * s, height: 10 * s)
+                            Capsule().fill(HangulGOColor.volt400).frame(width: 3 * s, height: 7 * s)
+                            Capsule().fill(HangulGOColor.popSky).frame(width: 3 * s, height: 6 * s)
+                        }
+                    }
+                )
 
-                Circle()
-                    .fill(HangulGOColor.onyx800)
-                    .frame(width: 22 * s, height: 22 * s)
-
-                Circle()
-                    .fill(HangulGOColor.volt500)
-                    .frame(width: 7 * s, height: 7 * s)
-                    .offset(x: 4 * s, y: -4 * s)
-            }
-            .offset(y: 3 * s)
-
-            // "한글" pill badge
+            // Top-right "한글" sticker pill
             Text("한글")
                 .font(.system(size: 11 * s, weight: .black))
                 .foregroundStyle(HangulGOColor.onyx800)
-                .padding(.horizontal, 8 * s)
-                .padding(.vertical, 4 * s)
+                .padding(.horizontal, 7 * s)
+                .padding(.vertical, 3 * s)
                 .background(HangulGOColor.volt500)
                 .clipShape(Capsule())
-                .overlay(Capsule().stroke(HangulGOColor.onyx800, lineWidth: max(1.4, 2.5 * s)))
+                .overlay(Capsule().stroke(HangulGOColor.onyx800, lineWidth: max(1.3, 2.4 * s)))
                 .rotationEffect(.degrees(8))
-                .offset(x: 32 * s, y: -34 * s)
+                .offset(x: 30 * s, y: -34 * s)
         }
         .frame(width: size, height: size)
         .accessibilityHidden(true)
     }
+
+    private func chipPin(width: CGFloat, height: CGFloat, stroke: CGFloat) -> some View {
+        RoundedRectangle(cornerRadius: min(width, height) * 0.35, style: .continuous)
+            .fill(HangulGOColor.volt500)
+            .frame(width: width, height: height)
+            .overlay(
+                RoundedRectangle(cornerRadius: min(width, height) * 0.35, style: .continuous)
+                    .stroke(HangulGOColor.onyx800, lineWidth: stroke * 0.85)
+            )
+    }
 }
 
 #Preview {
-    HStack(spacing: 20) {
-        MascotFlowerBatchimView(size: 64)
-        MascotCapCharView(size: 72)
-        MascotCamHangulView(size: 64)
+    HStack(spacing: 24) {
+        MascotBatchimStackView(size: 64)
+        MascotSyllableBotView(size: 72)
+        MascotSpecChipView(size: 64)
     }
     .padding()
     .background(HangulGOColor.paper100)

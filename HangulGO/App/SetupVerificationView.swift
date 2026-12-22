@@ -73,7 +73,7 @@ struct SetupVerificationView: View {
 
                     Spacer()
 
-                    MascotCapCharView(size: 68)
+                    MascotSyllableBotView(size: 68)
                 }
                 .padding(20)
                 .neoStickerCard(fill: HangulGOColor.volt500)
@@ -117,7 +117,7 @@ struct SetupVerificationView: View {
                             .foregroundStyle(HangulGOColor.onyx800)
                     }
                     Spacer()
-                    MascotFlowerBatchimView(size: 46)
+                    MascotBatchimStackView(size: 48)
                 }
                 .padding(16)
                 .neoStickerCard(fill: HangulGOColor.paper50, cornerRadius: 18, shadow: .small)

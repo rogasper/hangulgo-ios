@@ -47,7 +47,7 @@ struct ProgresView: View {
 
                 Spacer()
 
-                MascotCamHangulView(size: 56)
+                MascotSpecChipView(size: 58)
             }
 
             HStack(spacing: 8) {
