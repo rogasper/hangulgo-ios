@@ -103,9 +103,14 @@ struct MainTabShellView: View {
             if session.studyModeOpen {
                 StudySessionView(
                     session: session,
+                    tts: tts,
+                    payload: session.seedPayload,
                     xp: profile?.xp ?? 480,
                     noRomanizationActive: noRomanizationActive,
-                    onToggleNoRomanization: toggleNoRomanization
+                    onToggleNoRomanization: toggleNoRomanization,
+                    onEarnXP: earnXP,
+                    onRecordMastery: recordMastery,
+                    onReviewWordWithFSRS: reviewWordWithFSRS
                 )
                 .transition(.move(edge: .bottom).combined(with: .opacity))
                 .zIndex(20)
@@ -239,6 +244,32 @@ struct MainTabShellView: View {
             try? modelContext.save()
         }
         session.openStudy(mode: task.targetMode)
+    }
+    
+    private func earnXP(_ amount: Int) {
+        guard amount > 0 else { return }
+        let user = ensureProfile()
+        user.xp += amount
+        user.lastStudyTimestamp = Int64(Date().timeIntervalSince1970)
+        try? modelContext.save()
+    }
+    
+    private func recordMastery(glyph: String, isCorrect: Bool) {
+        guard let metric = metrics.first(where: { $0.glyph == glyph }) else { return }
+        metric.attempts += 1
+        if isCorrect{
+            metric.correctCount += 1
+        }
+        metric.accuracyPct = min(100, max(0, Int((Double(metric.correctCount) / Double(metric.attempts) * 100.0).rounded())))
+        try? modelContext.save()
+    }
+    
+    private func reviewWordWithFSRS(_ hangul: String) {
+        guard let card = cards.first(where: { $0.hangul == hangul }) else { return }
+        let updated = scheduler.review(snapshot: card.fsrsSnapshot, rating: .good)
+        card.apply(snapshot: updated)
+        card.inSRSDeck = true
+        try? modelContext.save()
     }
 
     private func toggleSRSDeck(_ card: VocabCardEntity) {

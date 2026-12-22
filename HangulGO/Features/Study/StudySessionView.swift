@@ -2,73 +2,63 @@ import SwiftUI
 
 struct StudySessionView: View {
     @Bindable var session: AppSessionState
+    let tts: KoreanTTSService
+    let payload: SeedPayload?
     let xp: Int
     let noRomanizationActive: Bool
     let onToggleNoRomanization: () -> Void
-
-    private let modes: [(index: Int, shortTitle: String, fullTitle: String, summary: String)] = [
-        (1, "1. Blok & Batchim", "Perakit Suku Kata & Simulasi Batchim", "Merakit 초성 + 중성 + 받침 real-time dengan diagram blueprint dan kuis aktif geser bunyi liaison."),
-        (2, "2. HVPT Ear", "HVPT Minimal Pair Ear Drill", "Latihan diskriminasi bunyi dengan 4 profil suara ko-KR, kecepatan 0.65x, dan penjelasan artikulasi eksplisit."),
-        (3, "3. Spec Fading", "Spec Sentence Deconstructor (3-Stage)", "Memecah kalimat spesifikasi sistem dengan 3 tahap fading (Worked Example -> Cloze -> Raw Spec)."),
-        (4, "4. Dikte Blok", "Blocked Domain Dictation & Block Assembler", "Menyusun ubin Jamo dasar menjadi blok suku kata Hangul per domain FinTech.")
+    let onEarnXP: (Int) -> Void
+    let onRecordMastery: (String, Bool) -> Void
+    let onReviewWordWithFSRS: (String) -> Void
+    
+    private let modes: [(index: Int, shortTitle: String)] = [
+        (1, "1. Blok & Batchim"),
+        (2, "2. HVPT Ear"),
+        (3, "3. Spec Fading"),
+        (4, "4. Dikte Blok")
     ]
-
-    private var activeModeMeta: (index: Int, shortTitle: String, fullTitle: String, summary: String) {
-        modes.first(where: { $0.index == session.studyModeIndex }) ?? modes[0]
-    }
 
     var body: some View {
         VStack(spacing: 0) {
             topBar
 
             ScrollView(showsIndicators: false) {
-                VStack(spacing: 16) {
-                    VStack(alignment: .leading, spacing: 10) {
-                        HStack {
-                            Text("MODE \(activeModeMeta.index) / 4")
-                                .font(.system(size: 10, weight: .heavy))
-                                .foregroundStyle(HangulGOColor.onyx800)
-                                .padding(.horizontal, 9)
-                                .padding(.vertical, 4)
-                                .background(HangulGOColor.volt500)
-                                .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
-                                .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).stroke(HangulGOColor.onyx800, lineWidth: 1))
-
-                            Spacer()
-
-                            Text(noRomanizationActive ? "Buta Latin Aktif" : "Latin Terlihat")
-                                .font(.system(size: 10, weight: .bold))
-                                .foregroundStyle(HangulGOColor.popViolet)
-                        }
-
-                        Text(activeModeMeta.fullTitle)
-                            .font(.system(size: 18, weight: .black))
-                            .foregroundStyle(HangulGOColor.onyx800)
-
-                        Text(activeModeMeta.summary)
-                            .font(.system(size: 12, weight: .medium))
-                            .foregroundStyle(HangulGOColor.slate500)
-                            .fixedSize(horizontal: false, vertical: true)
+                Group {
+                    switch session.studyModeIndex {
+                    case 1:
+                        StudyMode1SyllableView(
+                            tts: tts,
+                            soundShiftCards: payload?.soundShiftCards ?? [],
+                            noRomanizationActive: noRomanizationActive,
+                            onEarnXP: onEarnXP,
+                            onRecordMastery: onRecordMastery
+                        )
+                    case 2:
+                        StudyMode2EarDrillView(
+                            tts: tts,
+                            profiles: payload?.hvptProfiles ?? [],
+                            drills: payload?.minimalPairDrills ?? [],
+                            noRomanizationActive: noRomanizationActive,
+                            onEarnXP: onEarnXP
+                        )
+                    case 3:
+                        StudyMode3SpecDeconstructorView(
+                            tts: tts,
+                            specs: payload?.specSentences ?? [],
+                            noRomanizationActive: noRomanizationActive,
+                            onEarnXP: onEarnXP
+                        )
+                    default:
+                        StudyMode4DictationView(
+                            tts: tts,
+                            items: payload?.dictationItems ?? [],
+                            onEarnXP: onEarnXP,
+                            onReviewWordWithFSRS: onReviewWordWithFSRS
+                        )
                     }
-                    .padding(16)
-                    .neoStickerCard(fill: HangulGOColor.paper50, cornerRadius: 24)
-
-                    VStack(alignment: .leading, spacing: 8) {
-                        HStack(spacing: 6) {
-                            HangulGOIcon(kind: .bolt, size: 13, color: HangulGOColor.volt400)
-                            Text("SIAP UNTUK STEP 2.4")
-                                .font(.system(size: 10, weight: .heavy))
-                                .foregroundStyle(HangulGOColor.volt400)
-                        }
-                        Text("Shell Sesi Belajar Aktif sudah terhubung dengan Floating Pill Dock dan SwiftData. Pada Step 2.4, seluruh 4 mode interaktif penuh akan ditempatkan di area ini.")
-                            .font(.system(size: 12, weight: .medium))
-                            .foregroundStyle(HangulGOColor.slate300)
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(16)
-                    .neoStickerCard(fill: HangulGOColor.onyx800, borderColor: HangulGOColor.onyx800, cornerRadius: 24)
                 }
                 .padding(16)
+                .padding(.bottom, 28)
             }
             .background(HangulGOColor.paper100)
         }
