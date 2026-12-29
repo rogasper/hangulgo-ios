@@ -109,4 +109,28 @@ final class FSRS6SchedulerTests: XCTestCase {
         )
         XCTAssertEqual(frozenQueue.map(\.id), ["high_risk", "low_risk"])
     }
+    
+    func testPreviewIntervalsFormatsAllFourRatings() {
+        let previews = scheduler.previewIntervals(snapshot: .initial, now: baseDate)
+        XCTAssertEqual(previews.count, 4)
+        XCTAssertEqual(previews[.again], "10m")
+        
+        let hardDays = scheduler.review(snapshot: .initial, rating: .hard, now: baseDate).scheduledDays
+        let easyDays = scheduler.review(snapshot: .initial, rating: .easy, now: baseDate).scheduledDays
+        XCTAssertGreaterThan(easyDays, hardDays)
+        XCTAssertNotNil(previews[.hard])
+        XCTAssertNotNil(previews[.good])
+        XCTAssertNotNil(previews[.easy])
+    }
+    
+    func testReviewedGoodCardLeavesDueQueue() {
+        let reviewed = scheduler.review(snapshot: .initial, rating: .good, now: baseDate)
+        let items = [
+            FSRSQueueItem(id: "term_songgeum", snapshot: reviewed),
+            FSRSQueueItem(id: "term_janaek", snapshot: .initial)
+        ]
+        
+        let queue = scheduler.buildDueQueue(items: items, freezeNewCards: false, now: baseDate)
+        XCTAssertEqual(queue.map(\.id), ["term_janaek"])
+    }
 }

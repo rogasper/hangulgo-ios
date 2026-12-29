@@ -208,10 +208,10 @@ struct BerandaView: View {
 
             HStack(spacing: 8) {
                 Button {
-                    session.openStudy(mode: 1)
+                    session.openFSRSReview()
                 } label: {
                     HStack(spacing: 6) {
-                        Text("Mulai Sesi Belajar")
+                        Text(dueCount > 0 ? "Ulas FSRS-6 (\(dueCount))" : "Ulas FSRS-6")
                             .font(.system(size: 12, weight: .heavy))
                             .foregroundStyle(HangulGOColor.onyx800)
                         HangulGOIcon(kind: .arrowRight, size: 13, color: HangulGOColor.onyx800)

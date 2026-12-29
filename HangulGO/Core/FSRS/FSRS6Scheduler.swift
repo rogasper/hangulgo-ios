@@ -190,6 +190,28 @@ struct FSRS6Scheduler: Sendable {
             return lhs.snapshot.dueTimestamp < rhs.snapshot.dueTimestamp
         }
     }
+    
+    /// Computes human-readable Indonesian interval labels for each rating button.
+    func previewIntervals(snapshot: FSRSSnapshot, now: Date = Date()) -> [ ReviewRating: String ] {
+        var result: [ReviewRating: String] = [:]
+        for rating in ReviewRating.allCases {
+            let simulated = review(snapshot: snapshot, rating: rating, now: now)
+            let days = simulated.scheduledDays
+            if days == 0 {
+                result[rating] = "10m"
+            } else if days == 1 {
+                result[rating] = "1 hr"
+            } else if days < 30 {
+                result[rating] = "\(days) hr"
+            } else if days < 365 {
+                let months = max(1, Int((Double(days) / 30.0).rounded()))
+                result[rating] = "\(months) bln"
+            } else {
+                result[rating] = String(format: "%.1f thn", Double(days) / 365.0)
+            }
+        }
+        return result
+    }
 
     // MARK: - FSRS-6 Core Equations
 

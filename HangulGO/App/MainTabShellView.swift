@@ -28,13 +28,17 @@ struct MainTabShellView: View {
     private var noRomanizationActive: Bool {
         profile?.isNoRomanizationActive(averageMasteryPct: averageMasteryPct) ?? (averageMasteryPct >= 85)
     }
+    
+    private var dueCards: [VocabCardEntity] {
+        let queueItems = cards.map { FSRSQueueItem(id: $0.cardId, snapshot: $0.fsrsSnapshot) }
+        let orderedIds = scheduler.buildDueQueue(items: queueItems, freezeNewCards: profile?.freezeNewCards ?? false).map(\.id)
+        let cardsById = Dictionary(uniqueKeysWithValues: cards.map { ($0.cardId, $0)})
+        
+        return orderedIds.compactMap { cardsById[$0] }
+    }
 
     private var dueCount: Int {
-        let queueItems = cards.map { FSRSQueueItem(id: $0.cardId, snapshot: $0.fsrsSnapshot) }
-        return scheduler.buildDueQueue(
-            items: queueItems,
-            freezeNewCards: profile?.freezeNewCards ?? false
-        ).count
+        dueCards.count
     }
 
     var body: some View {
@@ -94,7 +98,7 @@ struct MainTabShellView: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
 
-            if !session.studyModeOpen {
+            if !session.studyModeOpen && !session.fsrsReviewOpen {
                 floatingPillDock
                     .padding(.horizontal, 14)
                     .padding(.bottom, 10)
@@ -115,8 +119,26 @@ struct MainTabShellView: View {
                 .transition(.move(edge: .bottom).combined(with: .opacity))
                 .zIndex(20)
             }
+            
+            if session.fsrsReviewOpen {
+                FSRSReviewSessionView(
+                    session: session,
+                    tts: tts,
+                    dueCards: dueCards,
+                    allCards: cards,
+                    scheduler: scheduler,
+                    freezeNewCards: profile?.freezeNewCards ?? false,
+                    xp: profile?.xp ?? 480,
+                    noRomanizationActive: noRomanizationActive,
+                    onToggleNoRomanization: toggleNoRomanization,
+                    onRateCard: rateCardWithFSRS
+                )
+                .transition(.move(edge: .bottom).combined(with: .opacity))
+                .zIndex(25)
+            }
         }
         .animation(.spring(response: 0.3, dampingFraction: 0.88), value: session.studyModeOpen)
+        .animation(.spring(response: 0.3, dampingFraction: 0.88), value: session.fsrsReviewOpen)
         .task {
             do {
                 let payload = try SeedRepository.seedIfNeeded(into: modelContext)
@@ -257,6 +279,24 @@ struct MainTabShellView: View {
         let user = ensureProfile()
         user.xp += amount
         user.lastStudyTimestamp = Int64(Date().timeIntervalSince1970)
+        try? modelContext.save()
+    }
+    
+    private func rateCardWithFSRS(_ card: VocabCardEntity, rating: ReviewRating) {
+        let now = Date()
+        let updated = scheduler.review(snapshot: card.fsrsSnapshot, rating: rating, now: now)
+        card.apply(snapshot: updated)
+        card.inSRSDeck = true
+        
+        let user = ensureProfile()
+        user.xp += 15
+        if user.lastStudyTimestamp > 0 {
+            let lastDate = Date(timeIntervalSince1970: TimeInterval(user.lastStudyTimestamp))
+            if !Calendar.current.isDateInToday(lastDate) {
+                user.streakDays += 1
+            }
+        }
+        user.lastStudyTimestamp = Int64(now.timeIntervalSince1970)
         try? modelContext.save()
     }
     

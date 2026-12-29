@@ -11,6 +11,7 @@ settings:
     MARKETING_VERSION: "1.0.0"
     CURRENT_PROJECT_VERSION: "1"
     CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: 7DKF3TC7P7
 
 targets:
   HangulGO:
@@ -22,7 +23,7 @@ targets:
           - "**/.gitkeep"
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.hangulgo.app
+        PRODUCT_BUNDLE_IDENTIFIER: com.rogas.hangulgo.app
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_CFBundleDisplayName: "한글GO!"
         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
