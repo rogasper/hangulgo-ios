@@ -130,7 +130,7 @@ struct FSRSReviewSessionView: View {
         }
     }
     
-    // MARK: - Stub sementara (diganti di bagian berikutnya)
+    // MARK: - Active Flashcard
     private func activeCardContent(_ card: VocabCardEntity) -> some View {
         let previews = scheduler.previewIntervals(snapshot: card.fsrsSnapshot)
         
