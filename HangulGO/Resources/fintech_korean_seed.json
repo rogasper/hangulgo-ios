@@ -296,6 +296,402 @@
         "state": "NEW",
         "due_timestamp": 0
       }
+    },
+    {
+      "id": "term_gyejwa",
+      "domain": "remittance_core",
+      "tag_key": "송금",
+      "hangul": "계좌",
+      "spoken_hangul": "계좌",
+      "romanization": "gye-jwa",
+      "meaning_id": "Nomor rekening / akun bank",
+      "batchim_rule": "open_syllables",
+      "batchim_breakdown": "계 + 좌 (tanpa batchim, fokus vokal ganda ㅖ/ㅘ)",
+      "in_default_deck": false,
+      "fsrs": {
+        "stability": 0.0,
+        "difficulty": 5.0,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "reps": 0,
+        "lapses": 0,
+        "state": "NEW",
+        "due_timestamp": 0
+      }
+    },
+    {
+      "id": "term_suchwiin",
+      "domain": "remittance_core",
+      "tag_key": "송금",
+      "hangul": "수취인",
+      "spoken_hangul": "수취인",
+      "romanization": "su-chwi-in",
+      "meaning_id": "Penerima dana (beneficiary)",
+      "batchim_rule": "stable_n",
+      "batchim_breakdown": "수 + 취 + 인 (batchim ㄴ = -n)",
+      "in_default_deck": false,
+      "fsrs": {
+        "stability": 0.0,
+        "difficulty": 5.0,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "reps": 0,
+        "lapses": 0,
+        "state": "NEW",
+        "due_timestamp": 0
+      }
+    },
+    {
+      "id": "term_hando",
+      "domain": "remittance_core",
+      "tag_key": "송금",
+      "hangul": "한도",
+      "spoken_hangul": "한도",
+      "romanization": "han-do",
+      "meaning_id": "Limit / batas nominal transfer",
+      "batchim_rule": "stable_n",
+      "batchim_breakdown": "한 (batchim ㄴ = -n) + 도 (suku terbuka)",
+      "in_default_deck": false,
+      "fsrs": {
+        "stability": 0.0,
+        "difficulty": 5.0,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "reps": 0,
+        "lapses": 0,
+        "state": "NEW",
+        "due_timestamp": 0
+      }
+    },
+    {
+      "id": "term_gosihwanyul",
+      "domain": "fx_rates",
+      "tag_key": "환율",
+      "hangul": "고시환율",
+      "spoken_hangul": "고시화뉼",
+      "romanization": "go-si-hwan-yul",
+      "meaning_id": "Kurs acuan resmi bank (posted FX rate)",
+      "batchim_rule": "n_l_glide",
+      "batchim_breakdown": "고 + 시 + 환 (ㄴ) + 율 (ㄹ) · [고시화뉼]",
+      "in_default_deck": false,
+      "fsrs": {
+        "stability": 0.0,
+        "difficulty": 5.0,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "reps": 0,
+        "lapses": 0,
+        "state": "NEW",
+        "due_timestamp": 0
+      }
+    },
+    {
+      "id": "term_udaeyul",
+      "domain": "fx_rates",
+      "tag_key": "환율",
+      "hangul": "우대율",
+      "spoken_hangul": "우대율",
+      "romanization": "u-dae-yul",
+      "meaning_id": "Diskon / rasio preferensi kurs",
+      "batchim_rule": "stable_l",
+      "batchim_breakdown": "우 + 대 + 율 (batchim ㄹ = -l)",
+      "in_default_deck": false,
+      "fsrs": {
+        "stability": 0.0,
+        "difficulty": 5.0,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "reps": 0,
+        "lapses": 0,
+        "state": "NEW",
+        "due_timestamp": 0
+      }
+    },
+    {
+      "id": "term_tonghwa",
+      "domain": "fx_rates",
+      "tag_key": "환율",
+      "hangul": "통화",
+      "spoken_hangul": "통화",
+      "romanization": "tong-hwa",
+      "meaning_id": "Mata uang (currency: KRW, IDR, USD)",
+      "batchim_rule": "stable_ng",
+      "batchim_breakdown": "통 (batchim ㅇ = -ng) + 화 (vokal ganda ㅘ)",
+      "in_default_deck": false,
+      "fsrs": {
+        "stability": 0.0,
+        "difficulty": 5.0,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "reps": 0,
+        "lapses": 0,
+        "state": "NEW",
+        "due_timestamp": 0
+      }
+    },
+    {
+      "id": "term_hwanjeon",
+      "domain": "fx_rates",
+      "tag_key": "환율",
+      "hangul": "환전",
+      "spoken_hangul": "환전",
+      "romanization": "hwan-jeon",
+      "meaning_id": "Penukaran mata uang / FX conversion",
+      "batchim_rule": "stable_n",
+      "batchim_breakdown": "환 (batchim ㄴ = -n) + 전 (batchim ㄴ = -n)",
+      "in_default_deck": false,
+      "fsrs": {
+        "stability": 0.0,
+        "difficulty": 5.0,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "reps": 0,
+        "lapses": 0,
+        "state": "NEW",
+        "due_timestamp": 0
+      }
+    },
+    {
+      "id": "term_wonjang",
+      "domain": "settlement_ledger",
+      "tag_key": "정산",
+      "hangul": "원장",
+      "spoken_hangul": "원장",
+      "romanization": "won-jang",
+      "meaning_id": "Buku besar / core ledger database",
+      "batchim_rule": "stable_n_ng",
+      "batchim_breakdown": "원 (batchim ㄴ = -n) + 장 (batchim ㅇ = -ng)",
+      "in_default_deck": false,
+      "fsrs": {
+        "stability": 0.0,
+        "difficulty": 5.0,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "reps": 0,
+        "lapses": 0,
+        "state": "NEW",
+        "due_timestamp": 0
+      }
+    },
+    {
+      "id": "term_daesa",
+      "domain": "settlement_ledger",
+      "tag_key": "정산",
+      "hangul": "대사",
+      "spoken_hangul": "대사",
+      "romanization": "dae-sa",
+      "meaning_id": "Rekonsiliasi data transaksi antar bank",
+      "batchim_rule": "open_syllables",
+      "batchim_breakdown": "대 + 사 (suku kata terbuka tanpa batchim)",
+      "in_default_deck": false,
+      "fsrs": {
+        "stability": 0.0,
+        "difficulty": 5.0,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "reps": 0,
+        "lapses": 0,
+        "state": "NEW",
+        "due_timestamp": 0
+      }
+    },
+    {
+      "id": "term_yocheong",
+      "domain": "api_integration",
+      "tag_key": "연동",
+      "hangul": "요청",
+      "spoken_hangul": "요청",
+      "romanization": "yo-cheong",
+      "meaning_id": "Request / permintaan API masuk",
+      "batchim_rule": "stable_ng",
+      "batchim_breakdown": "요 (suku terbuka) + 청 (batchim ㅇ = -ng)",
+      "in_default_deck": false,
+      "fsrs": {
+        "stability": 0.0,
+        "difficulty": 5.0,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "reps": 0,
+        "lapses": 0,
+        "state": "NEW",
+        "due_timestamp": 0
+      }
+    },
+    {
+      "id": "term_eungdap",
+      "domain": "api_integration",
+      "tag_key": "연동",
+      "hangul": "응답",
+      "spoken_hangul": "응답",
+      "romanization": "eung-dap",
+      "meaning_id": "Response / balasan API mitra",
+      "batchim_rule": "stable_ng_p",
+      "batchim_breakdown": "응 (batchim ㅇ = -ng) + 답 (batchim ㅂ = -p)",
+      "in_default_deck": false,
+      "fsrs": {
+        "stability": 0.0,
+        "difficulty": 5.0,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "reps": 0,
+        "lapses": 0,
+        "state": "NEW",
+        "due_timestamp": 0
+      }
+    },
+    {
+      "id": "term_injeung",
+      "domain": "api_integration",
+      "tag_key": "연동",
+      "hangul": "인증",
+      "spoken_hangul": "인증",
+      "romanization": "in-jeung",
+      "meaning_id": "Autentikasi / verifikasi identitas (KYC/Auth)",
+      "batchim_rule": "stable_n_ng",
+      "batchim_breakdown": "인 (batchim ㄴ = -n) + 증 (batchim ㅇ = -ng)",
+      "in_default_deck": false,
+      "fsrs": {
+        "stability": 0.0,
+        "difficulty": 5.0,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "reps": 0,
+        "lapses": 0,
+        "state": "NEW",
+        "due_timestamp": 0
+      }
+    },
+    {
+      "id": "term_jeonmun",
+      "domain": "api_integration",
+      "tag_key": "연동",
+      "hangul": "전문",
+      "spoken_hangul": "전문",
+      "romanization": "jeon-mun",
+      "meaning_id": "Message payload / format paket banking",
+      "batchim_rule": "stable_n",
+      "batchim_breakdown": "전 (batchim ㄴ = -n) + 문 (batchim ㄴ = -n)",
+      "in_default_deck": false,
+      "fsrs": {
+        "stability": 0.0,
+        "difficulty": 5.0,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "reps": 0,
+        "lapses": 0,
+        "state": "NEW",
+        "due_timestamp": 0
+      }
+    },
+    {
+      "id": "term_oryu",
+      "domain": "error_handling",
+      "tag_key": "예외처리",
+      "hangul": "오류",
+      "spoken_hangul": "오류",
+      "romanization": "o-ryu",
+      "meaning_id": "Error / kesalahan sistem atau validasi",
+      "batchim_rule": "open_syllables",
+      "batchim_breakdown": "오 + 류 (tanpa batchim, fokus vokal ㅗ vs ㅠ)",
+      "in_default_deck": false,
+      "fsrs": {
+        "stability": 0.0,
+        "difficulty": 5.0,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "reps": 0,
+        "lapses": 0,
+        "state": "NEW",
+        "due_timestamp": 0
+      }
+    },
+    {
+      "id": "term_jaesido",
+      "domain": "error_handling",
+      "tag_key": "예외처리",
+      "hangul": "재시도",
+      "spoken_hangul": "재시도",
+      "romanization": "jae-si-do",
+      "meaning_id": "Retry / percobaan ulang otomatis",
+      "batchim_rule": "open_syllables",
+      "batchim_breakdown": "재 + 시 + 도 (seluruh suku kata terbuka tanpa batchim)",
+      "in_default_deck": false,
+      "fsrs": {
+        "stability": 0.0,
+        "difficulty": 5.0,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "reps": 0,
+        "lapses": 0,
+        "state": "NEW",
+        "due_timestamp": 0
+      }
+    },
+    {
+      "id": "term_jungbok",
+      "domain": "error_handling",
+      "tag_key": "예외처리",
+      "hangul": "중복",
+      "spoken_hangul": "중복",
+      "romanization": "jung-bok",
+      "meaning_id": "Duplikat / idempotency collision",
+      "batchim_rule": "stable_ng_k",
+      "batchim_breakdown": "중 (batchim ㅇ = -ng) + 복 (batchim ㄱ = -k)",
+      "in_default_deck": false,
+      "fsrs": {
+        "stability": 0.0,
+        "difficulty": 5.0,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "reps": 0,
+        "lapses": 0,
+        "state": "NEW",
+        "due_timestamp": 0
+      }
+    },
+    {
+      "id": "term_chwiso",
+      "domain": "error_handling",
+      "tag_key": "예외처리",
+      "hangul": "취소",
+      "spoken_hangul": "취소",
+      "romanization": "chwi-so",
+      "meaning_id": "Pembatalan / reversal transaksi",
+      "batchim_rule": "open_syllables",
+      "batchim_breakdown": "취 + 소 (tanpa batchim, fokus aspirasi ㅊ + ㅟ)",
+      "in_default_deck": false,
+      "fsrs": {
+        "stability": 0.0,
+        "difficulty": 5.0,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "reps": 0,
+        "lapses": 0,
+        "state": "NEW",
+        "due_timestamp": 0
+      }
+    },
+    {
+      "id": "term_silpae",
+      "domain": "error_handling",
+      "tag_key": "예외처리",
+      "hangul": "실패",
+      "spoken_hangul": "실패",
+      "romanization": "sil-pae",
+      "meaning_id": "Gagal / transaction failed status",
+      "batchim_rule": "stable_l",
+      "batchim_breakdown": "실 (batchim ㄹ = -l) + 패 (aspirasi ㅍ + ㅐ)",
+      "in_default_deck": false,
+      "fsrs": {
+        "stability": 0.0,
+        "difficulty": 5.0,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "reps": 0,
+        "lapses": 0,
+        "state": "NEW",
+        "due_timestamp": 0
+      }
     }
   ],
   "spec_sentences": [
@@ -442,6 +838,108 @@
           "meaning_id": "Melakukan percobaan ulang (retry)"
         }
       ]
+    },
+    {
+      "id": "spec_idempotency_check",
+      "title": "Validasi Idempotency Untuk Request Duplikat",
+      "endpoint": "POST /v1/remittance/create",
+      "coverage_pct": 97,
+      "cloze_idx": 1,
+      "cloze_options": [
+        "기존 거래를",
+        "기존 거래가",
+        "기존 거래에"
+      ],
+      "translation_id": "Saat terjadi permintaan duplikat, sistem mengembalikan transaksi yang sudah ada apa adanya.",
+      "chunks": [
+        {
+          "ko": "중복 요청 시",
+          "rom": "jung-bok yo-cheong si",
+          "role": "condition",
+          "role_label": "Syarat Duplikat (~시)",
+          "particle_rule": "Partikel ~시 = \"Saat / Apabila\" kondisi duplikat terdeteksi",
+          "batchim_note": "중(ㅇ) · 복(ㄱ) · 청(ㅇ)",
+          "meaning_id": "Saat ada permintaan duplikat"
+        },
+        {
+          "ko": "기존 거래를",
+          "rom": "gi-jon geo-rae-reul",
+          "role": "object",
+          "role_label": "Objek (을/를)",
+          "particle_rule": "Partikel 를 mengikuti kata benda tanpa batchim (래)",
+          "batchim_note": "존 (batchim ㄴ = -n) · 거래 (suku terbuka)",
+          "meaning_id": "Transaksi yang sudah ada sebelumnya"
+        },
+        {
+          "ko": "그대로",
+          "rom": "geu-dae-ro",
+          "role": "topic",
+          "role_label": "Keterangan Cara",
+          "particle_rule": "Adverbia bermakna \"apa adanya / tanpa perubahan\"",
+          "batchim_note": "Seluruh suku kata terbuka tanpa batchim",
+          "meaning_id": "Apa adanya / langsung"
+        },
+        {
+          "ko": "반환함.",
+          "rom": "ban-hwan-ham",
+          "role": "action",
+          "role_label": "Aksi Akhir (~함)",
+          "particle_rule": "Akhiran dokumen spec ~함 = mengembalikan respons (return)",
+          "batchim_note": "반(ㄴ) · 환(ㄴ) · 함(ㅁ)",
+          "meaning_id": "Mengembalikan (return response)"
+        }
+      ]
+    },
+    {
+      "id": "spec_daily_settlement",
+      "title": "Rekonsiliasi & Settlement Batch Harian",
+      "endpoint": "BATCH /v1/settlement/reconcile",
+      "coverage_pct": 95,
+      "cloze_idx": 1,
+      "cloze_options": [
+        "원장 내역을",
+        "원장 내역이",
+        "원장 내역에"
+      ],
+      "translation_id": "Setelah hari kerja berakhir, sistem menyelesaikan settlement rincian buku besar secara batch.",
+      "chunks": [
+        {
+          "ko": "영업일 종료 후",
+          "rom": "yeong-eop-il jong-nyo hu",
+          "role": "condition",
+          "role_label": "Waktu (~후)",
+          "particle_rule": "Kata ~후 = \"Setelah\" suatu jadwal selesai",
+          "batchim_note": "영(ㅇ) · 업(ㅂ)+일 -> [영거빌] · 종(ㅇ)+료 -> [종뇨]",
+          "meaning_id": "Setelah hari kerja (business day) berakhir"
+        },
+        {
+          "ko": "원장 내역을",
+          "rom": "won-jang nae-yeok-eul",
+          "role": "object",
+          "role_label": "Objek (을/를)",
+          "particle_rule": "Partikel 을 menandai kata benda ber-batchim ㄱ (역)",
+          "batchim_note": "원(ㄴ) · 장(ㅇ) · 역(ㄱ)+을 -> Liaison [내여글]",
+          "meaning_id": "Rincian catatan buku besar (ledger)"
+        },
+        {
+          "ko": "일괄",
+          "rom": "il-gwal",
+          "role": "topic",
+          "role_label": "Mode Eksekusi",
+          "particle_rule": "Istilah teknis untuk eksekusi serentak (batch)",
+          "batchim_note": "일 (batchim ㄹ = -l) · 괄 (batchim ㄹ = -l)",
+          "meaning_id": "Secara serentak / batch"
+        },
+        {
+          "ko": "정산함.",
+          "rom": "jeong-san-ham",
+          "role": "action",
+          "role_label": "Aksi Akhir (~함)",
+          "particle_rule": "Akhiran dokumen spec ~함 = menjalankan proses settlement",
+          "batchim_note": "정(ㅇ) · 산(ㄴ) · 함(ㅁ)",
+          "meaning_id": "Menjalankan settlement / pelunasan"
+        }
+      ]
     }
   ],
   "sound_shift_cards": [
@@ -507,6 +1005,38 @@
         "임니다",
         "입니다",
         "인니다"
+      ]
+    },
+    {
+      "id": "imnyeok",
+      "written": "입력",
+      "spoken": "임녁",
+      "rom_written": "ip-ryeok",
+      "rom_spoken": "im-nyeok",
+      "rule": "Nasalisasi (비음화)",
+      "rule_type": "nasalization",
+      "meaning_id": "Input parameter / pemasukan data",
+      "arrow_desc": "Batchim ㅂ bertemu ㄹ mengalami nasalisasi ganda: ㅂ->ㅁ dan ㄹ->ㄴ -> 임녁",
+      "quiz_choices": [
+        "임녁",
+        "입력",
+        "인력"
+      ]
+    },
+    {
+      "id": "hwangeupaek",
+      "written": "환급액",
+      "spoken": "환그백",
+      "rom_written": "hwan-geup-aek",
+      "rom_spoken": "hwan-geu-baek",
+      "rule": "Liaison (연음)",
+      "rule_type": "liaison",
+      "meaning_id": "Nominal pengembalian dana (refund)",
+      "arrow_desc": "Batchim ㅂ pada 급 melompat ke suku 액 (ㅇ bisu) -> 환그백",
+      "quiz_choices": [
+        "환그백",
+        "환급백",
+        "황급액"
       ]
     }
   ],
@@ -620,6 +1150,46 @@
           "articulation": "Kontras Vokal: 성금 memakai vokal ㅓ (mulut terbuka rileks, artinya uang sumbangan), bukan ㅗ (송금 = transfer dana)."
         }
       ]
+    },
+    {
+      "id": "mp5",
+      "category": "HVPT · BATCHIM ㅂ vs ㅁ",
+      "audio_word": "입금",
+      "prompt": "Istilah setoran dana masuk. Perhatikan penutupan bibir dan dengung hidung pada batchim pertama:",
+      "options": [
+        {
+          "hangul": "입금",
+          "rom": "ip-geum -> [입끔]",
+          "correct": true,
+          "articulation": "Aturan Batchim Tertahan: ㅂ (-p) menutup bibir tanpa getaran hidung lalu memicu penguatan ㄱ menjadi ㄲ [입끔]."
+        },
+        {
+          "hangul": "임금",
+          "rom": "im-geum (ㅁ sengau)",
+          "correct": false,
+          "articulation": "Kontras Sengau: 임금 memakai batchim ㅁ yang mengalirkan suara lewat hidung (artinya upah/gaji), berbeda dari 입금 (deposit masuk)."
+        }
+      ]
+    },
+    {
+      "id": "mp6",
+      "category": "HVPT · VOKAL ㅔ vs ㅐ (FINTECH)",
+      "audio_word": "결제",
+      "prompt": "Istilah penyelesaian pembayaran (payment). Pilih ejaan Hangul yang tepat:",
+      "options": [
+        {
+          "hangul": "결제",
+          "rom": "gyeol-je (payment)",
+          "correct": true,
+          "articulation": "Catatan Ejaan FinTech: 결제 (pakai ㅔ) berarti penyelesaian pembayaran / checkout, sering dipakai di API payment gateway."
+        },
+        {
+          "hangul": "결재",
+          "rom": "gyeol-jae (approval)",
+          "correct": false,
+          "articulation": "Kontras Semantik: Dalam pelafalan modern keduanya terdengar sangat mirip, tetapi 결재 (pakai ㅐ) berarti persetujuan dokumen oleh atasan."
+        }
+      ]
     }
   ],
   "dictation_items": [
@@ -728,6 +1298,78 @@
         "ㄱ",
         "ㅡ",
         "ㄹ",
+        "ㅁ"
+      ]
+    },
+    {
+      "id": "dc7",
+      "domain_block": "BLOCK 1 · REMITTANCE CORE",
+      "target_word": "계좌",
+      "meaning_id": "Nomor Rekening / Akun Bank",
+      "hint": "2 blok: [ㄱ+ㅖ] + [ㅈ+ㅘ]",
+      "jamo_pool": [
+        "ㄱ",
+        "ㅖ",
+        "ㅈ",
+        "ㅘ",
+        "ㅅ",
+        "ㅗ",
+        "ㅇ",
+        "ㄴ",
+        "ㅁ"
+      ]
+    },
+    {
+      "id": "dc8",
+      "domain_block": "BLOCK 3 · SETTLEMENT & LEDGER",
+      "target_word": "원장",
+      "meaning_id": "Buku Besar / Core Ledger",
+      "hint": "2 blok: [ㅇ+ㅝ+ㄴ] + [ㅈ+ㅏ+ㅇ]",
+      "jamo_pool": [
+        "ㅇ",
+        "ㅝ",
+        "ㄴ",
+        "ㅈ",
+        "ㅏ",
+        "ㄱ",
+        "ㅗ",
+        "ㅁ",
+        "ㄹ"
+      ]
+    },
+    {
+      "id": "dc9",
+      "domain_block": "BLOCK 4 · API & AUTH",
+      "target_word": "승인",
+      "meaning_id": "Otorisasi / Persetujuan Transaksi",
+      "hint": "2 blok: [ㅅ+ㅡ+ㅇ] + [ㅇ+ㅣ+ㄴ]",
+      "jamo_pool": [
+        "ㅅ",
+        "ㅡ",
+        "ㅇ",
+        "ㅣ",
+        "ㄴ",
+        "ㄱ",
+        "ㅗ",
+        "ㅁ",
+        "ㅏ"
+      ]
+    },
+    {
+      "id": "dc10",
+      "domain_block": "BLOCK 5 · ERROR HANDLING",
+      "target_word": "중복",
+      "meaning_id": "Duplikat / Idempotency Collision",
+      "hint": "2 blok: [ㅈ+ㅜ+ㅇ] + [ㅂ+ㅗ+ㄱ]",
+      "jamo_pool": [
+        "ㅈ",
+        "ㅜ",
+        "ㅇ",
+        "ㅂ",
+        "ㅗ",
+        "ㄱ",
+        "ㄴ",
+        "ㅏ",
         "ㅁ"
       ]
     }

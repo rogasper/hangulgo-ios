@@ -88,4 +88,4 @@ hangulgo-ios/
 - [x] **Phase 2 — Step 2.4:** Active Study Session overlay (Syllable & Batchim Builder, HVPT Ear Drill, 3-Stage Spec Fading, Blocked Domain Dictation).
 - [x] **Phase 3 — Step 3.1:** Interactive FSRS-6 flashcard review session (`FSRSReviewSessionView`) with live interval previews.
 - [x] **Phase 3 — Step 3.2:** WidgetKit Home & Lock Screen widget (`HangulGOWidget`) synced via App Group (`group.com.rogas.hangulgo.app`) with deep links (`hangulgo://fsrs-review`).
-- [ ] **Phase 3 — Step 3.3:** Expanded FinTech seed content & custom term/spec import in Glossary.
+- [x] **Phase 3 — Step 3.3:** Expanded FinTech seed content (30 cards, 5 specs, 6 sound shifts, 6 HVPT drills, 10 dictation items) & custom term / spec importer with live Lexical Coverage meter in Glossary.

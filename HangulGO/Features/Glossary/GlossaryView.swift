@@ -6,6 +6,9 @@ struct GlossaryView: View {
     let cards: [VocabCardEntity]
     let noRomanizationActive: Bool
     let onToggleSRSDeck: (VocabCardEntity) -> Void
+    let onAddCustomTerm: (CustomTermDraft) -> Void
+
+    @State private var showAddSheet: Bool = false
 
     private var filteredCards: [VocabCardEntity] {
         let query = session.searchQuery.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
@@ -48,6 +51,13 @@ struct GlossaryView: View {
             .padding(.bottom, 108)
         }
         .background(HangulGOColor.paper100)
+        .sheet(isPresented: $showAddSheet) {
+            AddCustomTermSheet(
+                domains: session.seedPayload?.domains ?? [],
+                knownHangulWords: Set(cards.map(\.hangul)),
+                onSaveTerm: onAddCustomTerm
+            )
+        }
     }
 
     private var headerSection: some View {
@@ -68,18 +78,32 @@ struct GlossaryView: View {
 
             Spacer()
 
-            Button {
-                session.openStudy(mode: 3)
-            } label: {
-                Text("Spec Fading")
-                    .font(.system(size: 11, weight: .heavy))
-                    .foregroundStyle(HangulGOColor.volt400)
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 8)
-                    .background(HangulGOColor.onyx800)
-                    .clipShape(Capsule())
+            HStack(spacing: 6) {
+                Button {
+                    showAddSheet = true
+                } label: {
+                    Text("+ Tambah")
+                        .font(.system(size: 11, weight: .heavy))
+                        .foregroundStyle(HangulGOColor.onyx800)
+                        .padding(.horizontal, 11)
+                        .padding(.vertical, 8)
+                        .neoStickerPill(fill: HangulGOColor.paper50, borderColor: HangulGOColor.onyx800, borderWidth: 2, shadow: .small)
+                }
+                .buttonStyle(NeoPressButtonStyle())
+
+                Button {
+                    session.openStudy(mode: 3)
+                } label: {
+                    Text("Spec Fading")
+                        .font(.system(size: 11, weight: .heavy))
+                        .foregroundStyle(HangulGOColor.volt400)
+                        .padding(.horizontal, 11)
+                        .padding(.vertical, 8)
+                        .background(HangulGOColor.onyx800)
+                        .clipShape(Capsule())
+                }
+                .buttonStyle(NeoPressButtonStyle())
             }
-            .buttonStyle(NeoPressButtonStyle())
         }
         .padding(.horizontal, 16)
         .padding(.top, 12)

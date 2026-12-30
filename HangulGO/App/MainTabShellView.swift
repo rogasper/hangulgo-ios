@@ -84,7 +84,8 @@ struct MainTabShellView: View {
                             tts: tts,
                             cards: cards,
                             noRomanizationActive: noRomanizationActive,
-                            onToggleSRSDeck: toggleSRSDeck
+                            onToggleSRSDeck: toggleSRSDeck,
+                            onAddCustomTerm: addCustomTerm
                         )
                     case .progres:
                         ProgresView(
@@ -336,6 +337,25 @@ struct MainTabShellView: View {
 
     private func toggleSRSDeck(_ card: VocabCardEntity) {
         card.inSRSDeck.toggle()
+        try? modelContext.save()
+        syncWidgetSnapshot()
+    }
+
+    private func addCustomTerm(_ draft: CustomTermDraft) {
+        let entity = VocabCardEntity(
+            cardId: "custom_\(UUID().uuidString.prefix(8))",
+            domain: draft.domain,
+            tagKey: draft.tagKey,
+            hangul: draft.hangul,
+            spokenHangul: draft.spokenHangul,
+            romanization: draft.romanization,
+            meaningId: draft.meaningId,
+            batchimRule: "custom",
+            batchimBreakdown: draft.batchimBreakdown,
+            inSRSDeck: draft.addToSRSDeck,
+            sortOrder: cards.count
+        )
+        modelContext.insert(entity)
         try? modelContext.save()
         syncWidgetSnapshot()
     }

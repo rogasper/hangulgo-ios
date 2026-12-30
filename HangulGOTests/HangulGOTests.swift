@@ -13,13 +13,13 @@ final class HangulGOTests: XCTestCase {
 
         XCTAssertEqual(json["schema_version"] as? String, "1.0.0")
         XCTAssertEqual((json["domains"] as? [Any])?.count, 5)
-        XCTAssertEqual((json["cards"] as? [Any])?.count, 12)
-        XCTAssertEqual((json["spec_sentences"] as? [Any])?.count, 3)
+        XCTAssertEqual((json["cards"] as? [Any])?.count, 30)
+        XCTAssertEqual((json["spec_sentences"] as? [Any])?.count, 5)
 
         let summary = try SeedSummary.loadFromBundle().get()
         XCTAssertEqual(summary.schemaVersion, "1.0.0")
-        XCTAssertEqual(summary.cardsCount, 12)
-        XCTAssertEqual(summary.specCount, 3)
+        XCTAssertEqual(summary.cardsCount, 30)
+        XCTAssertEqual(summary.specCount, 5)
         XCTAssertEqual(summary.domainsCount, 5)
     }
 }
