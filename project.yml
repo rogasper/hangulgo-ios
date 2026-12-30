@@ -21,9 +21,19 @@ targets:
       - path: HangulGO
         excludes:
           - "**/.gitkeep"
+          - "Resources/Info.plist"
+    dependencies:
+      - target: HangulGOWidget
+        embed: true
+    entitlements:
+      path: HangulGO/HangulGO.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.rogas.hangulgo.app
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.rogas.hangulgo.app
+        INFOPLIST_FILE: HangulGO/Resources/Info.plist
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_CFBundleDisplayName: "한글GO!"
         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
@@ -32,6 +42,30 @@ targets:
         INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+
+  HangulGOWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: HangulGOWidget
+        excludes:
+          - "**/.gitkeep"
+          - "Info.plist"
+      - path: HangulGO/Core/Widget/WidgetSnapshotStore.swift
+    dependencies:
+      - sdk: WidgetKit.framework
+      - sdk: SwiftUI.framework
+    entitlements:
+      path: HangulGOWidget/HangulGOWidget.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.rogas.hangulgo.app
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.rogas.hangulgo.app.widget
+        INFOPLIST_FILE: HangulGOWidget/Info.plist
+        SKIP_INSTALL: YES
+        APPLICATION_EXTENSION_API_ONLY: YES
 
   HangulGOTests:
     type: bundle.unit-test
@@ -52,6 +86,7 @@ schemes:
     build:
       targets:
         HangulGO: all
+        HangulGOWidget: all
         HangulGOTests: [test]
     test:
       targets:

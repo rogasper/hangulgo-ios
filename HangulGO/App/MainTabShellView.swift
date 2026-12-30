@@ -143,8 +143,18 @@ struct MainTabShellView: View {
             do {
                 let payload = try SeedRepository.seedIfNeeded(into: modelContext)
                 session.seedPayload = payload
+                syncWidgetSnapshot()
             } catch {
                 seedErrorMessage = error.localizedDescription
+            }
+        }
+        .onOpenURL { url in
+            guard let link = WidgetDeepLink.parse(url) else { return }
+            switch link {
+            case .fsrsReview:
+                session.openFSRSReview()
+            case .study(let mode):
+                session.openStudy(mode: mode)
             }
         }
     }
@@ -250,12 +260,14 @@ struct MainTabShellView: View {
         let nextValue = !noRomanizationActive
         user.manualNoRomanizationOverride = nextValue
         try? modelContext.save()
+        syncWidgetSnapshot()
     }
 
     private func toggleFreezeNewCards() {
         let user = ensureProfile()
         user.freezeNewCards.toggle()
         try? modelContext.save()
+        syncWidgetSnapshot()
     }
 
     private func claimTask(_ task: DailyTaskEntity) {
@@ -264,6 +276,7 @@ struct MainTabShellView: View {
         user.xp += task.rewardXP
         task.statusRaw = "done"
         try? modelContext.save()
+        syncWidgetSnapshot()
     }
 
     private func startTask(_ task: DailyTaskEntity) {
@@ -298,6 +311,7 @@ struct MainTabShellView: View {
         }
         user.lastStudyTimestamp = Int64(now.timeIntervalSince1970)
         try? modelContext.save()
+        syncWidgetSnapshot()
     }
     
     private func recordMastery(glyph: String, isCorrect: Bool) {
@@ -308,6 +322,7 @@ struct MainTabShellView: View {
         }
         metric.accuracyPct = min(100, max(0, Int((Double(metric.correctCount) / Double(metric.attempts) * 100.0).rounded())))
         try? modelContext.save()
+        syncWidgetSnapshot()
     }
     
     private func reviewWordWithFSRS(_ hangul: String) {
@@ -316,11 +331,33 @@ struct MainTabShellView: View {
         card.apply(snapshot: updated)
         card.inSRSDeck = true
         try? modelContext.save()
+        syncWidgetSnapshot()
     }
 
     private func toggleSRSDeck(_ card: VocabCardEntity) {
         card.inSRSDeck.toggle()
         try? modelContext.save()
+        syncWidgetSnapshot()
+    }
+    
+    private func syncWidgetSnapshot() {
+        let featured = dueCards.first ?? cards.first
+        let fallback = WidgetSnapshotStore.fallbackSnapshot()
+        let snapshot = HangulGOWidgetSnapshot(
+            hangul: featured?.hangul ?? fallback.hangul,
+            spokenHangul: featured?.spokenHangul ?? fallback.spokenHangul,
+            romanization: featured?.romanization ?? fallback.romanization,
+            meaningId: featured?.meaningId ?? fallback.meaningId,
+            batchimBreakdown: featured?.batchimBreakdown ?? fallback.batchimBreakdown,
+            tagKey: featured?.tagKey ?? fallback.tagKey,
+            dueCount: dueCount,
+            streakDays: profile?.streakDays ?? fallback.streakDays,
+            averageMasteryPct: averageMasteryPct,
+            noRomanizationActive: noRomanizationActive,
+            freezeNewCards: profile?.freezeNewCards ?? false,
+            updatedAt: Date()
+        )
+        WidgetSnapshotStore.save(snapshot)
     }
 }
 

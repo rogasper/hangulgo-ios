@@ -86,4 +86,6 @@ hangulgo-ios/
 - [x] **Phase 2 — Step 2.2:** Neo-Brutalist Design System (Acid Volt Lime `#D9F93D` + Onyx `#1C1D21`), custom 2px-stroke vector icon set (zero emojis), SwiftUI clay mascots.
 - [x] **Phase 2 — Step 2.3:** Floating Dark Pill Dock shell + 4 main tabs (`Beranda`, `Modul`, `Glossary`, `Progres` with Mastery Heatmap & auto No-Romanization >= 85%).
 - [x] **Phase 2 — Step 2.4:** Active Study Session overlay (Syllable & Batchim Builder, HVPT Ear Drill, 3-Stage Spec Fading, Blocked Domain Dictation).
-- [ ] **Phase 3:** WidgetKit Home & Lock Screen widget.
+- [x] **Phase 3 — Step 3.1:** Interactive FSRS-6 flashcard review session (`FSRSReviewSessionView`) with live interval previews.
+- [x] **Phase 3 — Step 3.2:** WidgetKit Home & Lock Screen widget (`HangulGOWidget`) synced via App Group (`group.com.rogas.hangulgo.app`) with deep links (`hangulgo://fsrs-review`).
+- [ ] **Phase 3 — Step 3.3:** Expanded FinTech seed content & custom term/spec import in Glossary.

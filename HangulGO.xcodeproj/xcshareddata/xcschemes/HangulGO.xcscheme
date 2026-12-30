@@ -36,6 +36,20 @@
                ReferencedContainer = "container:HangulGO.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "YES"
+            buildForProfiling = "YES"
+            buildForArchiving = "YES"
+            buildForAnalyzing = "YES">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "485538A22B0B54BD261B7113"
+               BuildableName = "HangulGOWidget.appex"
+               BlueprintName = "HangulGOWidget"
+               ReferencedContainer = "container:HangulGO.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
       </BuildActionEntries>
    </BuildAction>
    <TestAction
