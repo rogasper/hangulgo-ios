@@ -110,7 +110,7 @@ final class MasteryMetricEntity {
         glyph: String,
         category: String,
         accuracyPct: Int,
-        attempts: Int = 20,
+        attempts: Int = 0,
         correctCount: Int = 0,
         sortOrder: Int
     ) {
@@ -118,7 +118,9 @@ final class MasteryMetricEntity {
         self.category = category
         self.accuracyPct = accuracyPct
         self.attempts = attempts
-        self.correctCount = correctCount > 0 ? correctCount : Int((Double(attempts) * Double(accuracyPct) / 100.0).rounded())
+        self.correctCount = correctCount > 0
+            ? correctCount
+            : (attempts > 0 ? Int((Double(attempts) * Double(accuracyPct) / 100.0).rounded()) : 0)
         self.sortOrder = sortOrder
     }
 }
@@ -185,8 +187,8 @@ final class UserProfileEntity {
     init(
         profileKey: String = "default",
         displayName: String = "Learner",
-        xp: Int = 480,
-        streakDays: Int = 14,
+        xp: Int = 0,
+        streakDays: Int = 0,
         lastStudyTimestamp: Int64 = 0,
         freezeNewCards: Bool = false,
         manualNoRomanizationOverride: Bool? = nil,

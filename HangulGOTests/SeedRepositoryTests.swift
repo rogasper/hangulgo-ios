@@ -46,9 +46,12 @@ final class SeedRepositoryTests: XCTestCase {
         XCTAssertEqual(profiles.count, 1)
 
         let profile = try XCTUnwrap(profiles.first)
+        XCTAssertEqual(profile.xp, 0)
+        XCTAssertEqual(profile.streakDays, 0)
         let avgMastery = Int((Double(metrics.map(\.accuracyPct).reduce(0, +)) / Double(metrics.count)).rounded())
-        XCTAssertEqual(avgMastery, 85)
-        XCTAssertTrue(profile.isNoRomanizationActive(averageMasteryPct: avgMastery))
+        XCTAssertEqual(avgMastery, 0)
+        XCTAssertFalse(profile.isNoRomanizationActive(averageMasteryPct: avgMastery))
+        XCTAssertTrue(profile.isNoRomanizationActive(averageMasteryPct: 85))
         XCTAssertFalse(profile.isNoRomanizationActive(averageMasteryPct: 80))
     }
 }

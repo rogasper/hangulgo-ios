@@ -3,6 +3,7 @@ import SwiftUI
 struct ProgresView: View {
     let tts: KoreanTTSService
     let profile: UserProfileEntity?
+    let cards: [VocabCardEntity]
     let metrics: [MasteryMetricEntity]
     let averageMasteryPct: Int
     let masteredWritingCount: Int
@@ -23,11 +24,20 @@ struct ProgresView: View {
         (21, 0)
     ]
 
-    private let roadmapPhases: [(phase: String, label: String, pct: String, active: Bool)] = [
-        ("Minggu 1–4", "Hangul, Batchim & HVPT Intensif", "85%", true),
-        ("Bulan 2–3", "Blocked Domain Decks & Spec Fading", "35%", false),
-        ("Bulan 4–6", "Raw Spec 98% Coverage & Meeting", "10%", false)
-    ]
+    private var roadmapPhases: [(phase: String, label: String, pct: String, active: Bool)] {
+        let writingPct = min(100, max(0, (masteredWritingCount * 100) / 40))
+        let phase1Pct = min(100, max(0, (averageMasteryPct + writingPct) / 2))
+        let reviewedCount = cards.filter { $0.reps > 0 }.count
+        let phase2Pct = cards.isEmpty ? 0 : min(100, max(0, (reviewedCount * 100) / cards.count))
+        let stableCount = cards.filter { $0.stateRaw == "REVIEW" && $0.stability >= 7.0 }.count
+        let phase3Pct = cards.isEmpty ? 0 : min(100, max(0, (stableCount * 100) / cards.count))
+
+        return [
+            ("Minggu 1–4", "Hangul, Batchim & HVPT Intensif", "\(phase1Pct)%", phase1Pct < 80),
+            ("Bulan 2–3", "Blocked Domain Decks & Spec Fading", "\(phase2Pct)%", phase1Pct >= 80 && phase2Pct < 80),
+            ("Bulan 4–6", "Raw Spec 98% Coverage & Meeting", "\(phase3Pct)%", phase1Pct >= 80 && phase2Pct >= 80)
+        ]
+    }
 
     private var displayName: String {
         let name = profile?.displayName.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
@@ -322,7 +332,7 @@ struct ProgresView: View {
                         }
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 10)
-                        .background(tileColor(for: metric.accuracyPct))
+                        .background(tileColor(for: metric.accuracyPct, attempts: metric.attempts))
                         .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
                         .overlay(
                             RoundedRectangle(cornerRadius: 14, style: .continuous)
@@ -337,7 +347,10 @@ struct ProgresView: View {
         .neoStickerCard(fill: HangulGOColor.paper50, cornerRadius: 20, shadow: .small)
     }
 
-    private func tileColor(for pct: Int) -> Color {
+    private func tileColor(for pct: Int, attempts: Int) -> Color {
+        if attempts == 0 {
+            return HangulGOColor.paper100
+        }
         if pct >= 85 {
             return HangulGOColor.volt500.opacity(0.32)
         } else if pct >= 75 {

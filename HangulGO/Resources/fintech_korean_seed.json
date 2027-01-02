@@ -1791,52 +1791,52 @@
   "heatmap_items": [
     {
       "glyph": "ㄱ",
-      "initial_accuracy_pct": 94,
+      "initial_accuracy_pct": 0,
       "category": "consonant"
     },
     {
       "glyph": "ㄴ",
-      "initial_accuracy_pct": 91,
+      "initial_accuracy_pct": 0,
       "category": "consonant"
     },
     {
       "glyph": "ㄷ",
-      "initial_accuracy_pct": 82,
+      "initial_accuracy_pct": 0,
       "category": "consonant"
     },
     {
       "glyph": "ㄹ",
-      "initial_accuracy_pct": 74,
+      "initial_accuracy_pct": 0,
       "category": "consonant"
     },
     {
       "glyph": "ㅁ",
-      "initial_accuracy_pct": 95,
+      "initial_accuracy_pct": 0,
       "category": "consonant"
     },
     {
       "glyph": "ㅂ",
-      "initial_accuracy_pct": 86,
+      "initial_accuracy_pct": 0,
       "category": "consonant"
     },
     {
       "glyph": "ㅅ",
-      "initial_accuracy_pct": 78,
+      "initial_accuracy_pct": 0,
       "category": "consonant"
     },
     {
       "glyph": "ㅇ",
-      "initial_accuracy_pct": 97,
+      "initial_accuracy_pct": 0,
       "category": "consonant"
     },
     {
       "glyph": "연음",
-      "initial_accuracy_pct": 81,
+      "initial_accuracy_pct": 0,
       "category": "batchim_rule"
     },
     {
       "glyph": "비음",
-      "initial_accuracy_pct": 76,
+      "initial_accuracy_pct": 0,
       "category": "batchim_rule"
     }
   ],
@@ -1847,7 +1847,7 @@
       "subtitle": "Simulasi + Active Retrieval 확인/금액",
       "reward_xp": 30,
       "target_mode": 1,
-      "initial_status": "claimable"
+      "initial_status": "todo"
     },
     {
       "id": "t2",

@@ -100,6 +100,7 @@ struct MainTabShellView: View {
                         ProgresView(
                             tts: tts,
                             profile: profile,
+                            cards: cards,
                             metrics: metrics,
                             averageMasteryPct: averageMasteryPct,
                             masteredWritingCount: masteredWritingCount,
@@ -125,7 +126,7 @@ struct MainTabShellView: View {
                     tts: tts,
                     payload: session.seedPayload,
                     writingProgress: writingProgressMap,
-                    xp: profile?.xp ?? 480,
+                    xp: profile?.xp ?? 0,
                     noRomanizationActive: noRomanizationActive,
                     onToggleNoRomanization: toggleNoRomanization,
                     onEarnXP: earnXP,
@@ -146,7 +147,7 @@ struct MainTabShellView: View {
                     allCards: cards,
                     scheduler: scheduler,
                     freezeNewCards: profile?.freezeNewCards ?? false,
-                    xp: profile?.xp ?? 480,
+                    xp: profile?.xp ?? 0,
                     noRomanizationActive: noRomanizationActive,
                     onToggleNoRomanization: toggleNoRomanization,
                     onRateCard: rateCardWithFSRS
