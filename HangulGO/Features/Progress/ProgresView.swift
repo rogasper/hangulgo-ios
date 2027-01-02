@@ -2,9 +2,26 @@ import SwiftUI
 
 struct ProgresView: View {
     let tts: KoreanTTSService
+    let profile: UserProfileEntity?
     let metrics: [MasteryMetricEntity]
     let averageMasteryPct: Int
-    let streakDays: Int
+    let masteredWritingCount: Int
+    let onUpdateDisplayName: (String) -> Void
+    let onSetReminder: (Bool, Int?, Int?) -> Void
+    let onSendTestNotification: () -> Void
+    let onResetAllProgress: () -> Void
+
+    @State private var showEditNameAlert = false
+    @State private var draftName = ""
+    @State private var showResetAlert = false
+    @State private var permissionDeniedNote = false
+
+    private let reminderTimePresets: [(hour: Int, minute: Int)] = [
+        (8, 0),
+        (12, 30),
+        (19, 0),
+        (21, 0)
+    ]
 
     private let roadmapPhases: [(phase: String, label: String, pct: String, active: Bool)] = [
         ("Minggu 1–4", "Hangul, Batchim & HVPT Intensif", "85%", true),
@@ -12,10 +29,36 @@ struct ProgresView: View {
         ("Bulan 4–6", "Raw Spec 98% Coverage & Meeting", "10%", false)
     ]
 
+    private var displayName: String {
+        let name = profile?.displayName.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        return name.isEmpty ? "Learner" : name
+    }
+
+    private var totalXP: Int {
+        profile?.xp ?? 0
+    }
+
+    private var streakDays: Int {
+        profile?.streakDays ?? 0
+    }
+
+    private var reminderEnabled: Bool {
+        profile?.reminderEnabled ?? false
+    }
+
+    private var reminderHour: Int {
+        profile?.reminderHour ?? 19
+    }
+
+    private var reminderMinute: Int {
+        profile?.reminderMinute ?? 0
+    }
+
     var body: some View {
         ScrollView(showsIndicators: false) {
             VStack(spacing: 20) {
                 headerSection
+                profileAndSettingsCard
                 statsCard
                 heatmapCard
                 roadmapCard
@@ -25,12 +68,29 @@ struct ProgresView: View {
             .padding(.bottom, 108)
         }
         .background(HangulGOColor.paper100)
+        .alert("Edit Nama Profil", isPresented: $showEditNameAlert) {
+            TextField("Nama kamu", text: $draftName)
+            Button("Batal", role: .cancel) {}
+            Button("Simpan") {
+                onUpdateDisplayName(draftName)
+            }
+        } message: {
+            Text("Nama ditampilkan di profil progres belajarmu.")
+        }
+        .alert("Reset Semua Progres?", isPresented: $showResetAlert) {
+            Button("Batal", role: .cancel) {}
+            Button("Reset Sekarang", role: .destructive) {
+                onResetAllProgress()
+            }
+        } message: {
+            Text("Semua XP, streak, jadwal ulasan FSRS-6, dan progres latihan menulis (0/3) akan kembali ke awal. Nama profil dan pengaturan pengingat tetap tersimpan.")
+        }
     }
 
     private var headerSection: some View {
         HStack(alignment: .center) {
             VStack(alignment: .leading, spacing: 4) {
-                Text("Progres")
+                Text("Progres & Profil")
                     .font(.system(size: 22, weight: .black))
                     .foregroundStyle(HangulGOColor.onyx800)
                     .tracking(-0.4)
@@ -43,10 +103,170 @@ struct ProgresView: View {
         }
     }
 
+    private var profileAndSettingsCard: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            // Profile Row
+            HStack(spacing: 12) {
+                Text(String(displayName.prefix(1)).uppercased())
+                    .font(.system(size: 18, weight: .black))
+                    .foregroundStyle(HangulGOColor.volt500)
+                    .frame(width: 44, height: 44)
+                    .background(HangulGOColor.onyx800)
+                    .clipShape(Circle())
+
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(displayName)
+                        .font(.system(size: 15, weight: .bold))
+                        .foregroundStyle(HangulGOColor.onyx800)
+                    Text("\(totalXP) XP · \(masteredWritingCount) huruf hafal tulis")
+                        .font(.system(size: 11, weight: .medium))
+                        .foregroundStyle(HangulGOColor.slate500)
+                }
+
+                Spacer()
+
+                Button {
+                    draftName = displayName
+                    showEditNameAlert = true
+                } label: {
+                    Text("Edit")
+                        .font(.system(size: 11, weight: .semibold))
+                        .foregroundStyle(HangulGOColor.onyx800)
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 6)
+                        .background(HangulGOColor.paper100)
+                        .clipShape(Capsule())
+                        .overlay(Capsule().stroke(HangulGOColor.slate200, lineWidth: 1))
+                }
+                .buttonStyle(NeoPressButtonStyle())
+            }
+
+            Divider().overlay(HangulGOColor.paper200)
+
+            // FSRS-6 Daily Reminder
+            VStack(alignment: .leading, spacing: 10) {
+                Toggle(
+                    isOn: Binding(
+                        get: { reminderEnabled },
+                        set: { wantEnabled in
+                            if wantEnabled {
+                                Task { @MainActor in
+                                    let granted = await FSRSReminderScheduler.requestAuthorization()
+                                    if granted {
+                                        permissionDeniedNote = false
+                                        onSetReminder(true, nil, nil)
+                                    } else {
+                                        permissionDeniedNote = true
+                                        onSetReminder(false, nil, nil)
+                                    }
+                                }
+                            } else {
+                                permissionDeniedNote = false
+                                onSetReminder(false, nil, nil)
+                            }
+                        }
+                    )
+                ) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Pengingat Ulasan FSRS-6")
+                            .font(.system(size: 13, weight: .semibold))
+                            .foregroundStyle(HangulGOColor.onyx800)
+                        Text(
+                            reminderEnabled
+                                ? String(format: "Aktif setiap hari pukul %02d:%02d", reminderHour, reminderMinute)
+                                : "Ingatkan saat ada kartu jatuh tempo"
+                        )
+                        .font(.system(size: 11, weight: .regular))
+                        .foregroundStyle(HangulGOColor.slate500)
+                    }
+                }
+                .tint(HangulGOColor.onyx800)
+
+                if permissionDeniedNote {
+                    Text("Izin notifikasi ditolak. Aktifkan di Pengaturan > Notifikasi > 한글GO!.")
+                        .font(.system(size: 11, weight: .medium))
+                        .foregroundStyle(HangulGOColor.popCoral)
+                }
+
+                if reminderEnabled {
+                    HStack(spacing: 6) {
+                        ForEach(reminderTimePresets, id: \.hour) { preset in
+                            let selected = preset.hour == reminderHour && preset.minute == reminderMinute
+                            Button {
+                                onSetReminder(true, preset.hour, preset.minute)
+                            } label: {
+                                Text(String(format: "%02d:%02d", preset.hour, preset.minute))
+                                    .font(.system(size: 11, weight: .bold, design: .monospaced))
+                                    .foregroundStyle(selected ? HangulGOColor.paper50 : HangulGOColor.onyx800)
+                                    .frame(maxWidth: .infinity)
+                                    .padding(.vertical, 7)
+                                    .background(selected ? HangulGOColor.onyx800 : HangulGOColor.paper100)
+                                    .clipShape(Capsule())
+                                    .overlay(
+                                        Capsule().stroke(
+                                            selected ? HangulGOColor.onyx800 : HangulGOColor.slate200,
+                                            lineWidth: 1
+                                        )
+                                    )
+                            }
+                            .buttonStyle(NeoPressButtonStyle())
+                        }
+                    }
+
+                    Button {
+                        onSendTestNotification()
+                    } label: {
+                        Text("Kirim notifikasi tes")
+                            .font(.system(size: 11, weight: .semibold))
+                            .foregroundStyle(HangulGOColor.onyx800)
+                            .padding(.horizontal, 12)
+                            .padding(.vertical, 6)
+                            .background(HangulGOColor.paper100)
+                            .clipShape(Capsule())
+                            .overlay(Capsule().stroke(HangulGOColor.slate200, lineWidth: 1))
+                    }
+                    .buttonStyle(NeoPressButtonStyle())
+                }
+            }
+
+            Divider().overlay(HangulGOColor.paper200)
+
+            // Reset Progress Row
+            HStack(spacing: 12) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Reset Progres Belajar")
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(HangulGOColor.onyx800)
+                    Text("Mulai ulang XP, streak, FSRS-6 & hafal tulis dari 0")
+                        .font(.system(size: 11, weight: .regular))
+                        .foregroundStyle(HangulGOColor.slate500)
+                }
+
+                Spacer()
+
+                Button {
+                    showResetAlert = true
+                } label: {
+                    Text("Reset")
+                        .font(.system(size: 11, weight: .bold))
+                        .foregroundStyle(HangulGOColor.popCoral)
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 6)
+                        .background(HangulGOColor.popCoral.opacity(0.1))
+                        .clipShape(Capsule())
+                        .overlay(Capsule().stroke(HangulGOColor.popCoral.opacity(0.35), lineWidth: 1))
+                }
+                .buttonStyle(NeoPressButtonStyle())
+            }
+        }
+        .padding(16)
+        .neoStickerCard(fill: HangulGOColor.paper50, cornerRadius: 20, shadow: .small)
+    }
+
     private var statsCard: some View {
         HStack(spacing: 0) {
             statCol(value: "\(averageMasteryPct)%", label: "Mastery")
-            statCol(value: "95.4%", label: "Spec Coverage")
+            statCol(value: "\(totalXP)", label: "Total XP")
             statCol(value: "\(streakDays) Hari", label: "Streak")
         }
         .padding(.vertical, 16)

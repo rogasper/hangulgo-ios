@@ -7,6 +7,7 @@ struct MainTabShellView: View {
     @Query(sort: \VocabCardEntity.sortOrder) private var cards: [VocabCardEntity]
     @Query(sort: \MasteryMetricEntity.sortOrder) private var metrics: [MasteryMetricEntity]
     @Query(sort: \DailyTaskEntity.sortOrder) private var tasks: [DailyTaskEntity]
+    @Query private var writingProgressItems: [WritingProgressEntity]
     @Query private var profiles: [UserProfileEntity]
 
     @State private var session = AppSessionState()
@@ -17,6 +18,14 @@ struct MainTabShellView: View {
 
     private var profile: UserProfileEntity? {
         profiles.first
+    }
+
+    private var writingProgressMap: [String: WritingProgressEntity] {
+        Dictionary(uniqueKeysWithValues: writingProgressItems.map { ($0.glyph, $0) })
+    }
+
+    private var masteredWritingCount: Int {
+        writingProgressItems.filter { $0.repCount >= 3 }.count
     }
 
     private var averageMasteryPct: Int {
@@ -90,9 +99,14 @@ struct MainTabShellView: View {
                     case .progres:
                         ProgresView(
                             tts: tts,
+                            profile: profile,
                             metrics: metrics,
                             averageMasteryPct: averageMasteryPct,
-                            streakDays: profile?.streakDays ?? 14
+                            masteredWritingCount: masteredWritingCount,
+                            onUpdateDisplayName: updateDisplayName,
+                            onSetReminder: setReminder,
+                            onSendTestNotification: sendTestReminderNotification,
+                            onResetAllProgress: resetAllProgress
                         )
                     }
                 }
@@ -110,11 +124,14 @@ struct MainTabShellView: View {
                     session: session,
                     tts: tts,
                     payload: session.seedPayload,
+                    writingProgress: writingProgressMap,
                     xp: profile?.xp ?? 480,
                     noRomanizationActive: noRomanizationActive,
                     onToggleNoRomanization: toggleNoRomanization,
                     onEarnXP: earnXP,
                     onRecordMastery: recordMastery,
+                    onRecordWritingStep: recordWritingStep,
+                    onResetWritingGlyph: resetWritingGlyph,
                     onReviewWordWithFSRS: reviewWordWithFSRS
                 )
                 .transition(.move(edge: .bottom).combined(with: .opacity))
@@ -309,9 +326,93 @@ struct MainTabShellView: View {
             if !Calendar.current.isDateInToday(lastDate) {
                 user.streakDays += 1
             }
+        } else {
+            user.streakDays = max(1, user.streakDays)
         }
         user.lastStudyTimestamp = Int64(now.timeIntervalSince1970)
         try? modelContext.save()
+        syncWidgetSnapshot()
+    }
+
+    private func recordWritingStep(_ glyph: String) {
+        let existing = writingProgressItems.first(where: { $0.glyph == glyph })
+        let entity: WritingProgressEntity
+        if let existing {
+            entity = existing
+        } else {
+            entity = WritingProgressEntity(glyph: glyph)
+            modelContext.insert(entity)
+        }
+        let nextReps = min(3, entity.repCount + 1)
+        let shouldAwardXP = nextReps >= 3 && !entity.rewarded
+        entity.repCount = nextReps
+        if shouldAwardXP {
+            entity.rewarded = true
+            earnXP(15)
+        }
+        try? modelContext.save()
+    }
+
+    private func resetWritingGlyph(_ glyph: String) {
+        guard let existing = writingProgressItems.first(where: { $0.glyph == glyph }) else { return }
+        existing.repCount = 0
+        try? modelContext.save()
+    }
+
+    private func updateDisplayName(_ rawName: String) {
+        let trimmed = rawName.trimmingCharacters(in: .whitespacesAndNewlines)
+        let user = ensureProfile()
+        user.displayName = trimmed.isEmpty ? "Learner" : String(trimmed.prefix(32))
+        try? modelContext.save()
+    }
+
+    private func setReminder(enabled: Bool, hour: Int?, minute: Int?) {
+        let user = ensureProfile()
+        let nextHour = hour ?? user.reminderHour
+        let nextMinute = minute ?? user.reminderMinute
+        user.reminderEnabled = enabled
+        user.reminderHour = nextHour
+        user.reminderMinute = nextMinute
+        try? modelContext.save()
+
+        if enabled {
+            FSRSReminderScheduler.scheduleDaily(
+                hour: nextHour,
+                minute: nextMinute,
+                dueCount: dueCount,
+                topWord: dueCards.first?.hangul ?? cards.first?.hangul
+            )
+        } else {
+            FSRSReminderScheduler.cancel()
+        }
+    }
+
+    private func sendTestReminderNotification() {
+        FSRSReminderScheduler.sendTestNotification(
+            dueCount: dueCount,
+            topWord: dueCards.first?.hangul ?? cards.first?.hangul
+        )
+    }
+
+    private func resetAllProgress() {
+        for card in cards { modelContext.delete(card) }
+        for metric in metrics { modelContext.delete(metric) }
+        for task in tasks { modelContext.delete(task) }
+        for wp in writingProgressItems { modelContext.delete(wp) }
+
+        let user = ensureProfile()
+        user.xp = 0
+        user.streakDays = 0
+        user.lastStudyTimestamp = 0
+        user.freezeNewCards = false
+        user.manualNoRomanizationOverride = nil
+        try? modelContext.save()
+
+        if let payload = try? SeedRepository.seedIfNeeded(into: modelContext) {
+            session.seedPayload = payload
+        }
+        session.activeDomainTag = "ALL"
+        session.searchQuery = ""
         syncWidgetSnapshot()
     }
     

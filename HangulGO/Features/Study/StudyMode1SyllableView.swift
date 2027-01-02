@@ -30,9 +30,12 @@ private struct PracticeGlyphItem: Identifiable {
 struct StudyMode1SyllableView: View {
     let tts: KoreanTTSService
     let soundShiftCards: [SoundShiftCardSeed]
+    let writingProgress: [String: WritingProgressEntity]
     let noRomanizationActive: Bool
     let onEarnXP: (Int) -> Void
     let onRecordMastery: (String, Bool) -> Void
+    let onRecordWritingStep: (String) -> Void
+    let onResetWritingGlyph: (String) -> Void
 
     @State private var activeSubTab: Mode1SubTab = .write
 
@@ -51,8 +54,7 @@ struct StudyMode1SyllableView: View {
     @State private var showGuide: Bool = true
     @State private var showStrokeOrder: Bool = true
     @State private var evalResult: StrokeEvalResult? = nil
-    @State private var repProgressMap: [String: Int] = [:]
-    @State private var rewardedGlyphs: Set<String> = []
+    @State private var toastDismissTask: Task<Void, Never>? = nil
 
     // Sound shift state
     @State private var selectedShiftId: String = "hwagin"
@@ -145,7 +147,7 @@ struct StudyMode1SyllableView: View {
     }
 
     private var currentReps: Int {
-        min(max(0, repProgressMap[currentPractice.glyph] ?? 0), 3)
+        min(max(0, writingProgress[currentPractice.glyph]?.repCount ?? 0), 3)
     }
 
     private var isCurrentMastered: Bool {
@@ -217,8 +219,23 @@ struct StudyMode1SyllableView: View {
     }
 
     private func resetCanvas() {
+        toastDismissTask?.cancel()
         drawnStrokes = []
         evalResult = nil
+    }
+
+    private func showToast(_ result: StrokeEvalResult) {
+        toastDismissTask?.cancel()
+        withAnimation(.easeOut(duration: 0.18)) {
+            evalResult = result
+        }
+        toastDismissTask = Task { @MainActor in
+            try? await Task.sleep(for: .seconds(2.2))
+            guard !Task.isCancelled else { return }
+            withAnimation(.easeIn(duration: 0.18)) {
+                evalResult = nil
+            }
+        }
     }
 
     // MARK: - Sub-Tab 1: Huruf & Tulis (Level 1 + Level 2 + 3x Progressive Fading)
@@ -255,7 +272,7 @@ struct StudyMode1SyllableView: View {
                     HStack(spacing: 6) {
                         ForEach(Array(practiceItems.enumerated()), id: \.element.id) { idx, item in
                             let active = idx == safePracticeIdx
-                            let done = rewardedGlyphs.contains(item.glyph)
+                            let done = (writingProgress[item.glyph]?.repCount ?? 0) >= 3
                             Button {
                                 practiceIdx = idx
                                 resetCanvas()
@@ -345,7 +362,7 @@ struct StudyMode1SyllableView: View {
                         HStack(spacing: 8) {
                             if currentReps > 0 {
                                 Button {
-                                    repProgressMap.removeValue(forKey: currentPractice.glyph)
+                                    onResetWritingGlyph(currentPractice.glyph)
                                     resetCanvas()
                                 } label: {
                                     Text("Ulangi")
@@ -375,21 +392,47 @@ struct StudyMode1SyllableView: View {
                     }
                 }
 
-                // Touchscreen Drawing Canvas
-                HangulDrawingCanvasView(
-                    glyph: currentPractice.glyph,
-                    strokes: drawnStrokes,
-                    guidedStrokes: guidedStrokes,
-                    showGuide: showGuide,
-                    showStrokeOrder: showStrokeOrder,
-                    onAddStroke: { stroke in
-                        drawnStrokes.append(stroke)
-                        evalResult = nil
-                    },
-                    canvasSize: canvasSize
-                )
+                // Touchscreen Drawing Canvas + Floating Feedback Toast (zero layout shift)
+                ZStack(alignment: .top) {
+                    HangulDrawingCanvasView(
+                        glyph: currentPractice.glyph,
+                        strokes: drawnStrokes,
+                        guidedStrokes: guidedStrokes,
+                        showGuide: showGuide,
+                        showStrokeOrder: showStrokeOrder,
+                        onAddStroke: { stroke in
+                            drawnStrokes.append(stroke)
+                            toastDismissTask?.cancel()
+                            evalResult = nil
+                        },
+                        canvasSize: canvasSize
+                    )
 
-                // Canvas Controls (wrapping clean 2-row or HStack)
+                    if let result = evalResult {
+                        HStack(spacing: 6) {
+                            if result.passed {
+                                HangulGOIcon(kind: .check, size: 13, color: HangulGOColor.volt400)
+                            }
+                            Text(result.passed && isCurrentMastered
+                                 ? "Hafal 3/3! +15 XP"
+                                 : (result.passed ? "Bagus \(result.scorePct)% · lanjut \(currentReps + 1)/3" : "Coba lagi (\(result.scorePct)%)"))
+                                .font(.system(size: 11, weight: .bold))
+                                .foregroundStyle(result.passed ? HangulGOColor.volt400 : HangulGOColor.paper50)
+                                .lineLimit(1)
+                        }
+                        .padding(.horizontal, 13)
+                        .padding(.vertical, 7)
+                        .background(result.passed ? HangulGOColor.onyx800 : HangulGOColor.popCoral)
+                        .clipShape(Capsule())
+                        .shadow(color: HangulGOColor.onyx800.opacity(0.18), radius: 8, x: 0, y: 4)
+                        .padding(.top, 10)
+                        .transition(.move(edge: .top).combined(with: .opacity))
+                        .allowsHitTesting(false)
+                    }
+                }
+                .animation(.easeInOut(duration: 0.2), value: evalResult)
+
+                // Canvas Controls
                 HStack(spacing: 6) {
                     canvasPill(label: "Undo", active: false, enabled: !drawnStrokes.isEmpty) {
                         if !drawnStrokes.isEmpty {
@@ -408,31 +451,6 @@ struct StudyMode1SyllableView: View {
                             showStrokeOrder.toggle()
                         }
                     }
-                }
-
-                // Evaluation Feedback Banner
-                if let result = evalResult {
-                    HStack {
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(result.passed && isCurrentMastered
-                                 ? "Hafal 3/3! (+15 XP)"
-                                 : (result.passed ? "Bagus! \(result.scorePct)% — lanjut \(currentReps + 1)/3" : "Coba lagi (\(result.scorePct)%)"))
-                                .font(.system(size: 12, weight: .bold))
-                                .foregroundStyle(result.passed ? HangulGOColor.onyx800 : HangulGOColor.popCoral)
-
-                            Text(resultSubtitle(result))
-                                .font(.system(size: 11, weight: .regular))
-                                .foregroundStyle(HangulGOColor.slate500)
-                        }
-                        Spacer()
-                        if result.passed {
-                            HangulGOIcon(kind: .check, size: 16, color: HangulGOColor.onyx800)
-                        }
-                    }
-                    .padding(.horizontal, 14)
-                    .padding(.vertical, 10)
-                    .background(result.passed ? HangulGOColor.volt500.opacity(0.35) : HangulGOColor.popCoral.opacity(0.12))
-                    .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
                 }
 
                 // Primary CTA + Previous / Next Navigation
@@ -466,18 +484,13 @@ struct StudyMode1SyllableView: View {
                                 strokes: drawnStrokes,
                                 canvasSize: canvasSize
                             )
-                            evalResult = res
                             onRecordMastery(currentPractice.glyph, res.passed)
                             if res.passed {
                                 tts.speak(currentPractice.speakText, rate: 0.9, pitch: 1.0)
-                                let nextReps = min(3, currentReps + 1)
-                                repProgressMap[currentPractice.glyph] = nextReps
+                                onRecordWritingStep(currentPractice.glyph)
                                 drawnStrokes = []
-                                if nextReps == 3 && !rewardedGlyphs.contains(currentPractice.glyph) {
-                                    rewardedGlyphs.insert(currentPractice.glyph)
-                                    onEarnXP(15)
-                                }
                             }
+                            showToast(res)
                         }
                     } label: {
                         Text(showNextPrimary ? "Huruf Berikutnya →" : "Periksa Tulisan")

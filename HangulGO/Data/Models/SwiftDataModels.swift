@@ -153,28 +153,57 @@ final class DailyTaskEntity {
 }
 
 @Model
+final class WritingProgressEntity {
+    @Attribute(.unique) var glyph: String
+    var repCount: Int
+    var rewarded: Bool
+
+    init(
+        glyph: String,
+        repCount: Int = 0,
+        rewarded: Bool = false
+    ) {
+        self.glyph = glyph
+        self.repCount = repCount
+        self.rewarded = rewarded
+    }
+}
+
+@Model
 final class UserProfileEntity {
     @Attribute(.unique) var profileKey: String
+    var displayName: String = "Learner"
     var xp: Int
     var streakDays: Int
     var lastStudyTimestamp: Int64
     var freezeNewCards: Bool
     var manualNoRomanizationOverride: Bool?
+    var reminderEnabled: Bool = false
+    var reminderHour: Int = 19
+    var reminderMinute: Int = 0
 
     init(
         profileKey: String = "default",
+        displayName: String = "Learner",
         xp: Int = 480,
         streakDays: Int = 14,
         lastStudyTimestamp: Int64 = 0,
         freezeNewCards: Bool = false,
-        manualNoRomanizationOverride: Bool? = nil
+        manualNoRomanizationOverride: Bool? = nil,
+        reminderEnabled: Bool = false,
+        reminderHour: Int = 19,
+        reminderMinute: Int = 0
     ) {
         self.profileKey = profileKey
+        self.displayName = displayName
         self.xp = xp
         self.streakDays = streakDays
         self.lastStudyTimestamp = lastStudyTimestamp
         self.freezeNewCards = freezeNewCards
         self.manualNoRomanizationOverride = manualNoRomanizationOverride
+        self.reminderEnabled = reminderEnabled
+        self.reminderHour = reminderHour
+        self.reminderMinute = reminderMinute
     }
 
     /// Automatic mastery threshold >= 85% unless manually overridden by the learner.
@@ -191,6 +220,7 @@ enum HangulGOSchema {
         VocabCardEntity.self,
         MasteryMetricEntity.self,
         DailyTaskEntity.self,
+        WritingProgressEntity.self,
         UserProfileEntity.self
     ]
 }

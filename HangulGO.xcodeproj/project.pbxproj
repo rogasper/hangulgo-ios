@@ -17,6 +17,7 @@
 		26249D6D061FC9AD75F1FF50 /* StudySessionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA07534D938CC6FA395017B3 /* StudySessionView.swift */; };
 		2695AA9705BEB4EF4D3C7663 /* HangulStrokeGuide.swift in Sources */ = {isa = PBXBuildFile; fileRef = B44ACFA0F54EBEADE6B1FD9D /* HangulStrokeGuide.swift */; };
 		27906D15D7A8601E85103652 /* MainTabShellView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2083411995AB06962298A84C /* MainTabShellView.swift */; };
+		2AB72463D9E72CD6B1BA6904 /* FSRSReminderScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90B1B525763243319EF8AF7B /* FSRSReminderScheduler.swift */; };
 		305AC4D1B1230F95B73B4BE3 /* HangulStrokeGuideTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB004442B631B7C1A47B5983 /* HangulStrokeGuideTests.swift */; };
 		36A7E150199BD87B4A456B0F /* HangulEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09EAF9DA295D475FBBD7632F /* HangulEngine.swift */; };
 		36DF8FA6FCEFCC26D28AE884 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FE34A2D24D217F3BD64C3283 /* SwiftUI.framework */; };
@@ -44,6 +45,7 @@
 		B0A089FD767398DD19277EFC /* StudyMode1SyllableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34FF8C4B4CA8DA6535B19BCD /* StudyMode1SyllableView.swift */; };
 		B56511D7E48B46FA66322007 /* GlossaryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A737E962A5B555DF30CC4EEF /* GlossaryView.swift */; };
 		BB87F00D1D266A9721088A93 /* FSRSReviewSessionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6EDE8C5E5B465F02BC527C99 /* FSRSReviewSessionView.swift */; };
+		C312232623399A99DF059820 /* FSRSReminderSchedulerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2077414A4D389145E9639E65 /* FSRSReminderSchedulerTests.swift */; };
 		C3CBE2D64487481DCD4485DC /* StudyMode2EarDrillView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 628ABCBB9AEAF289B75E6A7C /* StudyMode2EarDrillView.swift */; };
 		E1AEFB9C2D722FD900A94E26 /* WidgetSnapshotStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B81551EBC108A0A07A575C5 /* WidgetSnapshotStore.swift */; };
 		E937EDED90575FD69BF7633A /* SeedRepositoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95665A11982E0DAFED6440F8 /* SeedRepositoryTests.swift */; };
@@ -92,6 +94,7 @@
 		0D13557A740F88A55894D95E /* SetupVerificationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupVerificationView.swift; sourceTree = "<group>"; };
 		15A0689BDC6130FDE9A2EDA6 /* HangulGOWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = HangulGOWidget.entitlements; sourceTree = "<group>"; };
 		1889C9448975763B271E68B4 /* HangulEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HangulEngineTests.swift; sourceTree = "<group>"; };
+		2077414A4D389145E9639E65 /* FSRSReminderSchedulerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FSRSReminderSchedulerTests.swift; sourceTree = "<group>"; };
 		2083411995AB06962298A84C /* MainTabShellView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabShellView.swift; sourceTree = "<group>"; };
 		30667F699FB3EB4F8D6DED65 /* ProgresView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgresView.swift; sourceTree = "<group>"; };
 		33C8DAF7BBAA7D2ABDAB5C2D /* fintech_korean_seed.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = fintech_korean_seed.json; sourceTree = "<group>"; };
@@ -105,6 +108,7 @@
 		7C267420EB88E7576D154078 /* WidgetSnapshotStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetSnapshotStoreTests.swift; sourceTree = "<group>"; };
 		7C9CAE87DCAADC292F5715CB /* AddCustomTermSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddCustomTermSheet.swift; sourceTree = "<group>"; };
 		8E1BB47F20F327058403C07B /* BerandaView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BerandaView.swift; sourceTree = "<group>"; };
+		90B1B525763243319EF8AF7B /* FSRSReminderScheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FSRSReminderScheduler.swift; sourceTree = "<group>"; };
 		95665A11982E0DAFED6440F8 /* SeedRepositoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeedRepositoryTests.swift; sourceTree = "<group>"; };
 		A4C59FF0D517412003452D1D /* FSRS6SchedulerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FSRS6SchedulerTests.swift; sourceTree = "<group>"; };
 		A5C060B902506D17599E131F /* HangulGOIcons.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HangulGOIcons.swift; sourceTree = "<group>"; };
@@ -206,6 +210,14 @@
 			path = Data;
 			sourceTree = "<group>";
 		};
+		54299B5313E8A206BEFE00EE /* Notification */ = {
+			isa = PBXGroup;
+			children = (
+				90B1B525763243319EF8AF7B /* FSRSReminderScheduler.swift */,
+			);
+			path = Notification;
+			sourceTree = "<group>";
+		};
 		64A79F993151B4B8E1DA84BA /* Progress */ = {
 			isa = PBXGroup;
 			children = (
@@ -251,6 +263,7 @@
 			children = (
 				0C3BC8682686D80BB6D629D4 /* DesignSystemTests.swift */,
 				A4C59FF0D517412003452D1D /* FSRS6SchedulerTests.swift */,
+				2077414A4D389145E9639E65 /* FSRSReminderSchedulerTests.swift */,
 				1889C9448975763B271E68B4 /* HangulEngineTests.swift */,
 				E8C17C200D1EDF4691EAD17D /* HangulGOTests.swift */,
 				74C54B16F785960CA5819F01 /* HangulSpecAnalyzerTests.swift */,
@@ -354,6 +367,7 @@
 			children = (
 				C812F1C9A7D14EE77E2DE7DC /* FSRS */,
 				C4DCF3743BB4144D7BD7D351 /* Hangul */,
+				54299B5313E8A206BEFE00EE /* Notification */,
 				FC4BF686B1054C7A8A9CADF4 /* TTS */,
 				F63539D7F6BCE4A20AF4F533 /* Widget */,
 			);
@@ -498,6 +512,7 @@
 			files = (
 				6E5C72077109E9BB01857478 /* DesignSystemTests.swift in Sources */,
 				9879656902A35AE3A7B00E9C /* FSRS6SchedulerTests.swift in Sources */,
+				C312232623399A99DF059820 /* FSRSReminderSchedulerTests.swift in Sources */,
 				FBFFAE8334C7F70C062FB0C6 /* HangulEngineTests.swift in Sources */,
 				982A141BCC715BBC2F8C38F6 /* HangulGOTests.swift in Sources */,
 				4DD497717C129E26F915E7EA /* HangulSpecAnalyzerTests.swift in Sources */,
@@ -525,6 +540,7 @@
 				5D95D1582CB6FA95E72BFB2B /* AppSessionState.swift in Sources */,
 				94E75C3526EBF5EB800EF4F6 /* BerandaView.swift in Sources */,
 				1B656C7468167236CA6831B4 /* FSRS6Scheduler.swift in Sources */,
+				2AB72463D9E72CD6B1BA6904 /* FSRSReminderScheduler.swift in Sources */,
 				BB87F00D1D266A9721088A93 /* FSRSReviewSessionView.swift in Sources */,
 				B56511D7E48B46FA66322007 /* GlossaryView.swift in Sources */,
 				010DF2FC332C392C3C659963 /* HangulDrawingCanvasView.swift in Sources */,

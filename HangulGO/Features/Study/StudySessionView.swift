@@ -4,11 +4,14 @@ struct StudySessionView: View {
     @Bindable var session: AppSessionState
     let tts: KoreanTTSService
     let payload: SeedPayload?
+    let writingProgress: [String: WritingProgressEntity]
     let xp: Int
     let noRomanizationActive: Bool
     let onToggleNoRomanization: () -> Void
     let onEarnXP: (Int) -> Void
     let onRecordMastery: (String, Bool) -> Void
+    let onRecordWritingStep: (String) -> Void
+    let onResetWritingGlyph: (String) -> Void
     let onReviewWordWithFSRS: (String) -> Void
 
     private let modes: [(index: Int, shortTitle: String)] = [
@@ -29,9 +32,12 @@ struct StudySessionView: View {
                         StudyMode1SyllableView(
                             tts: tts,
                             soundShiftCards: payload?.soundShiftCards ?? [],
+                            writingProgress: writingProgress,
                             noRomanizationActive: noRomanizationActive,
                             onEarnXP: onEarnXP,
-                            onRecordMastery: onRecordMastery
+                            onRecordMastery: onRecordMastery,
+                            onRecordWritingStep: onRecordWritingStep,
+                            onResetWritingGlyph: onResetWritingGlyph
                         )
                     case 2:
                         StudyMode2EarDrillView(
