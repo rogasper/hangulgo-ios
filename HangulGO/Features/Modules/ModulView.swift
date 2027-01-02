@@ -17,121 +17,94 @@ struct ModulView: View {
     private let modules: [CurriculumModuleItem] = [
         CurriculumModuleItem(
             mode: 1,
-            tag: "INTERLEAVED · g = 0.67",
-            title: "Perakit Suku Kata & Retrieval Batchim",
-            description: "Merakit C+V+Batchim dengan blueprint geometris serta tes aktif pergeseran bunyi liaison.",
-            accentFill: HangulGOColor.volt500,
+            tag: "Mode 1 · Huruf & Blok",
+            title: "Hafal, Tulis & Rakit Hangul",
+            description: "Hafal 1-per-1 dengan kanvas tulis sentuh 3x, rakit 100% suku kata, dan tes geser bunyi.",
+            accentFill: HangulGOColor.volt500.opacity(0.35),
             accentText: HangulGOColor.onyx800
         ),
         CurriculumModuleItem(
             mode: 2,
-            tag: "HVPT · g = 0.94",
-            title: "Multi-Voice Minimal Pair Ear Drill",
+            tag: "Mode 2 · HVPT Audio",
+            title: "Minimal Pair Ear Drill",
             description: "Latihan persepsi 4 profil suara dengan kartu aturan artikulasi fonetik eksplisit.",
-            accentFill: HangulGOColor.popViolet,
-            accentText: HangulGOColor.paper50
+            accentFill: HangulGOColor.popViolet.opacity(0.12),
+            accentText: HangulGOColor.popViolet
         ),
         CurriculumModuleItem(
             mode: 3,
-            tag: "SCAFFOLDING FADING",
-            title: "Spec Deconstructor (Worked -> Cloze)",
-            description: "Transisi bertahap dari contoh kode warna ke soal isian partikel dengan meter cakupan 95%+.",
-            accentFill: HangulGOColor.popSky,
+            tag: "Mode 3 · Scaffolding Fading",
+            title: "Spec Deconstructor",
+            description: "Transisi bertahap dari contoh kode warna ke soal isian partikel dengan cakupan 95%+.",
+            accentFill: HangulGOColor.popSky.opacity(0.14),
             accentText: HangulGOColor.onyx800
         ),
         CurriculumModuleItem(
             mode: 4,
-            tag: "BLOCKED DOMAIN DECKS",
-            title: "Dikte & Susun Blok per Topik Kerja",
-            description: "Kosakata dikelompokkan per sub-domain (Remittance, Ledger, API) untuk mencegah interferensi.",
-            accentFill: HangulGOColor.popCoral,
-            accentText: HangulGOColor.paper50
+            tag: "Mode 4 · Blocked Domain",
+            title: "Dikte & Susun Blok Kerja",
+            description: "Kosakata dikelompokkan per sub-domain (Remittance, Ledger, API) agar tidak tertukar.",
+            accentFill: HangulGOColor.popCoral.opacity(0.12),
+            accentText: HangulGOColor.popCoral
         )
     ]
 
     var body: some View {
         ScrollView(showsIndicators: false) {
-            VStack(spacing: 14) {
-                VStack(alignment: .leading, spacing: 6) {
-                    Text("EVIDENCE-BASED CURRICULUM")
-                        .font(.system(size: 10, weight: .heavy))
-                        .foregroundStyle(HangulGOColor.volt400)
-                        .padding(.horizontal, 10)
-                        .padding(.vertical, 4)
-                        .background(HangulGOColor.onyx800)
-                        .clipShape(Capsule())
-
-                    Text("4 Modul Latihan Berbasis Riset")
-                        .font(.system(size: 20, weight: .heavy))
+            VStack(alignment: .leading, spacing: 16) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Modul Latihan")
+                        .font(.system(size: 22, weight: .black))
                         .foregroundStyle(HangulGOColor.onyx800)
+                        .tracking(-0.4)
+                    Text("Pilih satu fokus latihan sesuai target belajarmu")
+                        .font(.system(size: 12, weight: .regular))
+                        .foregroundStyle(HangulGOColor.slate500)
                 }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.horizontal, 16)
-                .padding(.top, 12)
-                .padding(.bottom, 16)
-                .background(
-                    LinearGradient(
-                        colors: [HangulGOColor.volt500, HangulGOColor.paper100],
-                        startPoint: .top,
-                        endPoint: .bottom
-                    )
-                )
-                .clipShape(
-                    UnevenRoundedRectangle(
-                        topLeadingRadius: 0,
-                        bottomLeadingRadius: 24,
-                        bottomTrailingRadius: 24,
-                        topTrailingRadius: 0
-                    )
-                )
 
                 VStack(spacing: 12) {
                     ForEach(modules) { item in
-                        VStack(alignment: .leading, spacing: 8) {
-                            HStack {
-                                Text(item.tag)
-                                    .font(.system(size: 9, weight: .heavy))
-                                    .foregroundStyle(item.accentText)
-                                    .padding(.horizontal, 10)
-                                    .padding(.vertical, 4)
-                                    .background(item.accentFill)
-                                    .clipShape(Capsule())
-                                    .overlay(Capsule().stroke(HangulGOColor.onyx800, lineWidth: 1))
+                        Button {
+                            session.openStudy(mode: item.mode)
+                        } label: {
+                            VStack(alignment: .leading, spacing: 10) {
+                                HStack {
+                                    Text(item.tag)
+                                        .font(.system(size: 10, weight: .semibold))
+                                        .foregroundStyle(item.accentText)
+                                        .padding(.horizontal, 10)
+                                        .padding(.vertical, 4)
+                                        .background(item.accentFill)
+                                        .clipShape(Capsule())
 
-                                Spacer()
+                                    Spacer()
 
-                                Button {
-                                    session.openStudy(mode: item.mode)
-                                } label: {
-                                    HStack(spacing: 4) {
-                                        Text("Mulai")
-                                            .font(.system(size: 10, weight: .heavy))
-                                            .foregroundStyle(HangulGOColor.volt400)
-                                        HangulGOIcon(kind: .arrowRight, size: 12, color: HangulGOColor.volt400)
-                                    }
-                                    .padding(.horizontal, 12)
-                                    .padding(.vertical, 6)
-                                    .background(HangulGOColor.onyx800)
-                                    .clipShape(Capsule())
+                                    HangulGOIcon(kind: .arrowRight, size: 14, color: HangulGOColor.onyx800)
+                                        .frame(width: 32, height: 32)
+                                        .background(HangulGOColor.paper100)
+                                        .clipShape(Circle())
                                 }
-                                .buttonStyle(NeoPressButtonStyle())
+
+                                Text(item.title)
+                                    .font(.system(size: 16, weight: .bold))
+                                    .foregroundStyle(HangulGOColor.onyx800)
+
+                                Text(item.description)
+                                    .font(.system(size: 12, weight: .regular))
+                                    .foregroundStyle(HangulGOColor.slate500)
+                                    .multilineTextAlignment(.leading)
+                                    .fixedSize(horizontal: false, vertical: true)
                             }
-
-                            Text(item.title)
-                                .font(.system(size: 15, weight: .heavy))
-                                .foregroundStyle(HangulGOColor.onyx800)
-
-                            Text(item.description)
-                                .font(.system(size: 12, weight: .medium))
-                                .foregroundStyle(HangulGOColor.slate500)
-                                .fixedSize(horizontal: false, vertical: true)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(18)
+                            .neoStickerCard(fill: HangulGOColor.paper50, cornerRadius: 20, shadow: .small)
                         }
-                        .padding(14)
-                        .neoStickerCard(fill: HangulGOColor.paper50, cornerRadius: 24)
+                        .buttonStyle(NeoPressButtonStyle())
                     }
                 }
-                .padding(.horizontal, 16)
             }
+            .padding(.horizontal, 20)
+            .padding(.top, 16)
             .padding(.bottom, 108)
         }
         .background(HangulGOColor.paper100)

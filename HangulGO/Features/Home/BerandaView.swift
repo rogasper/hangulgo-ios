@@ -15,14 +15,8 @@ struct BerandaView: View {
     let onStartTask: (DailyTaskEntity) -> Void
 
     private var filteredPreviewCards: [VocabCardEntity] {
-        let query = session.searchQuery.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
         let filtered = cards.filter { card in
-            let matchDomain = session.activeDomainTag == "ALL" || card.tagKey == session.activeDomainTag
-            let matchQuery = query.isEmpty
-                || card.hangul.lowercased().contains(query)
-                || card.romanization.lowercased().contains(query)
-                || card.meaningId.lowercased().contains(query)
-            return matchDomain && matchQuery
+            session.activeDomainTag == "ALL" || card.tagKey == session.activeDomainTag
         }
         return Array(filtered.prefix(3))
     }
@@ -41,183 +35,101 @@ struct BerandaView: View {
 
     var body: some View {
         ScrollView(showsIndicators: false) {
-            VStack(spacing: 16) {
+            VStack(spacing: 20) {
                 headerSection
-
-                VStack(spacing: 16) {
-                    fsrsMissionCard
-                    blockedDomainPreviewSection
-                    microTasksCard
-                }
-                .padding(.horizontal, 16)
+                fsrsMissionCard
+                blockedDomainPreviewSection
+                microTasksCard
             }
+            .padding(.horizontal, 20)
+            .padding(.top, 16)
             .padding(.bottom, 108)
         }
         .background(HangulGOColor.paper100)
     }
 
-    // MARK: - Header
+    // MARK: - Calm Minimal Header
 
     private var headerSection: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack(spacing: 6) {
-                Text("한글GO! FSRS-6")
-                    .font(.system(size: 10, weight: .heavy))
-                    .foregroundStyle(HangulGOColor.volt400)
-                    .padding(.horizontal, 10)
-                    .padding(.vertical, 5)
-                    .neoStickerPill(fill: HangulGOColor.onyx800, borderColor: HangulGOColor.onyx800, borderWidth: 1, shadow: .small)
+        HStack(alignment: .center) {
+            VStack(alignment: .leading, spacing: 4) {
+                Text("한글GO!")
+                    .font(.system(size: 22, weight: .black))
+                    .foregroundStyle(HangulGOColor.onyx800)
+                    .tracking(-0.4)
 
-                HStack(spacing: 4) {
+                HStack(spacing: 5) {
                     HangulGOIcon(kind: .flame, size: 12, color: HangulGOColor.popCoral)
-                    Text("\(streakDays) Hari · Mastery \(averageMasteryPct)%")
-                        .font(.system(size: 10, weight: .bold))
-                        .foregroundStyle(HangulGOColor.onyx800)
+                    Text("\(streakDays) hari · Mastery \(averageMasteryPct)%")
+                        .font(.system(size: 12, weight: .medium))
+                        .foregroundStyle(HangulGOColor.slate500)
                 }
-                .padding(.horizontal, 9)
-                .padding(.vertical, 5)
-                .background(HangulGOColor.paper50.opacity(0.92))
-                .clipShape(Capsule())
-                .overlay(Capsule().stroke(HangulGOColor.onyx800, lineWidth: 1.5))
+            }
 
-                Spacer(minLength: 4)
+            Spacer()
 
+            HStack(spacing: 10) {
                 Button(action: onToggleNoRomanization) {
-                    HStack(spacing: 4) {
+                    HStack(spacing: 5) {
                         HangulGOIcon(
                             kind: noRomanizationActive ? .eyeOff : .eye,
-                            size: 12,
-                            color: noRomanizationActive ? HangulGOColor.paper50 : HangulGOColor.onyx800
+                            size: 13,
+                            color: noRomanizationActive ? HangulGOColor.popCoral : HangulGOColor.slate500
                         )
                         Text(noRomanizationActive ? "Buta Latin" : "Latin ON")
-                            .font(.system(size: 10, weight: .heavy))
-                            .foregroundStyle(noRomanizationActive ? HangulGOColor.paper50 : HangulGOColor.onyx800)
+                            .font(.system(size: 11, weight: .semibold))
+                            .foregroundStyle(noRomanizationActive ? HangulGOColor.popCoral : HangulGOColor.onyx800)
                     }
-                    .padding(.horizontal, 10)
-                    .padding(.vertical, 5)
+                    .padding(.horizontal, 11)
+                    .padding(.vertical, 7)
                     .neoStickerPill(
-                        fill: noRomanizationActive ? HangulGOColor.popCoral : HangulGOColor.paper50,
-                        borderColor: HangulGOColor.onyx800,
-                        borderWidth: 1.5,
-                        shadow: noRomanizationActive ? .small : nil
+                        fill: noRomanizationActive ? HangulGOColor.popCoral.opacity(0.12) : HangulGOColor.paper50,
+                        borderColor: noRomanizationActive ? HangulGOColor.popCoral.opacity(0.45) : HangulGOColor.slate200
                     )
                 }
                 .buttonStyle(NeoPressButtonStyle())
+
+                MascotSyllableBotView(size: 42)
             }
-
-            HStack(alignment: .center, spacing: 8) {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("Siap Baca Spec Korea!")
-                        .font(.system(size: 21, weight: .heavy))
-                        .foregroundStyle(HangulGOColor.onyx800)
-                        .tracking(-0.3)
-
-                    HStack(spacing: 4) {
-                        Text("Lexical Coverage Spec:")
-                            .font(.system(size: 12, weight: .semibold))
-                            .foregroundStyle(HangulGOColor.onyx800.opacity(0.75))
-                        Text("95.4%")
-                            .font(.system(size: 12, weight: .heavy))
-                            .foregroundStyle(HangulGOColor.onyx800)
-                        Text("(Target 95%–98%)")
-                            .font(.system(size: 11, weight: .semibold))
-                            .foregroundStyle(HangulGOColor.onyx800.opacity(0.7))
-                    }
-                }
-
-                Spacer()
-
-                MascotSyllableBotView(size: 62)
-            }
-
-            HStack(spacing: 8) {
-                HangulGOIcon(kind: .search, size: 15, color: HangulGOColor.onyx800)
-                TextField("Cari istilah: 송금, 잔액, 연동, batchim...", text: $session.searchQuery)
-                    .font(.system(size: 12, weight: .semibold))
-                    .foregroundStyle(HangulGOColor.onyx800)
-                    .autocorrectionDisabled()
-                    .textInputAutocapitalization(.never)
-
-                if !session.searchQuery.isEmpty {
-                    Button {
-                        session.searchQuery = ""
-                    } label: {
-                        HangulGOIcon(kind: .close, size: 13, color: HangulGOColor.slate500)
-                    }
-                }
-            }
-            .padding(.horizontal, 14)
-            .padding(.vertical, 10)
-            .neoStickerPill(fill: HangulGOColor.paper50, borderColor: HangulGOColor.onyx800, borderWidth: 2, shadow: .small)
         }
-        .padding(.horizontal, 16)
-        .padding(.top, 12)
-        .padding(.bottom, 18)
-        .background(
-            LinearGradient(
-                colors: [HangulGOColor.volt500, HangulGOColor.volt400, HangulGOColor.paper100],
-                startPoint: .top,
-                endPoint: .bottom
-            )
-        )
-        .clipShape(
-            UnevenRoundedRectangle(
-                topLeadingRadius: 0,
-                bottomLeadingRadius: 28,
-                bottomTrailingRadius: 28,
-                topTrailingRadius: 0
-            )
-        )
     }
 
-    // MARK: - FSRS-6 Mission Card
+    // MARK: - Single Primary Focus Card: FSRS-6
 
     private var fsrsMissionCard: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack(alignment: .center, spacing: 12) {
-                VStack(alignment: .leading, spacing: 6) {
-                    HStack(spacing: 5) {
-                        HangulGOIcon(kind: .bolt, size: 12, color: HangulGOColor.volt400)
-                        Text("FSRS-6 · PROTOKOL ANTI-BACKLOG")
-                            .font(.system(size: 10, weight: .bold))
-                            .foregroundStyle(HangulGOColor.volt400)
-                    }
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 3)
-                    .background(HangulGOColor.volt500.opacity(0.2))
-                    .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
+        VStack(alignment: .leading, spacing: 14) {
+            VStack(alignment: .leading, spacing: 6) {
+                Text("FOKUS HARI INI · FSRS-6")
+                    .font(.system(size: 10, weight: .bold))
+                    .foregroundStyle(HangulGOColor.volt400)
+                    .tracking(0.8)
 
-                    Text("Antrian Ulasan: \(dueCount) Kartu")
-                        .font(.system(size: 17, weight: .heavy))
-                        .foregroundStyle(HangulGOColor.paper50)
+                Text("\(dueCount) Kartu Siap Diulas")
+                    .font(.system(size: 22, weight: .bold))
+                    .foregroundStyle(HangulGOColor.paper50)
 
-                    Text(
-                        freezeEnabled
-                            ? "Mode Sibuk Aktif: Kartu baru dibekukan, fokus ulasan prioritas."
-                            : "Diurutkan berdasar forgetting risk agar beban tetap < 10 menit."
-                    )
-                    .font(.system(size: 11, weight: .medium))
-                    .foregroundStyle(HangulGOColor.slate300)
-                    .fixedSize(horizontal: false, vertical: true)
-                }
-
-                Spacer(minLength: 4)
-
-                MascotBatchimStackView(size: 56)
+                Text(
+                    freezeEnabled
+                        ? "Mode Sibuk aktif — kartu baru dibekukan sementara."
+                        : "Diurutkan berdasarkan risiko lupa agar sesi tetap < 10 menit."
+                )
+                .font(.system(size: 12, weight: .regular))
+                .foregroundStyle(HangulGOColor.slate300)
+                .fixedSize(horizontal: false, vertical: true)
             }
 
-            HStack(spacing: 8) {
+            HStack(spacing: 10) {
                 Button {
                     session.openFSRSReview()
                 } label: {
                     HStack(spacing: 6) {
-                        Text(dueCount > 0 ? "Ulas FSRS-6 (\(dueCount))" : "Ulas FSRS-6")
-                            .font(.system(size: 12, weight: .heavy))
+                        Text("Mulai Ulasan")
+                            .font(.system(size: 13, weight: .bold))
                             .foregroundStyle(HangulGOColor.onyx800)
-                        HangulGOIcon(kind: .arrowRight, size: 13, color: HangulGOColor.onyx800)
+                        HangulGOIcon(kind: .arrowRight, size: 14, color: HangulGOColor.onyx800)
                     }
                     .frame(maxWidth: .infinity)
-                    .padding(.vertical, 10)
+                    .padding(.vertical, 12)
                     .background(HangulGOColor.volt500)
                     .clipShape(Capsule())
                 }
@@ -228,87 +140,90 @@ struct BerandaView: View {
                         HangulGOIcon(
                             kind: .snowflake,
                             size: 13,
-                            color: freezeEnabled ? HangulGOColor.onyx800 : HangulGOColor.paper50
+                            color: freezeEnabled ? HangulGOColor.popSky : HangulGOColor.slate300
                         )
-                        Text(freezeEnabled ? "Frozen" : "Freeze Baru")
-                            .font(.system(size: 12, weight: .bold))
-                            .foregroundStyle(freezeEnabled ? HangulGOColor.onyx800 : HangulGOColor.paper50)
+                        Text(freezeEnabled ? "Frozen" : "Freeze")
+                            .font(.system(size: 12, weight: .semibold))
+                            .foregroundStyle(freezeEnabled ? HangulGOColor.popSky : HangulGOColor.paper50)
                     }
                     .padding(.horizontal, 14)
-                    .padding(.vertical, 10)
-                    .background(freezeEnabled ? HangulGOColor.popSky : HangulGOColor.onyx700)
+                    .padding(.vertical, 12)
+                    .background(freezeEnabled ? HangulGOColor.popSky.opacity(0.2) : HangulGOColor.onyx700)
                     .clipShape(Capsule())
                     .overlay(
                         Capsule()
-                            .stroke(freezeEnabled ? HangulGOColor.popSky : HangulGOColor.slate500, lineWidth: 1)
+                            .stroke(freezeEnabled ? HangulGOColor.popSky : HangulGOColor.onyx700, lineWidth: 1)
                     )
                 }
                 .buttonStyle(NeoPressButtonStyle())
             }
         }
-        .padding(16)
-        .neoStickerCard(fill: HangulGOColor.onyx800, borderColor: HangulGOColor.onyx800, cornerRadius: 24)
+        .padding(20)
+        .neoStickerCard(fill: HangulGOColor.onyx800, borderColor: HangulGOColor.onyx700, cornerRadius: 24, shadow: .large)
     }
 
-    // MARK: - Blocked Domain Decks Preview
+    // MARK: - Blocked Domain Preview
 
     private var blockedDomainPreviewSection: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: 12) {
             HStack {
-                Text("Blocked Domain Decks (FinTech)")
-                    .font(.system(size: 13, weight: .heavy))
+                Text("Istilah Pilihan")
+                    .font(.system(size: 15, weight: .bold))
                     .foregroundStyle(HangulGOColor.onyx800)
                 Spacer()
                 Button {
                     session.activeTab = .glossary
                 } label: {
-                    Text("Semua >")
-                        .font(.system(size: 11, weight: .bold))
+                    Text("Lihat semua")
+                        .font(.system(size: 12, weight: .semibold))
                         .foregroundStyle(HangulGOColor.slate500)
                 }
             }
 
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 8) {
-                    domainChipButton(tagKey: "ALL", label: "#Semua_Domain")
+                    domainChipButton(tagKey: "ALL", label: "Semua")
                     ForEach(session.seedPayload?.domains ?? []) { domain in
-                        domainChipButton(tagKey: domain.tagKey, label: domain.chipLabel)
+                        domainChipButton(
+                            tagKey: domain.tagKey,
+                            label: domain.chipLabel.replacingOccurrences(of: "#", with: "")
+                        )
                     }
                 }
-                .padding(.vertical, 3)
             }
 
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 3), spacing: 8) {
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 3), spacing: 10) {
                 ForEach(filteredPreviewCards, id: \.cardId) { card in
                     Button {
                         tts.speak(card.hangul, rate: 0.95, pitch: 1.0)
                     } label: {
-                        VStack(alignment: .leading, spacing: 4) {
+                        VStack(alignment: .leading, spacing: 6) {
                             HStack {
                                 Text(card.hangul)
-                                    .font(.system(size: 16, weight: .black))
+                                    .font(.system(size: 18, weight: .bold))
                                     .foregroundStyle(HangulGOColor.onyx800)
+                                    .lineLimit(1)
                                 Spacer()
-                                HangulGOIcon(kind: .speaker, size: 13, color: HangulGOColor.onyx800)
+                                HangulGOIcon(kind: .speaker, size: 13, color: HangulGOColor.slate400)
                             }
 
                             PeekableRomanizationText(
                                 text: card.romanization,
                                 noRomanizationActive: noRomanizationActive,
-                                font: .system(size: 10, weight: .bold, design: .monospaced),
-                                color: HangulGOColor.popViolet,
+                                font: .system(size: 10, weight: .medium, design: .monospaced),
+                                color: HangulGOColor.slate500,
                                 showUnderlineWhenActive: false
                             )
                             .lineLimit(1)
 
                             Text(card.meaningId)
-                                .font(.system(size: 10, weight: .semibold))
+                                .font(.system(size: 11, weight: .regular))
                                 .foregroundStyle(HangulGOColor.slate500)
                                 .lineLimit(1)
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding(10)
-                        .neoStickerCard(fill: HangulGOColor.paper50, cornerRadius: 16, shadow: .small)
+                        .padding(12)
+                        .neoStickerCard(fill: HangulGOColor.paper50, cornerRadius: 18, shadow: .small)
                     }
                     .buttonStyle(NeoPressButtonStyle())
                 }
@@ -322,66 +237,42 @@ struct BerandaView: View {
             session.activeDomainTag = tagKey
         } label: {
             Text(label)
-                .font(.system(size: 11, weight: .heavy))
-                .foregroundStyle(HangulGOColor.onyx800)
-                .padding(.horizontal, 12)
+                .font(.system(size: 11, weight: .semibold))
+                .foregroundStyle(active ? HangulGOColor.paper50 : HangulGOColor.slate500)
+                .padding(.horizontal, 13)
                 .padding(.vertical, 7)
-                .neoStickerPill(
-                    fill: active ? HangulGOColor.volt500 : HangulGOColor.paper50,
-                    borderColor: HangulGOColor.onyx800,
-                    borderWidth: 2,
-                    shadow: active ? .small : nil
-                )
+                .background(active ? HangulGOColor.onyx800 : HangulGOColor.paper50)
+                .clipShape(Capsule())
+                .overlay(Capsule().stroke(active ? HangulGOColor.onyx800 : HangulGOColor.slate200, lineWidth: 1))
         }
         .buttonStyle(NeoPressButtonStyle())
     }
 
-    // MARK: - Micro-Tasks Card
+    // MARK: - Daily Micro-Sessions
 
     private var microTasksCard: some View {
         VStack(alignment: .leading, spacing: 10) {
-            HStack(spacing: 6) {
-                Text("MICRO-SESSIONS")
-                    .font(.system(size: 10, weight: .heavy))
+            HStack {
+                Text("Target Harian")
+                    .font(.system(size: 15, weight: .bold))
                     .foregroundStyle(HangulGOColor.onyx800)
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 3)
-                    .background(HangulGOColor.volt500)
-                    .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
-                    .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).stroke(HangulGOColor.onyx800, lineWidth: 1))
-
-                Text("Target Harian (5–10 Menit)")
-                    .font(.system(size: 12, weight: .heavy))
-                    .foregroundStyle(HangulGOColor.onyx800)
-
                 Spacer()
-
-                Text("\(completedTaskCount)/\(tasks.count)")
-                    .font(.system(size: 11, weight: .bold))
+                Text("\(completedTaskCount) dari \(tasks.count) selesai")
+                    .font(.system(size: 12, weight: .medium))
                     .foregroundStyle(HangulGOColor.slate500)
             }
 
-            VStack(spacing: 8) {
-                ForEach(tasks, id: \.taskId) { task in
-                    HStack(spacing: 8) {
+            VStack(spacing: 0) {
+                ForEach(Array(tasks.enumerated()), id: \.element.taskId) { index, task in
+                    HStack(spacing: 12) {
                         VStack(alignment: .leading, spacing: 3) {
-                            HStack(spacing: 6) {
-                                Text(task.title)
-                                    .font(.system(size: 12, weight: .heavy))
-                                    .foregroundStyle(HangulGOColor.onyx800)
-                                    .lineLimit(1)
+                            Text(task.title)
+                                .font(.system(size: 13, weight: .semibold))
+                                .foregroundStyle(HangulGOColor.onyx800)
+                                .lineLimit(1)
 
-                                Text("+\(task.rewardXP) XP")
-                                    .font(.system(size: 9, weight: .bold))
-                                    .foregroundStyle(HangulGOColor.popViolet)
-                                    .padding(.horizontal, 6)
-                                    .padding(.vertical, 2)
-                                    .background(HangulGOColor.popViolet.opacity(0.15))
-                                    .clipShape(RoundedRectangle(cornerRadius: 5, style: .continuous))
-                            }
-
-                            Text(task.subtitle)
-                                .font(.system(size: 10, weight: .medium))
+                            Text("\(task.subtitle) · +\(task.rewardXP) XP")
+                                .font(.system(size: 11, weight: .regular))
                                 .foregroundStyle(HangulGOColor.slate500)
                                 .lineLimit(1)
                         }
@@ -390,18 +281,17 @@ struct BerandaView: View {
 
                         taskActionPill(for: task)
                     }
-                    .padding(10)
-                    .background(HangulGOColor.paper100)
-                    .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 16, style: .continuous)
-                            .stroke(HangulGOColor.slate200, lineWidth: 1)
-                    )
+                    .padding(.vertical, 12)
+
+                    if index < tasks.count - 1 {
+                        Divider().overlay(HangulGOColor.paper200)
+                    }
                 }
             }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 6)
+            .neoStickerCard(fill: HangulGOColor.paper50, cornerRadius: 20, shadow: .small)
         }
-        .padding(14)
-        .neoStickerCard(fill: HangulGOColor.paper50, cornerRadius: 24)
     }
 
     @ViewBuilder
@@ -411,25 +301,26 @@ struct BerandaView: View {
             Button {
                 onClaimTask(task)
             } label: {
-                Text("Klaim XP")
-                    .font(.system(size: 10, weight: .heavy))
+                Text("Klaim")
+                    .font(.system(size: 11, weight: .bold))
                     .foregroundStyle(HangulGOColor.onyx800)
-                    .padding(.horizontal, 12)
+                    .padding(.horizontal, 14)
                     .padding(.vertical, 7)
-                    .neoStickerPill(fill: HangulGOColor.volt500)
+                    .background(HangulGOColor.volt500)
+                    .clipShape(Capsule())
             }
             .buttonStyle(NeoPressButtonStyle())
 
         case "done":
             HStack(spacing: 4) {
+                HangulGOIcon(kind: .check, size: 11, color: HangulGOColor.slate400)
                 Text("Selesai")
-                    .font(.system(size: 10, weight: .heavy))
-                    .foregroundStyle(HangulGOColor.slate500)
-                HangulGOIcon(kind: .check, size: 11, color: HangulGOColor.slate500)
+                    .font(.system(size: 11, weight: .medium))
+                    .foregroundStyle(HangulGOColor.slate400)
             }
-            .padding(.horizontal, 12)
+            .padding(.horizontal, 11)
             .padding(.vertical, 7)
-            .background(HangulGOColor.paper200)
+            .background(HangulGOColor.paper100)
             .clipShape(Capsule())
 
         default:
@@ -437,12 +328,13 @@ struct BerandaView: View {
                 onStartTask(task)
             } label: {
                 Text("Mulai")
-                    .font(.system(size: 10, weight: .heavy))
-                    .foregroundStyle(HangulGOColor.paper50)
-                    .padding(.horizontal, 12)
+                    .font(.system(size: 11, weight: .semibold))
+                    .foregroundStyle(HangulGOColor.onyx800)
+                    .padding(.horizontal, 14)
                     .padding(.vertical, 7)
-                    .background(HangulGOColor.onyx800)
+                    .background(HangulGOColor.paper100)
                     .clipShape(Capsule())
+                    .overlay(Capsule().stroke(HangulGOColor.slate200, lineWidth: 1))
             }
             .buttonStyle(NeoPressButtonStyle())
         }

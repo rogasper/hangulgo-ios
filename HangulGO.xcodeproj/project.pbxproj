@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		010DF2FC332C392C3C659963 /* HangulDrawingCanvasView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE61B4A005223AAD4DE1FC81 /* HangulDrawingCanvasView.swift */; };
 		03A54C54FFDB887BAC058EE5 /* KoreanTTSService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFCA216834D9A8B03C174FCE /* KoreanTTSService.swift */; };
 		03DA0FC58842A62256165EFA /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BD21813CF77979B514D014CE /* Assets.xcassets */; };
 		051DFA3BC4DFC07B1AB44588 /* HangulGOWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AB13E3ACBD6BDF4DE5EA5E3 /* HangulGOWidget.swift */; };
@@ -14,7 +15,9 @@
 		09DCFAA6619B8C3C5DEF50EB /* MascotViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 397964E648C592905CA2498E /* MascotViews.swift */; };
 		1B656C7468167236CA6831B4 /* FSRS6Scheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBE91A9BA7BDCF6372FE075A /* FSRS6Scheduler.swift */; };
 		26249D6D061FC9AD75F1FF50 /* StudySessionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA07534D938CC6FA395017B3 /* StudySessionView.swift */; };
+		2695AA9705BEB4EF4D3C7663 /* HangulStrokeGuide.swift in Sources */ = {isa = PBXBuildFile; fileRef = B44ACFA0F54EBEADE6B1FD9D /* HangulStrokeGuide.swift */; };
 		27906D15D7A8601E85103652 /* MainTabShellView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2083411995AB06962298A84C /* MainTabShellView.swift */; };
+		305AC4D1B1230F95B73B4BE3 /* HangulStrokeGuideTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB004442B631B7C1A47B5983 /* HangulStrokeGuideTests.swift */; };
 		36A7E150199BD87B4A456B0F /* HangulEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09EAF9DA295D475FBBD7632F /* HangulEngine.swift */; };
 		36DF8FA6FCEFCC26D28AE884 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FE34A2D24D217F3BD64C3283 /* SwiftUI.framework */; };
 		3B44617319D98B76B062B2A5 /* HangulGOWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4E222098F3A377CA6C54DD6 /* HangulGOWidgetBundle.swift */; };
@@ -110,12 +113,14 @@
 		AC9EF4D0D84DA831A7206352 /* SwiftDataModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwiftDataModels.swift; sourceTree = "<group>"; };
 		AFCA216834D9A8B03C174FCE /* KoreanTTSService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KoreanTTSService.swift; sourceTree = "<group>"; };
 		B14F830D7DCDC90103DFA248 /* SeedModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeedModels.swift; sourceTree = "<group>"; };
+		B44ACFA0F54EBEADE6B1FD9D /* HangulStrokeGuide.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HangulStrokeGuide.swift; sourceTree = "<group>"; };
 		BD21813CF77979B514D014CE /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		C6E66B8381AD141DF390E1C0 /* HangulGOWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = HangulGOWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		CBE91A9BA7BDCF6372FE075A /* FSRS6Scheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FSRS6Scheduler.swift; sourceTree = "<group>"; };
 		D4E222098F3A377CA6C54DD6 /* HangulGOWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HangulGOWidgetBundle.swift; sourceTree = "<group>"; };
 		E8C17C200D1EDF4691EAD17D /* HangulGOTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HangulGOTests.swift; sourceTree = "<group>"; };
 		EACCE44D3C049DE796D53FF8 /* StudyMode3SpecDeconstructorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudyMode3SpecDeconstructorView.swift; sourceTree = "<group>"; };
+		EB004442B631B7C1A47B5983 /* HangulStrokeGuideTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HangulStrokeGuideTests.swift; sourceTree = "<group>"; };
 		ED7FB699902043A9BEC84F6C /* AppSessionState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSessionState.swift; sourceTree = "<group>"; };
 		EE8C8402C2701A221397C594 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
 		F397ABD60615B34175632834 /* HangulSpecAnalyzer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HangulSpecAnalyzer.swift; sourceTree = "<group>"; };
@@ -124,6 +129,7 @@
 		FAA244D788D875EBB5F83073 /* HangulGO.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = HangulGO.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		FBE6EEA7054C9A12147EC608 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		FE34A2D24D217F3BD64C3283 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+		FE61B4A005223AAD4DE1FC81 /* HangulDrawingCanvasView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HangulDrawingCanvasView.swift; sourceTree = "<group>"; };
 		FF954BD636EC5AD2C13112D0 /* HangulGOTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = HangulGOTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		FFFE6227B47AD16FA8AA3523 /* HangulGOApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HangulGOApp.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -230,6 +236,7 @@
 			isa = PBXGroup;
 			children = (
 				6EDE8C5E5B465F02BC527C99 /* FSRSReviewSessionView.swift */,
+				FE61B4A005223AAD4DE1FC81 /* HangulDrawingCanvasView.swift */,
 				34FF8C4B4CA8DA6535B19BCD /* StudyMode1SyllableView.swift */,
 				628ABCBB9AEAF289B75E6A7C /* StudyMode2EarDrillView.swift */,
 				EACCE44D3C049DE796D53FF8 /* StudyMode3SpecDeconstructorView.swift */,
@@ -247,6 +254,7 @@
 				1889C9448975763B271E68B4 /* HangulEngineTests.swift */,
 				E8C17C200D1EDF4691EAD17D /* HangulGOTests.swift */,
 				74C54B16F785960CA5819F01 /* HangulSpecAnalyzerTests.swift */,
+				EB004442B631B7C1A47B5983 /* HangulStrokeGuideTests.swift */,
 				95665A11982E0DAFED6440F8 /* SeedRepositoryTests.swift */,
 				7C267420EB88E7576D154078 /* WidgetSnapshotStoreTests.swift */,
 			);
@@ -328,6 +336,7 @@
 			children = (
 				09EAF9DA295D475FBBD7632F /* HangulEngine.swift */,
 				F397ABD60615B34175632834 /* HangulSpecAnalyzer.swift */,
+				B44ACFA0F54EBEADE6B1FD9D /* HangulStrokeGuide.swift */,
 			);
 			path = Hangul;
 			sourceTree = "<group>";
@@ -492,6 +501,7 @@
 				FBFFAE8334C7F70C062FB0C6 /* HangulEngineTests.swift in Sources */,
 				982A141BCC715BBC2F8C38F6 /* HangulGOTests.swift in Sources */,
 				4DD497717C129E26F915E7EA /* HangulSpecAnalyzerTests.swift in Sources */,
+				305AC4D1B1230F95B73B4BE3 /* HangulStrokeGuideTests.swift in Sources */,
 				E937EDED90575FD69BF7633A /* SeedRepositoryTests.swift in Sources */,
 				A4352A05E6AD4E65DCF3FB29 /* WidgetSnapshotStoreTests.swift in Sources */,
 			);
@@ -517,10 +527,12 @@
 				1B656C7468167236CA6831B4 /* FSRS6Scheduler.swift in Sources */,
 				BB87F00D1D266A9721088A93 /* FSRSReviewSessionView.swift in Sources */,
 				B56511D7E48B46FA66322007 /* GlossaryView.swift in Sources */,
+				010DF2FC332C392C3C659963 /* HangulDrawingCanvasView.swift in Sources */,
 				36A7E150199BD87B4A456B0F /* HangulEngine.swift in Sources */,
 				7E76BE96C9DC1CB53745D52E /* HangulGOApp.swift in Sources */,
 				671DC6309A0D5E4B33BD1A4B /* HangulGOIcons.swift in Sources */,
 				EE343A7FC0D2FC159C622A99 /* HangulSpecAnalyzer.swift in Sources */,
+				2695AA9705BEB4EF4D3C7663 /* HangulStrokeGuide.swift in Sources */,
 				03A54C54FFDB887BAC058EE5 /* KoreanTTSService.swift in Sources */,
 				27906D15D7A8601E85103652 /* MainTabShellView.swift in Sources */,
 				09DCFAA6619B8C3C5DEF50EB /* MascotViews.swift in Sources */,

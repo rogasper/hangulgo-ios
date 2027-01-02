@@ -43,8 +43,8 @@ enum HangulGOColor {
 
 enum NeoShadowSize: CGFloat, Sendable {
     case small = 2
-    case regular = 4
-    case large = 6
+    case regular = 5
+    case large = 10
 }
 
 struct NeoPressButtonStyle: ButtonStyle {
@@ -58,52 +58,42 @@ struct NeoPressButtonStyle: ButtonStyle {
 }
 
 extension View {
+    /// Calm Minimal elevated card with hairline border and soft ambient shadow.
     func neoStickerCard(
         fill: Color = HangulGOColor.paper50,
-        borderColor: Color = HangulGOColor.onyx800,
-        cornerRadius: CGFloat = 24,
-        borderWidth: CGFloat = 2,
-        shadow: NeoShadowSize = .regular
+        borderColor: Color = HangulGOColor.slate200,
+        cornerRadius: CGFloat = 20,
+        borderWidth: CGFloat = 1,
+        shadow: NeoShadowSize = .small
     ) -> some View {
         let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
         return self
-            .background(
-                ZStack {
-                    shape
-                        .fill(HangulGOColor.onyx800)
-                        .offset(x: 0, y: shadow.rawValue)
-                    shape
-                        .fill(fill)
-                }
-            )
-            .overlay(
-                shape
-                    .stroke(borderColor, lineWidth: borderWidth)
+            .background(shape.fill(fill))
+            .overlay(shape.stroke(borderColor, lineWidth: borderWidth))
+            .shadow(
+                color: HangulGOColor.onyx800.opacity(0.06),
+                radius: shadow.rawValue * 1.4,
+                x: 0,
+                y: shadow.rawValue * 0.6
             )
     }
 
+    /// Calm Minimal pill surface with optional subtle shadow and hairline border.
     func neoStickerPill(
         fill: Color,
-        borderColor: Color = HangulGOColor.onyx800,
-        borderWidth: CGFloat = 2,
-        shadow: NeoShadowSize? = .small
+        borderColor: Color = HangulGOColor.slate200,
+        borderWidth: CGFloat = 1,
+        shadow: NeoShadowSize? = nil
     ) -> some View {
         let shape = Capsule(style: .continuous)
         return self
-            .background(
-                ZStack {
-                    if let shadow {
-                        shape
-                            .fill(HangulGOColor.onyx800)
-                            .offset(x: 0, y: shadow.rawValue)
-                    }
-                    shape
-                        .fill(fill)
-                }
-            )
-            .overlay(
-                shape
-                    .stroke(borderColor, lineWidth: borderWidth)
+            .background(shape.fill(fill))
+            .overlay(shape.stroke(borderColor, lineWidth: borderWidth))
+            .shadow(
+                color: shadow != nil ? HangulGOColor.onyx800.opacity(0.06) : .clear,
+                radius: (shadow?.rawValue ?? 0) * 1.2,
+                x: 0,
+                y: (shadow?.rawValue ?? 0) * 0.5
             )
     }
 
@@ -111,7 +101,7 @@ extension View {
         let blurred = active && !isPeeked
         return self
             .blur(radius: blurred ? 5 : 0)
-            .opacity(blurred ? 0.4 : 1.0)
+            .opacity(blurred ? 0.35 : 1.0)
             .animation(.easeInOut(duration: 0.2), value: blurred)
     }
 }
@@ -121,8 +111,8 @@ extension View {
 struct PeekableRomanizationText: View {
     let text: String
     let noRomanizationActive: Bool
-    var font: Font = .system(size: 11, weight: .bold, design: .monospaced)
-    var color: Color = HangulGOColor.popViolet
+    var font: Font = .system(size: 11, weight: .medium, design: .monospaced)
+    var color: Color = HangulGOColor.slate500
     var showUnderlineWhenActive: Bool = true
 
     @State private var isPeeked = false

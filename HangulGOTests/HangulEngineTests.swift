@@ -58,5 +58,15 @@ final class HangulEngineTests: XCTestCase {
 
         XCTAssertEqual(HangulEngine.romanize(initial: "ㅎ", vowel: "ㅗ", batchim: "ㄱ"), "hok")
         XCTAssertEqual(HangulEngine.romanize(initial: "ㅇ", vowel: "ㅏ", batchim: ""), "a")
+        XCTAssertEqual(HangulEngine.romanize(initial: "ㄲ", vowel: "ㅙ", batchim: "ㄳ"), "kkwaek")
+    }
+
+    func testCurriculumTablesCover100PercentOfModernHangul() {
+        XCTAssertEqual(Set(HangulEngine.initialConsonants.map(\.glyph)), Set(HangulEngine.cho))
+        XCTAssertEqual(Set(HangulEngine.vowels.map(\.glyph)), Set(HangulEngine.jung))
+        XCTAssertEqual(Set(HangulEngine.batchims.map(\.glyph)), Set(HangulEngine.jong))
+        XCTAssertEqual(HangulEngine.initialConsonants.count, 19)
+        XCTAssertEqual(HangulEngine.vowels.count, 21)
+        XCTAssertEqual(HangulEngine.batchims.count, 28)
     }
 }

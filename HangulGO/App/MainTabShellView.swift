@@ -166,18 +166,18 @@ struct MainTabShellView: View {
         HStack(spacing: 8) {
             HangulGOIcon(kind: .speaker, size: 14, color: HangulGOColor.volt400)
             Text(text)
-                .font(.system(size: 11, weight: .bold))
-                .foregroundStyle(HangulGOColor.volt400)
+                .font(.system(size: 11, weight: .medium))
+                .foregroundStyle(HangulGOColor.paper50)
                 .lineLimit(1)
             Spacer()
             Button {
                 tts.dismissBanner()
             } label: {
-                HangulGOIcon(kind: .close, size: 13, color: HangulGOColor.paper50)
+                HangulGOIcon(kind: .close, size: 13, color: HangulGOColor.slate400)
             }
         }
-        .padding(.horizontal, 14)
-        .padding(.vertical, 8)
+        .padding(.horizontal, 16)
+        .padding(.vertical, 9)
         .background(HangulGOColor.onyx800)
     }
 
@@ -185,14 +185,14 @@ struct MainTabShellView: View {
 
     private var floatingPillDock: some View {
         ZStack(alignment: .bottom) {
-            HStack(spacing: 0){
+            HStack(spacing: 0) {
                 dockTabButton(tab: .beranda, icon: .home, label: "Beranda")
                 dockTabButton(tab: .modul, icon: .blocks, label: "Modul")
-                
+
                 Color.clear
                     .frame(height: 40)
                     .frame(maxWidth: .infinity)
-                
+
                 dockTabButton(tab: .glossary, icon: .bookCode, label: "Glossary")
                 dockTabButton(tab: .progres, icon: .userChart, label: "Progres")
             }
@@ -204,26 +204,26 @@ struct MainTabShellView: View {
                 Capsule()
                     .stroke(HangulGOColor.onyx700, lineWidth: 1)
             )
-            .shadow(color: Color.black.opacity(0.35), radius: 16, x: 0, y: 8)
-            
+            .shadow(color: HangulGOColor.onyx800.opacity(0.18), radius: 12, x: 0, y: 6)
+
             Button {
                 session.openStudy(mode: 1)
             } label: {
                 VStack(spacing: 2) {
-                    HangulGOIcon(kind: .bolt, size: 17, color: HangulGOColor.onyx800)
-                    
+                    HangulGOIcon(kind: .bolt, size: 16, color: HangulGOColor.onyx800)
+
                     Text("MULAI")
-                        .font(.system(size: 9, weight: .black))
+                        .font(.system(size: 8, weight: .heavy))
                         .foregroundStyle(HangulGOColor.onyx800)
                 }
-                .frame(width: 60, height: 60)
+                .frame(width: 56, height: 56)
                 .background(HangulGOColor.volt500)
                 .clipShape(Circle())
-                .overlay(Circle().stroke(HangulGOColor.onyx800, lineWidth: 4))
-                .shadow(color: HangulGOColor.volt500.opacity(0.45),radius: 10, x: 0, y: 6)
+                .overlay(Circle().stroke(HangulGOColor.paper100, lineWidth: 3))
+                .shadow(color: HangulGOColor.onyx800.opacity(0.2), radius: 8, x: 0, y: 4)
             }
             .buttonStyle(NeoPressButtonStyle(scale: 0.94))
-            .padding(.bottom, 16)
+            .padding(.bottom, 14)
         }
     }
 

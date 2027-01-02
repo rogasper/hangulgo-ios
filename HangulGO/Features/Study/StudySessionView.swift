@@ -10,12 +10,12 @@ struct StudySessionView: View {
     let onEarnXP: (Int) -> Void
     let onRecordMastery: (String, Bool) -> Void
     let onReviewWordWithFSRS: (String) -> Void
-    
+
     private let modes: [(index: Int, shortTitle: String)] = [
-        (1, "1. Blok & Batchim"),
-        (2, "2. HVPT Ear"),
-        (3, "3. Spec Fading"),
-        (4, "4. Dikte Blok")
+        (1, "Blok"),
+        (2, "HVPT"),
+        (3, "Spec"),
+        (4, "Dikte")
     ]
 
     var body: some View {
@@ -57,7 +57,7 @@ struct StudySessionView: View {
                         )
                     }
                 }
-                .padding(16)
+                .padding(20)
                 .padding(.bottom, 28)
             }
             .background(HangulGOColor.paper100)
@@ -66,39 +66,39 @@ struct StudySessionView: View {
     }
 
     private var topBar: some View {
-        VStack(spacing: 10) {
-            HStack(spacing: 10) {
+        VStack(spacing: 12) {
+            HStack(spacing: 12) {
                 Button {
                     session.closeStudy()
                 } label: {
-                    HangulGOIcon(kind: .close, size: 15, color: HangulGOColor.paper50)
+                    HangulGOIcon(kind: .close, size: 15, color: HangulGOColor.onyx800)
                         .frame(width: 34, height: 34)
-                        .background(HangulGOColor.onyx800)
+                        .background(HangulGOColor.paper100)
                         .clipShape(Circle())
                 }
                 .buttonStyle(NeoPressButtonStyle())
 
-                VStack(spacing: 5) {
+                VStack(spacing: 6) {
                     HStack {
-                        Text("SESI BELAJAR · FSRS-6")
-                            .font(.system(size: 10, weight: .heavy))
+                        Text("Mode \(session.studyModeIndex) dari 4")
+                            .font(.system(size: 11, weight: .semibold))
                             .foregroundStyle(HangulGOColor.onyx800)
                         Spacer()
-                        Text("Mode \(session.studyModeIndex)/4 · \(xp) XP")
-                            .font(.system(size: 10, weight: .heavy))
-                            .foregroundStyle(HangulGOColor.onyx800)
+                        Text("\(xp) XP")
+                            .font(.system(size: 11, weight: .medium))
+                            .foregroundStyle(HangulGOColor.slate500)
                     }
 
                     GeometryReader { geo in
                         ZStack(alignment: .leading) {
                             Capsule()
-                                .fill(HangulGOColor.onyx800.opacity(0.2))
+                                .fill(HangulGOColor.paper200)
                             Capsule()
                                 .fill(HangulGOColor.onyx800)
                                 .frame(width: geo.size.width * CGFloat(session.studyModeIndex) / 4.0)
                         }
                     }
-                    .frame(height: 8)
+                    .frame(height: 5)
                 }
 
                 Button(action: onToggleNoRomanization) {
@@ -106,56 +106,52 @@ struct StudySessionView: View {
                         HangulGOIcon(
                             kind: noRomanizationActive ? .eyeOff : .eye,
                             size: 12,
-                            color: noRomanizationActive ? HangulGOColor.paper50 : HangulGOColor.onyx800
+                            color: noRomanizationActive ? HangulGOColor.popCoral : HangulGOColor.slate500
                         )
-                        Text(noRomanizationActive ? "Buta Latin" : "Latin")
-                            .font(.system(size: 9, weight: .heavy))
-                            .foregroundStyle(noRomanizationActive ? HangulGOColor.paper50 : HangulGOColor.onyx800)
+                        Text(noRomanizationActive ? "Buta" : "Latin")
+                            .font(.system(size: 10, weight: .semibold))
+                            .foregroundStyle(noRomanizationActive ? HangulGOColor.popCoral : HangulGOColor.onyx800)
                     }
                     .padding(.horizontal, 10)
                     .padding(.vertical, 6)
                     .neoStickerPill(
-                        fill: noRomanizationActive ? HangulGOColor.popCoral : HangulGOColor.paper50,
-                        borderColor: HangulGOColor.onyx800,
-                        borderWidth: 2,
-                        shadow: nil
+                        fill: noRomanizationActive ? HangulGOColor.popCoral.opacity(0.12) : HangulGOColor.paper100,
+                        borderColor: noRomanizationActive ? HangulGOColor.popCoral.opacity(0.4) : HangulGOColor.slate200
                     )
                 }
                 .buttonStyle(NeoPressButtonStyle())
             }
 
-            HStack(spacing: 5) {
+            HStack(spacing: 4) {
                 ForEach(modes, id: \.index) { mode in
                     let active = session.studyModeIndex == mode.index
                     Button {
                         session.studyModeIndex = mode.index
                     } label: {
                         Text(mode.shortTitle)
-                            .font(.system(size: 9, weight: .heavy))
-                            .foregroundStyle(active ? HangulGOColor.volt400 : HangulGOColor.onyx800)
+                            .font(.system(size: 11, weight: active ? .bold : .medium))
+                            .foregroundStyle(active ? HangulGOColor.paper50 : HangulGOColor.slate500)
                             .lineLimit(1)
-                            .minimumScaleFactor(0.8)
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 7)
-                            .neoStickerPill(
-                                fill: active ? HangulGOColor.onyx800 : HangulGOColor.paper50.opacity(0.92),
-                                borderColor: HangulGOColor.onyx800,
-                                borderWidth: 2,
-                                shadow: active ? .small : nil
-                            )
+                            .background(active ? HangulGOColor.onyx800 : Color.clear)
+                            .clipShape(Capsule())
                     }
                     .buttonStyle(NeoPressButtonStyle())
                 }
             }
+            .padding(4)
+            .background(HangulGOColor.paper100)
+            .clipShape(Capsule())
         }
-        .padding(.horizontal, 16)
-        .padding(.top, 10)
-        .padding(.bottom, 12)
-        .background(HangulGOColor.volt500)
+        .padding(.horizontal, 20)
+        .padding(.top, 12)
+        .padding(.bottom, 14)
+        .background(HangulGOColor.paper50)
         .overlay(alignment: .bottom) {
             Rectangle()
-                .fill(HangulGOColor.onyx800)
-                .frame(height: 2)
+                .fill(HangulGOColor.slate200)
+                .frame(height: 1)
         }
     }
 }

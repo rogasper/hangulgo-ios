@@ -24,30 +24,30 @@ struct GlossaryView: View {
 
     var body: some View {
         ScrollView(showsIndicators: false) {
-            VStack(spacing: 14) {
+            VStack(spacing: 16) {
                 headerSection
+                searchBar
 
-                VStack(spacing: 12) {
-                    searchBar
-
-                    ScrollView(.horizontal, showsIndicators: false) {
-                        HStack(spacing: 8) {
-                            domainFilterChip(tagKey: "ALL", label: "#Semua_Domain")
-                            ForEach(session.seedPayload?.domains ?? []) { domain in
-                                domainFilterChip(tagKey: domain.tagKey, label: domain.chipLabel)
-                            }
-                        }
-                        .padding(.vertical, 2)
-                    }
-
-                    VStack(spacing: 10) {
-                        ForEach(filteredCards, id: \.cardId) { card in
-                            glossaryCard(card)
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 8) {
+                        domainFilterChip(tagKey: "ALL", label: "Semua")
+                        ForEach(session.seedPayload?.domains ?? []) { domain in
+                            domainFilterChip(
+                                tagKey: domain.tagKey,
+                                label: domain.chipLabel.replacingOccurrences(of: "#", with: "")
+                            )
                         }
                     }
                 }
-                .padding(.horizontal, 16)
+
+                VStack(spacing: 10) {
+                    ForEach(filteredCards, id: \.cardId) { card in
+                        glossaryCard(card)
+                    }
+                }
             }
+            .padding(.horizontal, 20)
+            .padding(.top, 16)
             .padding(.bottom, 108)
         }
         .background(HangulGOColor.paper100)
@@ -62,74 +62,52 @@ struct GlossaryView: View {
 
     private var headerSection: some View {
         HStack(alignment: .center) {
-            VStack(alignment: .leading, spacing: 6) {
-                Text("FINTECH GLOSSARY & FSRS-6")
-                    .font(.system(size: 10, weight: .heavy))
-                    .foregroundStyle(HangulGOColor.volt400)
-                    .padding(.horizontal, 10)
-                    .padding(.vertical, 4)
-                    .background(HangulGOColor.onyx800)
-                    .clipShape(Capsule())
-
-                Text("Blocked Domain Glossary")
-                    .font(.system(size: 20, weight: .heavy))
+            VStack(alignment: .leading, spacing: 2) {
+                Text("Glossary")
+                    .font(.system(size: 22, weight: .black))
                     .foregroundStyle(HangulGOColor.onyx800)
+                    .tracking(-0.4)
+                Text("\(filteredCards.count) istilah FinTech & Umum")
+                    .font(.system(size: 12, weight: .regular))
+                    .foregroundStyle(HangulGOColor.slate500)
             }
 
             Spacer()
 
-            HStack(spacing: 6) {
-                Button {
-                    showAddSheet = true
-                } label: {
-                    Text("+ Tambah")
-                        .font(.system(size: 11, weight: .heavy))
-                        .foregroundStyle(HangulGOColor.onyx800)
-                        .padding(.horizontal, 11)
-                        .padding(.vertical, 8)
-                        .neoStickerPill(fill: HangulGOColor.paper50, borderColor: HangulGOColor.onyx800, borderWidth: 2, shadow: .small)
-                }
-                .buttonStyle(NeoPressButtonStyle())
-
+            HStack(spacing: 8) {
                 Button {
                     session.openStudy(mode: 3)
                 } label: {
                     Text("Spec Fading")
-                        .font(.system(size: 11, weight: .heavy))
-                        .foregroundStyle(HangulGOColor.volt400)
-                        .padding(.horizontal, 11)
+                        .font(.system(size: 11, weight: .semibold))
+                        .foregroundStyle(HangulGOColor.onyx800)
+                        .padding(.horizontal, 12)
                         .padding(.vertical, 8)
-                        .background(HangulGOColor.onyx800)
+                        .neoStickerPill(fill: HangulGOColor.paper50, borderColor: HangulGOColor.slate200)
+                }
+                .buttonStyle(NeoPressButtonStyle())
+
+                Button {
+                    showAddSheet = true
+                } label: {
+                    Text("+ Tambah")
+                        .font(.system(size: 11, weight: .bold))
+                        .foregroundStyle(HangulGOColor.onyx800)
+                        .padding(.horizontal, 13)
+                        .padding(.vertical, 8)
+                        .background(HangulGOColor.volt500)
                         .clipShape(Capsule())
                 }
                 .buttonStyle(NeoPressButtonStyle())
             }
         }
-        .padding(.horizontal, 16)
-        .padding(.top, 12)
-        .padding(.bottom, 16)
-        .background(
-            LinearGradient(
-                colors: [HangulGOColor.volt500, HangulGOColor.paper100],
-                startPoint: .top,
-                endPoint: .bottom
-            )
-        )
-        .clipShape(
-            UnevenRoundedRectangle(
-                topLeadingRadius: 0,
-                bottomLeadingRadius: 24,
-                bottomTrailingRadius: 24,
-                topTrailingRadius: 0
-            )
-        )
     }
 
     private var searchBar: some View {
         HStack(spacing: 8) {
-            HangulGOIcon(kind: .search, size: 15, color: HangulGOColor.onyx800)
+            HangulGOIcon(kind: .search, size: 15, color: HangulGOColor.slate400)
             TextField("Cari istilah Korea, romanisasi, atau arti...", text: $session.searchQuery)
-                .font(.system(size: 12, weight: .semibold))
+                .font(.system(size: 13, weight: .medium))
                 .foregroundStyle(HangulGOColor.onyx800)
                 .autocorrectionDisabled()
                 .textInputAutocapitalization(.never)
@@ -138,13 +116,13 @@ struct GlossaryView: View {
                 Button {
                     session.searchQuery = ""
                 } label: {
-                    HangulGOIcon(kind: .close, size: 13, color: HangulGOColor.slate500)
+                    HangulGOIcon(kind: .close, size: 13, color: HangulGOColor.slate400)
                 }
             }
         }
         .padding(.horizontal, 14)
-        .padding(.vertical, 10)
-        .neoStickerPill(fill: HangulGOColor.paper50, borderColor: HangulGOColor.onyx800, borderWidth: 2, shadow: .small)
+        .padding(.vertical, 11)
+        .neoStickerPill(fill: HangulGOColor.paper50, borderColor: HangulGOColor.slate200)
     }
 
     private func domainFilterChip(tagKey: String, label: String) -> some View {
@@ -153,26 +131,23 @@ struct GlossaryView: View {
             session.activeDomainTag = tagKey
         } label: {
             Text(label)
-                .font(.system(size: 10, weight: .heavy))
-                .foregroundStyle(HangulGOColor.onyx800)
-                .padding(.horizontal, 11)
-                .padding(.vertical, 6)
-                .neoStickerPill(
-                    fill: active ? HangulGOColor.volt500 : HangulGOColor.paper50,
-                    borderColor: HangulGOColor.onyx800,
-                    borderWidth: 2,
-                    shadow: nil
-                )
+                .font(.system(size: 11, weight: .semibold))
+                .foregroundStyle(active ? HangulGOColor.paper50 : HangulGOColor.slate500)
+                .padding(.horizontal, 13)
+                .padding(.vertical, 7)
+                .background(active ? HangulGOColor.onyx800 : HangulGOColor.paper50)
+                .clipShape(Capsule())
+                .overlay(Capsule().stroke(active ? HangulGOColor.onyx800 : HangulGOColor.slate200, lineWidth: 1))
         }
         .buttonStyle(NeoPressButtonStyle())
     }
 
     private func glossaryCard(_ card: VocabCardEntity) -> some View {
-        HStack(alignment: .top, spacing: 10) {
-            VStack(alignment: .leading, spacing: 4) {
+        HStack(alignment: .top, spacing: 12) {
+            VStack(alignment: .leading, spacing: 5) {
                 HStack(alignment: .firstTextBaseline, spacing: 8) {
                     Text(card.hangul)
-                        .font(.system(size: 19, weight: .black))
+                        .font(.system(size: 20, weight: .bold))
                         .foregroundStyle(HangulGOColor.onyx800)
 
                     PeekableRomanizationText(
@@ -180,17 +155,17 @@ struct GlossaryView: View {
                             ? card.romanization
                             : "\(card.romanization) [\(card.spokenHangul)]",
                         noRomanizationActive: noRomanizationActive,
-                        font: .system(size: 12, weight: .bold, design: .monospaced),
-                        color: HangulGOColor.popViolet
+                        font: .system(size: 12, weight: .medium, design: .monospaced),
+                        color: HangulGOColor.slate500
                     )
                 }
 
                 Text(card.meaningId)
-                    .font(.system(size: 13, weight: .heavy))
+                    .font(.system(size: 13, weight: .semibold))
                     .foregroundStyle(HangulGOColor.onyx800)
 
                 Text(card.batchimBreakdown)
-                    .font(.system(size: 11, weight: .medium))
+                    .font(.system(size: 11, weight: .regular))
                     .foregroundStyle(HangulGOColor.slate500)
             }
 
@@ -204,7 +179,7 @@ struct GlossaryView: View {
                         .frame(width: 34, height: 34)
                         .background(HangulGOColor.paper100)
                         .clipShape(Circle())
-                        .overlay(Circle().stroke(HangulGOColor.onyx800, lineWidth: 2))
+                        .overlay(Circle().stroke(HangulGOColor.slate200, lineWidth: 1))
                 }
                 .buttonStyle(NeoPressButtonStyle())
 
@@ -215,20 +190,20 @@ struct GlossaryView: View {
                         if card.inSRSDeck {
                             HangulGOIcon(kind: .check, size: 11, color: HangulGOColor.onyx800)
                         }
-                        Text(card.inSRSDeck ? "Di FSRS-6" : "+ FSRS-6")
-                            .font(.system(size: 10, weight: .heavy))
-                            .foregroundStyle(card.inSRSDeck ? HangulGOColor.onyx800 : HangulGOColor.paper50)
+                        Text(card.inSRSDeck ? "FSRS-6" : "+ FSRS")
+                            .font(.system(size: 10, weight: .semibold))
+                            .foregroundStyle(card.inSRSDeck ? HangulGOColor.onyx800 : HangulGOColor.slate500)
                     }
                     .padding(.horizontal, 10)
                     .padding(.vertical, 6)
-                    .background(card.inSRSDeck ? HangulGOColor.volt500 : HangulGOColor.onyx800)
+                    .background(card.inSRSDeck ? HangulGOColor.volt500.opacity(0.45) : HangulGOColor.paper100)
                     .clipShape(Capsule())
-                    .overlay(Capsule().stroke(HangulGOColor.onyx800, lineWidth: 2))
+                    .overlay(Capsule().stroke(card.inSRSDeck ? HangulGOColor.volt500 : HangulGOColor.slate200, lineWidth: 1))
                 }
                 .buttonStyle(NeoPressButtonStyle())
             }
         }
-        .padding(13)
+        .padding(16)
         .neoStickerCard(fill: HangulGOColor.paper50, cornerRadius: 18, shadow: .small)
     }
 }

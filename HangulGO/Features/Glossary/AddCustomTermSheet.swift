@@ -67,41 +67,40 @@ struct AddCustomTermSheet: View {
     private var headerBar: some View {
         HStack {
             VStack(alignment: .leading, spacing: 2) {
-                Text("GLOSSARY & SPEC IMPORTER")
-                    .font(.system(size: 10, weight: .heavy))
-                    .foregroundStyle(HangulGOColor.onyx800.opacity(0.75))
                 Text("Tambah Istilah / Cek Spec")
-                    .font(.system(size: 18, weight: .black))
+                    .font(.system(size: 18, weight: .bold))
                     .foregroundStyle(HangulGOColor.onyx800)
+                Text("Perkaya glossary atau analisis teks spec Korea")
+                    .font(.system(size: 11, weight: .regular))
+                    .foregroundStyle(HangulGOColor.slate500)
             }
             Spacer()
             Button {
                 dismiss()
             } label: {
-                HangulGOIcon(kind: .close, size: 15, color: HangulGOColor.paper50)
+                HangulGOIcon(kind: .close, size: 15, color: HangulGOColor.onyx800)
                     .frame(width: 34, height: 34)
-                    .background(HangulGOColor.onyx800)
+                    .background(HangulGOColor.paper100)
                     .clipShape(Circle())
             }
             .buttonStyle(NeoPressButtonStyle())
         }
-        .padding(.horizontal, 16)
+        .padding(.horizontal, 20)
         .padding(.vertical, 14)
-        .background(HangulGOColor.volt500)
+        .background(HangulGOColor.paper50)
         .overlay(alignment: .bottom) {
-            Rectangle().fill(HangulGOColor.onyx800).frame(height: 2)
+            Rectangle().fill(HangulGOColor.slate200).frame(height: 1)
         }
     }
 
     private var segmentedTabs: some View {
         HStack(spacing: 4) {
-            tabPill(index: 0, title: "+ Istilah Baru")
+            tabPill(index: 0, title: "Istilah Baru")
             tabPill(index: 1, title: "Import Spec")
         }
         .padding(4)
         .background(HangulGOColor.paper200)
         .clipShape(Capsule())
-        .overlay(Capsule().stroke(HangulGOColor.onyx800, lineWidth: 1.5))
     }
 
     private func tabPill(index: Int, title: String) -> some View {
@@ -110,11 +109,11 @@ struct AddCustomTermSheet: View {
             selectedTab = index
         } label: {
             Text(title)
-                .font(.system(size: 12, weight: .heavy))
-                .foregroundStyle(active ? HangulGOColor.volt400 : HangulGOColor.onyx800)
+                .font(.system(size: 12, weight: active ? .bold : .medium))
+                .foregroundStyle(active ? HangulGOColor.onyx800 : HangulGOColor.slate500)
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 8)
-                .background(active ? HangulGOColor.onyx800 : Color.clear)
+                .background(active ? HangulGOColor.paper50 : Color.clear)
                 .clipShape(Capsule())
         }
         .buttonStyle(NeoPressButtonStyle())

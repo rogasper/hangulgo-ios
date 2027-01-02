@@ -59,74 +59,70 @@ struct FSRSReviewSessionView: View {
         }
     }
     
-    // MARK: - Top Bar
+    // MARK: - Calm White Top Bar
     private var topBar: some View {
-        VStack(spacing: 10) {
-            HStack(spacing: 10) {
-                Button {
-                    session.closeFSRSReview()
-                } label: {
-                    HangulGOIcon(kind: .close, size: 15, color: HangulGOColor.paper50)
-                        .frame(width: 34, height: 34)
-                        .background(HangulGOColor.onyx800)
-                        .clipShape(Circle())
-                }
-                .buttonStyle(NeoPressButtonStyle())
-                
-                VStack(spacing: 5) {
-                    HStack {
-                        Text("FSRS-6 REVIEW")
-                            .font(.system(size: 10, weight: .heavy))
-                            .foregroundStyle(HangulGOColor.onyx800)
-                        Spacer()
-                        Text("Sisa \(queueIds.count) · \(xp) XP")
-                            .font(.system(size: 10, weight: .heavy))
-                            .foregroundStyle(HangulGOColor.onyx800)
-                    }
-                    
-                    GeometryReader { geo in
-                        ZStack(alignment: .leading) {
-                            Capsule()
-                                .fill(HangulGOColor.onyx800.opacity(0.2))
-                            Capsule()
-                                .fill(HangulGOColor.onyx800)
-                                .frame(width: geo.size.width * progressFraction)
-                        }
-                    }
-                    .frame(height: 8)
-                }
-                
-                Button(action: onToggleNoRomanization) {
-                    HStack(spacing: 4) {
-                        HangulGOIcon(
-                            kind: noRomanizationActive ? .eyeOff : .eye,
-                            size: 12,
-                            color: noRomanizationActive ? HangulGOColor.paper50 : HangulGOColor.onyx800
-                        )
-                        Text(noRomanizationActive ? "Buta Latin" : "Latin")
-                            .font(.system(size: 9, weight: .heavy))
-                            .foregroundStyle(noRomanizationActive ? HangulGOColor.paper50 : HangulGOColor.onyx800)
-                    }
-                    .padding(.horizontal, 10)
-                    .padding(.vertical, 6)
-                    .neoStickerPill(
-                        fill: noRomanizationActive ? HangulGOColor.popCoral : HangulGOColor.paper50,
-                        borderColor: HangulGOColor.onyx800,
-                        borderWidth: 2,
-                        shadow: nil
-                    )
-                }
-                .buttonStyle(NeoPressButtonStyle())
+        HStack(spacing: 12) {
+            Button {
+                session.closeFSRSReview()
+            } label: {
+                HangulGOIcon(kind: .close, size: 15, color: HangulGOColor.onyx800)
+                    .frame(width: 34, height: 34)
+                    .background(HangulGOColor.paper100)
+                    .clipShape(Circle())
             }
+            .buttonStyle(NeoPressButtonStyle())
+
+            VStack(spacing: 6) {
+                HStack {
+                    Text("Ulasan FSRS-6")
+                        .font(.system(size: 11, weight: .semibold))
+                        .foregroundStyle(HangulGOColor.onyx800)
+                    Spacer()
+                    Text("Sisa \(queueIds.count) · \(xp) XP")
+                        .font(.system(size: 11, weight: .medium))
+                        .foregroundStyle(HangulGOColor.slate500)
+                }
+
+                GeometryReader { geo in
+                    ZStack(alignment: .leading) {
+                        Capsule()
+                            .fill(HangulGOColor.paper200)
+                        Capsule()
+                            .fill(HangulGOColor.onyx800)
+                            .frame(width: geo.size.width * progressFraction)
+                    }
+                }
+                .frame(height: 5)
+            }
+
+            Button(action: onToggleNoRomanization) {
+                HStack(spacing: 4) {
+                    HangulGOIcon(
+                        kind: noRomanizationActive ? .eyeOff : .eye,
+                        size: 12,
+                        color: noRomanizationActive ? HangulGOColor.popCoral : HangulGOColor.slate500
+                    )
+                    Text(noRomanizationActive ? "Buta" : "Latin")
+                        .font(.system(size: 10, weight: .semibold))
+                        .foregroundStyle(noRomanizationActive ? HangulGOColor.popCoral : HangulGOColor.onyx800)
+                }
+                .padding(.horizontal, 10)
+                .padding(.vertical, 6)
+                .neoStickerPill(
+                    fill: noRomanizationActive ? HangulGOColor.popCoral.opacity(0.12) : HangulGOColor.paper100,
+                    borderColor: noRomanizationActive ? HangulGOColor.popCoral.opacity(0.4) : HangulGOColor.slate200
+                )
+            }
+            .buttonStyle(NeoPressButtonStyle())
         }
-        .padding(.horizontal, 16)
-        .padding(.top, 10)
-        .padding(.bottom, 12)
-        .background(HangulGOColor.volt500)
+        .padding(.horizontal, 20)
+        .padding(.top, 12)
+        .padding(.bottom, 14)
+        .background(HangulGOColor.paper50)
         .overlay(alignment: .bottom) {
             Rectangle()
-                .fill(HangulGOColor.onyx800)
-                .frame(height: 2)
+                .fill(HangulGOColor.slate200)
+                .frame(height: 1)
         }
     }
     
