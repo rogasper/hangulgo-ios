@@ -8,8 +8,8 @@ final class SeedRepositoryTests: XCTestCase {
         let payload = try SeedRepository.loadPayload(from: .main)
 
         XCTAssertEqual(payload.schemaVersion, "1.0.0")
-        XCTAssertEqual(payload.domains.count, 5)
-        XCTAssertEqual(payload.cards.count, 30)
+        XCTAssertEqual(payload.domains.count, 8)
+        XCTAssertEqual(payload.cards.count, 48)
         XCTAssertEqual(payload.specSentences.count, 5)
         XCTAssertEqual(payload.soundShiftCards.count, 6)
         XCTAssertEqual(payload.hvptProfiles.count, 4)
@@ -39,7 +39,7 @@ final class SeedRepositoryTests: XCTestCase {
         let tasks = try context.fetch(FetchDescriptor<DailyTaskEntity>())
         let profiles = try context.fetch(FetchDescriptor<UserProfileEntity>())
 
-        XCTAssertEqual(cards.count, 30)
+        XCTAssertEqual(cards.count, 48)
         XCTAssertEqual(cards.filter(\.inSRSDeck).count, 3)
         XCTAssertEqual(metrics.count, 10)
         XCTAssertEqual(tasks.count, 3)

@@ -12,14 +12,14 @@ final class HangulGOTests: XCTestCase {
         let json = try XCTUnwrap(try JSONSerialization.jsonObject(with: data) as? [String: Any])
 
         XCTAssertEqual(json["schema_version"] as? String, "1.0.0")
-        XCTAssertEqual((json["domains"] as? [Any])?.count, 5)
-        XCTAssertEqual((json["cards"] as? [Any])?.count, 30)
+        XCTAssertEqual((json["domains"] as? [Any])?.count, 8)
+        XCTAssertEqual((json["cards"] as? [Any])?.count, 48)
         XCTAssertEqual((json["spec_sentences"] as? [Any])?.count, 5)
 
         let summary = try SeedSummary.loadFromBundle().get()
         XCTAssertEqual(summary.schemaVersion, "1.0.0")
-        XCTAssertEqual(summary.cardsCount, 30)
+        XCTAssertEqual(summary.cardsCount, 48)
         XCTAssertEqual(summary.specCount, 5)
-        XCTAssertEqual(summary.domainsCount, 5)
+        XCTAssertEqual(summary.domainsCount, 8)
     }
 }
